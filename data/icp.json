@@ -1,0 +1,10 @@
+{
+  "country": "India",
+  "types": ["private banks", "NBFCs (non-bank lenders)", "insurers"],
+  "must": [
+    "Must explain decisions to customers by a regulator's deadline",
+    "Public evidence of rising or heavy complaint, claim or audit work"
+  ],
+  "not_yet": { "names": ["Infosys", "TCS", "Tata Consultancy Services", "Wipro", "Axis Bank"], "reason": "Large assistants already in place" },
+  "out_of_scope": { "what": "Government bodies", "reason": "They come through introductions" }
+}

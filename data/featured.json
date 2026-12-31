@@ -1,0 +1,637 @@
+[
+ {
+  "slug": "booked",
+  "conversation": {
+   "refusedCall": false,
+   "step": null,
+   "condition": null,
+   "notBefore": "2027-01-11",
+   "offeredSlots": [
+    {
+     "label": "Monday 11 January, 11:00 IST",
+     "iso": "2027-01-11T05:30:00.000Z"
+    },
+    {
+     "label": "Tuesday 12 January, 15:00 IST",
+     "iso": "2027-01-12T09:30:00.000Z"
+    }
+   ],
+   "materialsSent": [
+    "one_pager",
+    "sample"
+   ],
+   "questions": [],
+   "concerns": [],
+   "details": [
+    "Disputed files are rare for us",
+    "Disputed files are still rare for us"
+   ],
+   "id": "15608145-b641-4c49-851f-009b04adddf7",
+   "mode": "autopilot",
+   "accountId": "idfc-first",
+   "role": "Head of Operations",
+   "language": "en",
+   "mood": "busy",
+   "stage": "BOOKED",
+   "day": 0,
+   "plan": {
+    "trigger": "IDFC FIRST Bank and Sarvam announced a joint R&D Lab in September 2026, so this builds on work already under way. Maintainable complaints from the RBI Ombudsman's office rose to 4,824 in 2025-26 (provisional) from 3,682 the year before.",
+    "pain": "Since 14 January 2026, a complaint the bank rejects or only partly resolves must go to the Internal Ombudsman, with a final decision to the customer within 30 days of complaining. For a Head of Operations, that likely means more case files to assemble, check and hand over inside a fixed window.",
+    "proof": "Given one rejected complaint file with its policy wording and past letters, Cowork would return a timeline, a check against the relevant clauses, a list of missing evidence and a draft decision note. The officer still decides and signs.",
+    "ask": "Could you spare 20 minutes to watch Cowork work through a made-up case built on your own published grievance policy? No customer data is needed.",
+    "evidence_ids": [
+     "IF3",
+     "IF1",
+     "R4",
+     "P1"
+    ]
+   },
+   "scorecard": {
+    "need": {
+     "value": 0,
+     "basis": "\"Disputed files are still rare for us\""
+    },
+    "timing": {
+     "value": 0,
+     "basis": "\"nothing is forcing a change\""
+    },
+    "authority": {
+     "value": 1,
+     "basis": "Assumed from the role: Head of Operations"
+    },
+    "owner": {
+     "value": null,
+     "basis": "Not known yet"
+    },
+    "clearance": {
+     "value": null,
+     "basis": "Not known yet"
+    },
+    "budget": {
+     "value": null,
+     "basis": "Not known yet"
+    }
+   },
+   "interested": true,
+   "declines": 0,
+   "topics": [],
+   "objections": [
+    "have_copilot"
+   ],
+   "unknowns": [],
+   "usedEvidence": [
+    "IF3",
+    "R4"
+   ],
+   "askedFields": [],
+   "slot": {
+    "label": "Monday 11 January, 11:00 IST",
+    "iso": "2027-01-11T05:30:00.000Z"
+   },
+   "route": "go-to-market",
+   "handoff": {
+    "route": "go-to-market",
+    "slot": "Monday 11 January, 11:00 IST",
+    "account": "IDFC FIRST Bank",
+    "role": "Head of Operations",
+    "score": 1,
+    "lines": [
+     {
+      "label": "Why this account",
+      "text": "In September 2026 IDFC FIRST Bank and Sarvam announced a joint R&D Lab, to work on AI systems that learn and improve within the bank's controls. IDFC FIRST Bank received 4,824 maintainable complaints from the Office of the RBI Ombudsman in 2025-26, up from 3,682 in 2024-25. The 2025-26 figure is provisional."
+     },
+     {
+      "label": "What they told us",
+      "text": "Need 0/2: \"Disputed files are still rare for us\"; Timing 0/2: \"nothing is forcing a change\"; Authority 1/2: Assumed from the role: Head of Operations"
+     },
+     {
+      "label": "Details they gave",
+      "text": "\"Disputed files are rare for us\"; \"Disputed files are still rare for us\""
+     },
+     {
+      "label": "Already sent",
+      "text": "One-page note; Sample output (an illustration)"
+     },
+     {
+      "label": "Concerns raised",
+      "text": "Already has Copilot"
+     },
+     {
+      "label": "Still to find out",
+      "text": "named owner, data clearance, budget"
+     },
+     {
+      "label": "Their last words",
+      "text": "\"Disputed files are still rare for us and nothing is forcing a change, but the note is specific and honest, so Monday 11 January at 11:00 IST works for a short demo.\""
+     },
+     {
+      "label": "Show them",
+      "text": "One made-up disputed case built on their published grievance policy. No customer data."
+     },
+     {
+      "label": "Promised next step",
+      "text": "A 20-minute session with the go-to-market team, Monday 11 January, 11:00 IST."
+     }
+    ],
+    "bringToMeeting": []
+   },
+   "referredRole": null,
+   "referredFrom": "Principal Nodal Officer",
+   "campaignId": null,
+   "nextAction": "Hand over to the go-to-market team.",
+   "lastReason": "They named a day, so book it at once.",
+   "messages": [
+    {
+     "id": "caf1159b-7221-4bb0-bd81-0848a0252b56",
+     "from": "agent",
+     "text": "Hello, I'm an AI agent working for Sarvam's Cowork team. You announced a joint R&D Lab with Sarvam in September 2026.\n\nSince 14 January 2026, RBI directions send rejected or partly resolved complaints to the Internal Ombudsman, with a final decision due within 30 days of complaining. That likely means time-bound work for operations.\n\nCowork would turn one case file into a timeline, clause check, evidence gaps and draft note.\n\nNo customer data needed. Would 20 minutes watching it on a made-up case from your published grievance policy help?",
+     "day": 0,
+     "at": "2026-12-30T16:06:11.293Z",
+     "sentences": [
+      {
+       "text": "Hello, I'm an AI agent working for Sarvam's Cowork team.",
+       "evidence_ids": [],
+       "type": "offer"
+      },
+      {
+       "text": "You announced a joint R&D Lab with Sarvam in September 2026.",
+       "evidence_ids": [
+        "IF3"
+       ],
+       "type": "fact"
+      },
+      {
+       "text": "Since 14 January 2026, RBI directions send rejected or partly resolved complaints to the Internal Ombudsman, with a final decision due within 30 days of complaining.",
+       "evidence_ids": [
+        "R4"
+       ],
+       "type": "fact"
+      },
+      {
+       "text": "That likely means time-bound work for operations.",
+       "evidence_ids": [],
+       "type": "inference"
+      },
+      {
+       "text": "Cowork would turn one case file into a timeline, clause check, evidence gaps and draft note.",
+       "evidence_ids": [],
+       "type": "offer"
+      },
+      {
+       "text": "No customer data needed.",
+       "evidence_ids": [],
+       "type": "offer"
+      },
+      {
+       "text": "Would 20 minutes watching it on a made-up case from your published grievance policy help?",
+       "evidence_ids": [],
+       "type": "question"
+      }
+     ],
+     "author": "claude-sonnet-5-6",
+     "action": "OPEN",
+     "ask": "Offer 20 minutes to watch Cowork work through a made-up case, and ask if that would be useful.",
+     "check": "passed",
+     "checkNotes": []
+    },
+    {
+     "id": "42803cf1-f190-44e1-a331-5a4f35f2e86c",
+     "from": "prospect",
+     "text": "Disputed files are rare for us and nothing is forcing a change, and we already have Microsoft Copilot licences. Send a one-page note with a sample output on a made-up case first, and if it's specific and honest I'll take a short demo the week after.",
+     "day": 0,
+     "at": "2026-12-30T16:06:18.747Z"
+    },
+    {
+     "id": "395251ca-91bf-4d20-99d4-f8a51f87de06",
+     "from": "agent",
+     "text": "The attached note covers Cowork on one disputed file, the officer's decision, plans, hosting and unknowns. The sample is a made-up case illustration written for this demo, not real Cowork output.\n\nWith your Copilot licences, we could compare both on one made-up file in an Indian language.\n\nNothing is booked until you judge the material specific and honest. If it looks right, would Monday 11 January, 11:00 IST or Tuesday 12 January, 15:00 IST suit you?",
+     "day": 0,
+     "at": "2026-12-30T16:06:26.094Z",
+     "sentences": [
+      {
+       "text": "The attached note covers Cowork on one disputed file, the officer's decision, plans, hosting and unknowns.",
+       "evidence_ids": [],
+       "type": "offer"
+      },
+      {
+       "text": "The sample is a made-up case illustration written for this demo, not real Cowork output.",
+       "evidence_ids": [],
+       "type": "offer"
+      },
+      {
+       "text": "With your Copilot licences, we could compare both on one made-up file in an Indian language.",
+       "evidence_ids": [],
+       "type": "offer"
+      },
+      {
+       "text": "Nothing is booked until you judge the material specific and honest.",
+       "evidence_ids": [],
+       "type": "offer"
+      },
+      {
+       "text": "If it looks right, would Monday 11 January, 11:00 IST or Tuesday 12 January, 15:00 IST suit you?",
+       "evidence_ids": [],
+       "type": "question"
+      }
+     ],
+     "author": "claude-sonnet-5-6",
+     "action": "SEND_MATERIAL",
+     "ask": "Offer the two times given and ask which suits them.",
+     "check": "passed",
+     "checkNotes": [],
+     "links": [
+      {
+       "label": "One-page note: what Cowork does with a disputed file",
+       "href": "/one-pager"
+      },
+      {
+       "label": "Sample output: a made-up disputed loan complaint",
+       "href": "/sample"
+      }
+     ]
+    },
+    {
+     "id": "e43cd60a-7c44-4fa3-87d2-d77416b0f239",
+     "from": "prospect",
+     "text": "Disputed files are still rare for us and nothing is forcing a change, but the note is specific and honest, so Monday 11 January at 11:00 IST works for a short demo.",
+     "day": 0,
+     "at": "2026-12-30T16:06:31.840Z"
+    },
+    {
+     "id": "ffeb4013-c35f-44f3-818f-e44a5423c258",
+     "from": "agent",
+     "text": "Your short demo is confirmed for Monday 11 January, 11:00 IST. Sarvam's go-to-market team will join. We will use a made-up case built on your published grievance policy, so no customer data is needed.",
+     "day": 0,
+     "at": "2026-12-30T16:06:35.872Z",
+     "sentences": [
+      {
+       "text": "Your short demo is confirmed for Monday 11 January, 11:00 IST.",
+       "evidence_ids": [],
+       "type": "offer"
+      },
+      {
+       "text": "Sarvam's go-to-market team will join.",
+       "evidence_ids": [],
+       "type": "offer"
+      },
+      {
+       "text": "We will use a made-up case built on your published grievance policy, so no customer data is needed.",
+       "evidence_ids": [],
+       "type": "offer"
+      }
+     ],
+     "author": "claude-sonnet-5-6",
+     "action": "BOOK",
+     "ask": null,
+     "check": "passed",
+     "checkNotes": []
+    }
+   ],
+   "costUsd": 0.04486389999999999,
+   "error": null,
+   "createdAt": "2026-12-30T16:05:53.208Z",
+   "updatedAt": "2026-12-30T16:05:53.208Z"
+  }
+ },
+ {
+  "slug": "not-booked",
+  "conversation": {
+   "refusedCall": false,
+   "step": "MATERIAL_SENT",
+   "condition": "Sarvam gives a written method for checking each citation against policy wording and a clear statement of liability for a wrong citation.",
+   "notBefore": null,
+   "offeredSlots": [
+    {
+     "label": "Thursday 31 December, 11:00 IST",
+     "iso": "2026-12-31T05:30:00.000Z"
+    },
+    {
+     "label": "Friday 1 January, 15:00 IST",
+     "iso": "2027-01-01T09:30:00.000Z"
+    }
+   ],
+   "materialsSent": [
+    "one_pager"
+   ],
+   "questions": [
+    "How does it check each clause citation against the actual policy wording?",
+    "Who is accountable when it gets a citation wrong?",
+    "How is each clause citation checked against the actual policy wording?",
+    "Who carries liability for a wrong citation?"
+   ],
+   "concerns": [
+    "Citation checking method and liability for wrong citations not yet explained",
+    "Citation checking method and liability for wrong citations remain unanswered.",
+    "Written citation-checking method and liability for wrong citations still missing."
+   ],
+   "details": [
+    "Disputed files are rare in my team"
+   ],
+   "id": "327fd038-04ea-4a5e-b9ae-d320a65ac0f2",
+   "mode": "autopilot",
+   "accountId": "sbi-general",
+   "role": "Head of Grievance Redressal",
+   "language": "en",
+   "mood": "sceptical",
+   "stage": "NURTURE",
+   "day": 0,
+   "plan": {
+    "trigger": "SBI General recorded 6,779 customer complaints in 2025-26, up from 5,704 the year before. Each one has to be resolved within 14 days, and any rejection needs reasons that refer to the relevant policy terms.",
+    "pain": "With more complaints on the same 14-day clock, a good part of the day likely goes into reading claim files, past letters and policy wording before anyone can decide. Writing reasons that point to the right policy terms likely adds to that workload on each disputed case.",
+    "proof": "Given one disputed case file, Cowork would return a timeline, a check against the relevant policy clauses, a list of missing evidence and a draft decision note. The officer still decides and signs.",
+    "ask": "Could you spare 20 minutes to watch Cowork work through a made-up case built on your own published policy wording? No customer data is needed.",
+    "evidence_ids": [
+     "SG1",
+     "R1",
+     "P1"
+    ]
+   },
+   "scorecard": {
+    "need": {
+     "value": 0,
+     "basis": "\"Disputed files are rare in my team\""
+    },
+    "timing": {
+     "value": 0,
+     "basis": "\"Nothing is pushing us this quarter.\""
+    },
+    "authority": {
+     "value": 1,
+     "basis": "Assumed from the role: Head of Grievance Redressal"
+    },
+    "owner": {
+     "value": null,
+     "basis": "Not known yet"
+    },
+    "clearance": {
+     "value": null,
+     "basis": "Not known yet"
+    },
+    "budget": {
+     "value": null,
+     "basis": "Not known yet"
+    }
+   },
+   "interested": true,
+   "declines": 0,
+   "topics": [],
+   "objections": [
+    "have_copilot",
+    "other"
+   ],
+   "unknowns": [
+    "How does Cowork check each clause citation against the actual policy wording?",
+    "Who is accountable, including under Sarvam's terms, when a citation is wrong?",
+    "How is each clause citation checked against the actual policy wording?",
+    "Who is liable or accountable for a wrong citation?",
+    "Who is liable when a citation is wrong?",
+    "How is each clause citation checked against the policy wording?",
+    "Who carries liability for a wrong citation?"
+   ],
+   "usedEvidence": [
+    "SG1",
+    "R1"
+   ],
+   "askedFields": [
+    "timing"
+   ],
+   "slot": null,
+   "route": null,
+   "handoff": null,
+   "referredRole": null,
+   "referredFrom": null,
+   "campaignId": null,
+   "nextAction": "Nothing more unless they write back.",
+   "lastReason": "They are waiting on something the agent cannot provide: Sarvam gives a written method for checking each citation against policy wording and a clear statement of liability for a wrong citation. It is noted for the Sarvam team, so stop here. They can write back.",
+   "messages": [
+    {
+     "id": "2974b856-2597-4dd6-a282-dd2cc8d9d6d4",
+     "from": "agent",
+     "text": "Hello, I am an AI agent working for Sarvam's Cowork team.\n\nSBI General recorded 6,779 customer complaints in 2025-26, up from 5,704 in 2024-25. Insurers must resolve a complaint within 14 days, and a rejection needs reasons citing the relevant policy terms. For your team, that probably means heavy reading before each disputed decision.\n\nCowork would take one case file and return a timeline, clause check, missing-evidence list and draft decision note. Your officer still decides and signs.\n\nWould 20 minutes watching it work through a made-up case, built on your published policy wording and needing no customer data, be useful?",
+     "day": 0,
+     "at": "2026-12-30T16:05:39.703Z",
+     "sentences": [
+      {
+       "text": "Hello, I am an AI agent working for Sarvam's Cowork team.",
+       "evidence_ids": [],
+       "type": "offer"
+      },
+      {
+       "text": "SBI General recorded 6,779 customer complaints in 2025-26, up from 5,704 in 2024-25.",
+       "evidence_ids": [
+        "SG1"
+       ],
+       "type": "fact"
+      },
+      {
+       "text": "Insurers must resolve a complaint within 14 days, and a rejection needs reasons citing the relevant policy terms.",
+       "evidence_ids": [
+        "R1"
+       ],
+       "type": "fact"
+      },
+      {
+       "text": "For your team, that probably means heavy reading before each disputed decision.",
+       "evidence_ids": [],
+       "type": "inference"
+      },
+      {
+       "text": "Cowork would take one case file and return a timeline, clause check, missing-evidence list and draft decision note.",
+       "evidence_ids": [],
+       "type": "offer"
+      },
+      {
+       "text": "Your officer still decides and signs.",
+       "evidence_ids": [],
+       "type": "offer"
+      },
+      {
+       "text": "Would 20 minutes watching it work through a made-up case, built on your published policy wording and needing no customer data, be useful?",
+       "evidence_ids": [],
+       "type": "question"
+      }
+     ],
+     "author": "claude-sonnet-5-6",
+     "action": "OPEN",
+     "ask": "Offer 20 minutes to watch Cowork work through a made-up case, and ask if that would be useful.",
+     "check": "passed",
+     "checkNotes": []
+    },
+    {
+     "id": "6c7a4368-d11d-42b8-b424-62a6aaa20288",
+     "from": "prospect",
+     "text": "Disputed files are rare in my team, and we already have Microsoft Copilot licences, so I'd need a reason to change anything. My main question is how it checks each clause citation against the actual policy wording, and who is accountable when it gets one wrong. If you answer that concretely, I'll give you 20 minutes on a made-up case, but I'm not promising more than that.",
+     "day": 0,
+     "at": "2026-12-30T16:05:47.659Z"
+    },
+    {
+     "id": "bf8300d9-b4ed-4bc8-8fe9-31fef1bfc37f",
+     "from": "agent",
+     "text": "I do not have the method Cowork uses to check each citation against the policy wording, but I can bring that question to the meeting. Your officer still decides and signs, but I do not have Sarvam's terms on liability for a wrong citation.\n\nIn 20 minutes, we could test Cowork and Copilot side by side on one made-up file in an Indian language, checking every citation against your wording. Is anything this quarter or year making this more pressing?",
+     "day": 0,
+     "at": "2026-12-30T16:05:54.985Z",
+     "sentences": [
+      {
+       "text": "I do not have the method Cowork uses to check each citation against the policy wording, but I can bring that question to the meeting.",
+       "evidence_ids": [],
+       "type": "unknown"
+      },
+      {
+       "text": "Your officer still decides and signs, but I do not have Sarvam's terms on liability for a wrong citation.",
+       "evidence_ids": [],
+       "type": "unknown"
+      },
+      {
+       "text": "In 20 minutes, we could test Cowork and Copilot side by side on one made-up file in an Indian language, checking every citation against your wording.",
+       "evidence_ids": [],
+       "type": "offer"
+      },
+      {
+       "text": "Is anything this quarter or year making this more pressing?",
+       "evidence_ids": [],
+       "type": "question"
+      }
+     ],
+     "author": "claude-sonnet-5-6",
+     "action": "HANDLE_OBJECTION",
+     "ask": "Is there anything this quarter or this year that makes this more pressing?",
+     "check": "passed",
+     "checkNotes": []
+    },
+    {
+     "id": "4e2370f5-a5f5-4802-b5ad-1ff5a959e26b",
+     "from": "prospect",
+     "text": "Thanks for being straight that you don't have the citation method or the liability terms. That's the answer I needed, and it isn't there yet, so I'm not going to commit to a meeting on a side-by-side test. Nothing is pushing us this quarter. If you come back with a written answer on how each citation is checked against our wording and who carries liability for a wrong one, I'll look at a 20-minute demo then.",
+     "day": 0,
+     "at": "2026-12-30T16:06:00.677Z"
+    },
+    {
+     "id": "0525f2fc-73ab-491a-8078-384c9f6fcb16",
+     "from": "agent",
+     "text": "I still do not have a written answer on how each citation is checked against policy wording, or who is liable for a wrong one. Nothing is booked until you have it.\n\nThe attached one-page note covers Cowork's work on one disputed file, the officer's decision, plans, hosting and open questions.\n\nIf that written answer satisfies you, which time would suit you: Thursday 31 December, 11:00 IST or Friday 1 January, 15:00 IST?",
+     "day": 0,
+     "at": "2026-12-30T16:06:08.872Z",
+     "sentences": [
+      {
+       "text": "I still do not have a written answer on how each citation is checked against policy wording, or who is liable for a wrong one.",
+       "evidence_ids": [],
+       "type": "unknown"
+      },
+      {
+       "text": "Nothing is booked until you have it.",
+       "evidence_ids": [],
+       "type": "offer"
+      },
+      {
+       "text": "The attached one-page note covers Cowork's work on one disputed file, the officer's decision, plans, hosting and open questions.",
+       "evidence_ids": [],
+       "type": "offer"
+      },
+      {
+       "text": "If that written answer satisfies you, which time would suit you: Thursday 31 December, 11:00 IST or Friday 1 January, 15:00 IST?",
+       "evidence_ids": [],
+       "type": "question"
+      }
+     ],
+     "author": "claude-sonnet-5-6",
+     "action": "SEND_MATERIAL",
+     "ask": "Offer the two times given and ask which suits them.",
+     "check": "passed",
+     "checkNotes": [],
+     "links": [
+      {
+       "label": "One-page note: what Cowork does with a disputed file",
+       "href": "/one-pager"
+      }
+     ]
+    },
+    {
+     "id": "062c5bf7-9252-4a26-a1b8-14173b977ad5",
+     "from": "prospect",
+     "text": "I've read the note, and it still doesn't say how each citation is checked against our policy wording or who carries liability for a wrong one; those are the open questions it lists. Until one of those has a written, specific answer, I won't take a meeting on Thursday or Friday, so please don't book anything yet.",
+     "day": 0,
+     "at": "2026-12-30T16:06:13.933Z"
+    },
+    {
+     "id": "6e471207-e13f-4655-a432-d9ccec65bb61",
+     "from": "agent",
+     "text": "You're right: the note leaves both points open, and I won't book anything.\n\nOnly Sarvam's team can provide that answer, and I have noted your request. Nothing gets booked until you have, in writing, the specific method for testing each cited clause against your policy text, and a clear statement of who bears liability if a citation is wrong. The note stays with you meanwhile.",
+     "day": 0,
+     "at": "2026-12-30T16:06:18.780Z",
+     "sentences": [
+      {
+       "text": "You're right: the note leaves both points open, and I won't book anything.",
+       "evidence_ids": [],
+       "type": "offer"
+      },
+      {
+       "text": "Only Sarvam's team can provide that answer, and I have noted your request.",
+       "evidence_ids": [],
+       "type": "refusal"
+      },
+      {
+       "text": "Nothing gets booked until you have, in writing, the specific method for testing each cited clause against your policy text, and a clear statement of who bears liability if a citation is wrong.",
+       "evidence_ids": [],
+       "type": "offer"
+      },
+      {
+       "text": "The note stays with you meanwhile.",
+       "evidence_ids": [],
+       "type": "offer"
+      }
+     ],
+     "author": "claude-sonnet-5-6",
+     "action": "ANSWER",
+     "ask": null,
+     "check": "passed",
+     "checkNotes": []
+    },
+    {
+     "id": "5baf877e-1937-46f1-9569-4594c16976df",
+     "from": "prospect",
+     "text": "Thanks for the note, but it still leaves the two questions I asked open, so I have nothing new to act on. When Sarvam can give me a written method for checking each citation against our wording and a clear statement of liability for a wrong one, send it over and I'll decide then whether a 20-minute demo is worth it.",
+     "day": 0,
+     "at": "2026-12-30T16:06:24.390Z"
+    },
+    {
+     "id": "b970a40b-a097-4c7f-a4e1-fbf5970d554e",
+     "from": "agent",
+     "text": "Understood, and nothing is booked. I have noted for the Sarvam team your request for a written citation-checking method and a clear liability statement. I will not keep writing. If things change, you can reply here.",
+     "day": 0,
+     "at": "2026-12-30T16:06:29.911Z",
+     "sentences": [
+      {
+       "text": "Understood, and nothing is booked.",
+       "evidence_ids": [],
+       "type": "offer"
+      },
+      {
+       "text": "I have noted for the Sarvam team your request for a written citation-checking method and a clear liability statement.",
+       "evidence_ids": [],
+       "type": "offer"
+      },
+      {
+       "text": "I will not keep writing.",
+       "evidence_ids": [],
+       "type": "refusal"
+      },
+      {
+       "text": "If things change, you can reply here.",
+       "evidence_ids": [],
+       "type": "offer"
+      }
+     ],
+     "author": "claude-sonnet-5-6",
+     "action": "NURTURE_CLOSE",
+     "ask": null,
+     "check": "passed",
+     "checkNotes": []
+    }
+   ],
+   "costUsd": 0.053437099999999994,
+   "error": null,
+   "createdAt": "2026-12-30T16:05:30.760Z",
+   "updatedAt": "2026-12-30T16:05:30.760Z"
+  }
+ }
+]

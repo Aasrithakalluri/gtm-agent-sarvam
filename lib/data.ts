@@ -1,0 +1,48 @@
+import { z } from "zod";
+import accountsJson from "../data/accounts.json";
+import productJson from "../data/product.json";
+import regulationJson from "../data/regulation.json";
+import type { Evidence } from "./types";
+
+const ACCOUNT_TYPES = ["insurer", "nbfc", "bank"] as const;
+const Fact = z.object({ id: z.string(), fact: z.string(), source: z.url(), status: z.string().optional() });
+const RegFact = Fact.extend({ applies_to: z.array(z.enum(ACCOUNT_TYPES)), in_force: z.boolean().optional() });
+const AccountSchema = z.object({
+  id: z.string(), name: z.string(), type: z.enum(ACCOUNT_TYPES), warm: z.boolean(),
+  planned: z.string().optional(), facts: z.array(Fact), roles: z.array(z.string()), discovery_question: z.string().optional(),
+});
+export type Account = z.infer<typeof AccountSchema>;
+
+/** A fact flagged for confirmation never reaches a model, a message or the page. */
+export function usable<T extends { status?: string }>(facts: T[]): T[] {
+  return facts.filter((f) => f.status !== "CONFIRM BEFORE USE");
+}
+
+export const accounts: Account[] = z.array(AccountSchema).parse(accountsJson).map((a) => ({ ...a, facts: usable(a.facts) }));
+/** Accounts the agent works on now. The rest are shown with their label and cannot be started. */
+export const activeAccounts = accounts.filter((a) => !a.planned);
+export const product = usable(z.array(Fact).parse(productJson));
+export const regulation = usable(z.array(RegFact).parse(regulationJson));
+
+export function getAccount(id: string): Account {
+  const account = accounts.find((a) => a.id === id);
+  if (!account) throw new Error(`Unknown account: ${id}`);
+  return account;
+}
+
+/** The published document a made-up case is built on. */
+export const publishedSource = (a: Account) => (a.type === "insurer" ? "policy wording" : "grievance policy");
+
+/** The binding rule a message to this kind of company should lead with. Undefined until a person has confirmed it. */
+export const ruleInForce = (a: Account) => regulation.find((r) => r.applies_to.includes(a.type) && r.in_force);
+
+/** The fact that links this company to Sarvam already. An opener has to mention it. */
+export const relationshipFact = (a: Account) => (a.warm ? a.facts.find((f) => f.fact.includes("Sarvam")) : undefined);
+
+const strip = ({ id, fact, source }: Evidence): Evidence => ({ id, fact, source });
+
+export function evidenceFor(account: Account): Evidence[] {
+  return [...account.facts, ...regulation.filter((r) => r.applies_to.includes(account.type)), ...product].map(strip);
+}
+export const isAccountFact = (account: Account, id: string) => account.facts.some((f) => f.id === id);
+export const isRegulationFact = (id: string) => regulation.some((r) => r.id === id);

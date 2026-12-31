@@ -1,0 +1,11 @@
+[
+  {"id":"P1","fact":"Indus Cowork plans a task, works across files and connected apps, and returns finished work such as documents, spreadsheets and presentations.","source":"https://www.sarvam.ai/indus-cowork"},
+  {"id":"P2","fact":"Chat works in English and 22 Indian languages.","source":"https://www.sarvam.ai/indus-cowork/plans"},
+  {"id":"P3","fact":"The Professional plan is listed at Rs 2,500 per user per month before GST. The Sovereign plan has custom pricing.","source":"https://www.sarvam.ai/indus-cowork/plans"},
+  {"id":"P4","fact":"Single sign-on, role-based access, audit logs and custom deployment are part of the Sovereign plan.","source":"https://www.sarvam.ai/indus-cowork/plans"},
+  {"id":"P5","fact":"Sarvam lists ISO 27001:2022 certification and a SOC 2 Type II report available under NDA.","source":"https://www.sarvam.ai/trust-center"},
+  {"id":"P6","fact":"Sarvam lists managed cloud, customer VPC, on-premises and air-gapped deployment. Confirm which apply to Cowork in the meeting.","source":"https://www.sarvam.ai/trust-center"},
+  {"id":"P7","fact":"Sarvam lists its DPDP Act compliance status as in progress.","source":"https://www.sarvam.ai/trust-center"},
+  {"id":"P8","fact":"About 2,500 Maharashtra government officials have access to Indus Cowork.","source":"https://www.linkedin.com/company/sarvam-ai"},
+  {"id":"P9","fact":"In one independent October 2026 test, Sarvam's speech model had a 15% word error rate across 13 Indian languages, against 21% for Gemini and 27% for OpenAI.","source":"https://github.com/shivanathd/sarvam-field-test","status":"CONFIRM BEFORE USE","note":"Figures match the source, but its README says the test was commissioned expecting Sarvam to win. The word 'independent' needs a decision."}
+]

@@ -1,0 +1,39 @@
+[
+  {
+    "id":"mahindra-finance","name":"Mahindra Finance","type":"nbfc","warm":true,
+    "facts":[
+      {"id":"MF1","fact":"Sarvam's voice agents have handled more than 1 crore calls for Mahindra Finance.","source":"https://analyticsindiamag.com/enterprise-ai/what-indian-enterprises-actually-deployed-in-2026"},
+      {"id":"MF2","fact":"The company received 43,174 customer complaints in 2024-25 and referred 2,757 rejected ones to its Internal Ombudsman.","source":"https://www.indiainfoline.com/company/mahindra-mahindra-financial-services-ltd/reports/directors-report","status":"CONFIRM BEFORE USE"},
+      {"id":"MF3","fact":"Mahindra Finance runs Samur.AI, its own multi-agent AI system, which verifies loan documents in its back office.","source":"https://www.techshotsapp.com/business/mahindra-finances-ai-system-samurai-now-powers-70-of-new-loan-approvals"},
+      {"id":"MF4","fact":"On its October 2026 results call, the CEO said AI spending is directed to revenue, operations and collections.","source":"https://stockanalysis.com/quote/nse/M&MFIN/transcripts/710507-q2-26-27/"}
+    ],
+    "discovery_question":"Do you plan to extend Samur.AI to complaints or disputed cases?",
+    "roles":["Principal Nodal Officer","Head of Customer Service","Chief Information Security Officer"]
+  },
+  {
+    "id":"idfc-first","name":"IDFC FIRST Bank","type":"bank","warm":true,
+    "facts":[
+      {"id":"IF1","fact":"IDFC FIRST Bank received 4,824 maintainable complaints from the Office of the RBI Ombudsman in 2025-26, up from 3,682 in 2024-25. The 2025-26 figure is provisional.","source":"https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/annual-report/Integrated-Annual-Report-FY-2025-2026.pdf"},
+      {"id":"IF2","fact":"IDFC FIRST Bank received 17,170 complaints from customers in 2025-26, down from 21,573 in 2024-25.","source":"https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/annual-report/Integrated-Annual-Report-FY-2025-2026.pdf"},
+      {"id":"IF3","fact":"In September 2026 IDFC FIRST Bank and Sarvam announced a joint R&D Lab, to work on AI systems that learn and improve within the bank's controls.","source":"https://www.sarvam.ai/partnerships/idfc-first"}
+    ],
+    "roles":["Principal Nodal Officer","Head of Customer Service","Chief Information Security Officer"]
+  },
+  {
+    "id":"sbi-general","name":"SBI General Insurance","type":"insurer","warm":false,
+    "facts":[
+      {"id":"SG1","fact":"SBI General recorded 6,779 customer complaints in 2025-26, up from 5,704 in 2024-25.","source":"https://content.sbigeneral.in/uploads/Annual_Report_FY_2025_2026_aa6c4fc273.pdf"},
+      {"id":"SG2","fact":"It settled 13,78,376 claims in 2025-26.","source":"https://content.sbigeneral.in/uploads/Annual_Report_FY_2025_2026_aa6c4fc273.pdf"},
+      {"id":"SG3","fact":"Its annual report describes 2025-26 as the start of its structured AI adoption, covering the contact centre, sales support and document processing.","source":"https://content.sbigeneral.in/uploads/Annual_Report_FY_2025_2026_aa6c4fc273.pdf"}
+    ],
+    "roles":["Head of Grievance Redressal","Head of Health Claims","Chief Information Security Officer"]
+  },
+  {
+    "id":"sbi-life","name":"SBI Life","type":"insurer","warm":true,"planned":"Planned for February",
+    "facts":[
+      {"id":"SL1","fact":"SBI Life partnered with Sarvam in February 2026 on voice servicing and distributor support.","source":"https://bfsi.eletsonline.com/sarvam-ai-partners-with-sbi-life-to-deploy-multilingual-ai-at-national-scale/"},
+      {"id":"SL2","fact":"SBI Life issued 2.2 million new policies in 2025-26 and reports 8 customer grievances per 10,000 policies.","source":"https://www.sbilife.co.in/en-IN/web/annual-reports-fy-2025-26"}
+    ],
+    "roles":["Grievance Redressal Officer","Head of Claims Investigation","Head of Internal Audit"]
+  }
+]
