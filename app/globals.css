@@ -121,7 +121,8 @@ body { margin: 0; background: var(--sf); }
   .sv-composer__bar { justify-content: flex-end; }
   .sv-composer__bar .pick { margin-right: auto; }
   .pick { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--tx-tertiary); font-size: 13px; }
-  .pick select { min-height: 40px; max-width: 100%; padding: 4px 8px; border: 1px solid var(--st); border-radius: var(--radius-lg); background: var(--sf-white); color: var(--tx-secondary); font-size: 14px; }
+  /* Safari ignores the height of its native menu, so draw the arrow ourselves */
+  .pick select { appearance: none; -webkit-appearance: none; min-height: 44px; max-width: 100%; padding: 4px 32px 4px 12px; border: 1px solid var(--st); border-radius: var(--radius-lg); background: var(--sf-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23666666' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 10px center; color: var(--tx-secondary); font-size: 14px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip { min-height: 44px; padding: 10px 16px; border: 1px solid var(--st); border-radius: var(--radius-2xl); background: var(--sf-white); color: var(--tx-secondary); font-size: 14px; line-height: 1.5; text-align: left; cursor: pointer; transition: background-color var(--duration-normal), border-color var(--duration-normal); }
   .chip:hover { border-color: var(--sr-indigo-300); background: var(--sr-indigo-50); }
