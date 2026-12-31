@@ -1,62 +1,150 @@
-# Cowork outreach agent
+# Cowork Outreach Agent
 
-Live demo: https://gtm-agent-sarvam.vercel.app
+An AI agent that runs evidence-backed outreach conversations for Sarvam's Indus Cowork, in English, Hindi, Marathi and Telugu.
 
-An AI agent for Sarvam's Indus Cowork that does two separate things:
+![Next.js 16](https://img.shields.io/badge/Next.js-16-black)
+![React 19](https://img.shields.io/badge/React-19-149eca)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178c6)
+![Node 22+](https://img.shields.io/badge/Node-22%2B-339933)
 
-- **It runs outreach conversations with simulated people.** It picks an angle from a fixed evidence file, writes to an invented person at a real company, handles replies, qualifies them, and books a mock meeting.
-- **It shows that it can find real leads.** It searches the public web, checks each fact against its source, and scores companies. It stops there: researched companies are never written to, not even in a simulation.
+**[Live demo](https://gtm-agent-sarvam.vercel.app)** · [How it works](https://gtm-agent-sarvam.vercel.app/how-it-works) · [Test results](docs/testing.md) · [Design decisions](docs/decisions.md)
 
-Built for a hiring assignment. It is not an official Sarvam product. All people are simulated, and the code has no email, messaging, calendar or contact-data integration.
+> [!NOTE]
+> Built for a hiring assignment. This is not an official Sarvam product. Every prospect is simulated, and the code has no email, messaging, calendar or contact-data integration.
 
-## Pages
+## Contents
 
-- `/` lets you play the prospect, with a side panel that shows the agent's stage, scorecard, evidence and reasoning
-- `/autopilot` runs a conversation at three companies with nobody typing, and features one booked run and one that did not book
-- `/leads` shows the last research run: two leads, the companies that did not qualify and why, and a comparison with the accounts in the thesis
-- `/one-pager` and `/sample` are the pages the agent sends when a prospect asks for something in writing. The sample is an illustration written for this demo, not real Cowork output.
-- `/t/<id>` is the transcript of one conversation
-- `/how-it-works` has the architecture, model choices, guardrails and limits
+- [Overview](#overview)
+- [Features](#features)
+- [Tech stack](#tech-stack)
+- [Getting started](#getting-started)
+- [Configuration](#configuration)
+- [Commands](#commands)
+- [Architecture](#architecture)
+- [Project structure](#project-structure)
+- [Testing](#testing)
+- [Deployment](#deployment)
+- [Known limits](#known-limits)
+- [Documentation](#documentation)
 
-## Setup
+## Overview
 
-You need Node 22 or later.
+The project does two separate things:
 
-```
-npm install
+1. **Outreach conversations.** The agent picks an angle from a fixed evidence file, writes to an invented person at a real company, handles replies, qualifies them, and books a mock meeting.
+2. **Lead research.** It searches the public web, checks each fact against its source, and scores companies. It stops there: researched companies are never written to, not even in a simulation.
+
+Models read and write. Code decides the stage, the limits and when to stop.
+
+## Features
+
+- **Claims tied to evidence.** Factual sentences carry evidence IDs, and code checks every number against the cited fact before a message is sent.
+- **Four languages.** The agent follows the language the prospect writes in and can switch at any message.
+- **Visible reasoning.** A side panel shows the agent's stage, scorecard, evidence and reasoning.
+- **Autopilot.** Runs a conversation at three companies with nobody typing.
+- **Built-in limits.** A daily spend cap, and 20 conversations a day from one address.
+
+| Page | What it shows |
+|---|---|
+| `/` | Play the prospect and talk to the agent |
+| `/autopilot` | Hands-free campaigns, with one featured run that booked and one that did not |
+| `/leads` | The last research run: the leads, the companies that did not qualify and why, and a comparison with the thesis accounts |
+| `/how-it-works` | Architecture, model choices, guardrails, limits and the business case |
+| `/one-pager`, `/sample` | Material the agent sends when a prospect asks for something in writing. The sample is an illustration, not real Cowork output |
+| `/t/<id>` | The transcript of one autopilot conversation |
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| App | Next.js 16, React 19, TypeScript |
+| Models | Claude (`claude-opus-5-6`, `claude-sonnet-5-6`, `claude-haiku-5-5`) and Sarvam (`sarvam-105b`) |
+| Database | Postgres on Neon |
+| Validation and tests | Zod, Vitest, PGlite |
+| Hosting | Vercel |
+
+## Getting started
+
+You need Node 22 or later, an Anthropic API key and a Sarvam API key.
+
+```bash
+git clone https://github.com/Aasrithakalluri/gtm-agent-sarvam.git
+cd gtm-agent-sarvam
+npm ci
 cp .env.example .env.local   # then fill in the keys
 npm run dev
 ```
 
-Without `DATABASE_URL`, local runs keep data in memory. To work on the pages with no keys at all, run `npm run dev:offline`, which replaces the models with keyword matching and fixed wording.
+Open http://localhost:3000.
+
+**No API keys?** Run `npm run dev:offline`. It replaces the models with keyword matching and fixed wording, so you can work on the pages for free.
+
+## Configuration
+
+Set these in `.env.local`, or in the Vercel project's environment variables.
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Yes | Claude models |
+| `SARVAM_API_KEY` | Yes | Hindi, Marathi and Telugu messages |
+| `IP_HASH_SECRET` | Yes | Any long random string. Hashes IP addresses before they are stored |
+| `DATABASE_URL` | On Vercel | Neon pooled connection string. Without it, local runs keep data in memory |
+| `DAILY_SPEND_CAP_USD` | No | Daily limit on model spend. Default 5 |
+| `RESEARCH_SPEND_CAP_USD` | No | Limit for one lead research run. Default 5 |
+| `INR_PER_USD` | No | Rate used to show Sarvam's rupee cost in dollars |
+| `LLM_MODE` | No | Set to `mock` to run without API keys. Ignored on Vercel |
+
+## Commands
+
+**Develop**
 
 | Command | What it does |
 |---|---|
-| `npm test` | Checks the rules held in code, using fake models. Free. |
-| `npm run test:live` | Runs the acceptance tests, and one for each later fix, against the real models |
-| `npm run check:chips` | Checks that the real classifier reads every suggested reply as intended |
-| `npm run check:yes` | Replays short yes and no replies against the real models |
-| `npm run check:indic` | Measures how often Sarvam's own Hindi, Marathi and Telugu wording passes the checks |
-| `npm run check:meaning` | Checks that a translation which changes the meaning is caught |
+| `npm run dev` | Starts the app with the real models |
+| `npm run dev:offline` | Starts the app without any models |
+| `npm run build` | Makes a production build |
+| `npm run typecheck` | Checks the types |
 | `npm run chat -- sbi-general` | Talks to the agent in the terminal |
 | `npm run samples` | Saves sample transcripts and measured cost to `docs/` |
-| `npm run leads:run` | Finds, researches, checks and scores six companies. Saves to `data/leads/run.json`, and to the database if there is one. The first run cost $2.44. |
-| `npm run leads:find` | Only the search and shortlist |
+| `npm run db:migrate` | Creates the tables and loads the saved research run |
+
+**Test**
+
+| Command | What it does |
+|---|---|
+| `npm test` | Checks the rules held in code, using fake models. Free |
+| `npm run test:live` | Runs whole conversations against the real models |
+| `npm run check:chips` | Checks that every suggested reply is read as intended |
+| `npm run check:yes` | Replays short yes and no replies |
+| `npm run check:indic` | Measures how often Sarvam's own wording passes the checks |
+| `npm run check:meaning` | Checks that a translation which changes the meaning is caught |
+
+**Research leads**
+
+| Command | What it does |
+|---|---|
+| `npm run leads:run` | Finds, researches, checks and scores six companies. The first run cost $2.44 |
+| `npm run leads:find` | Runs only the search and shortlist |
 | `npm run leads:research -- "IndusInd Bank" bank` | Researches one company, without checks or a score |
-| `npm run db:migrate` | Creates the tables and loads the saved research run. Vercel does this on each deploy. |
 
-What was tested, with results, dates and gaps, is in [docs/testing.md](docs/testing.md).
+Apart from `npm test`, the test and research commands call real models and cost money.
 
-## Deploy
+## Architecture
 
-1. Create a Vercel project and add a Neon database to it, which sets `DATABASE_URL`.
-2. Set `ANTHROPIC_API_KEY`, `SARVAM_API_KEY` and `IP_HASH_SECRET` in the project's environment variables.
-3. Deploy. The build creates the tables first and fails if there is no database.
-4. Set a monthly spend limit in both the Anthropic and Sarvam consoles.
+### Outreach conversation
 
-## How it works
-
-Models read and write. Code decides the stage, the limits and when to stop.
+```mermaid
+flowchart LR
+    P["Planner<br/>Opus"] --> W["Writer<br/>Sonnet, Sarvam"]
+    W --> C["Checker<br/>code, then Haiku"]
+    C -->|fails once| W
+    C -->|passes| M["Message sent"]
+    M --> R["Prospect replies"]
+    R --> K["Classifier<br/>Haiku"]
+    K --> S["State machine<br/>code"]
+    S -->|next action| W
+    S -->|done| E["Closed"]
+```
 
 1. **Planner** (`claude-opus-5-6`) picks the angle, once per conversation.
 2. **Writer** (`claude-sonnet-5-6`) drafts each message as sentences, each with the evidence IDs behind it. For Hindi, Marathi and Telugu, `sarvam-105b` then translates the checked draft sentence by sentence. Code confirms that every number and question survived, and the checker compares the meaning with the English.
@@ -64,12 +152,29 @@ Models read and write. Code decides the stage, the limits and when to stop.
 4. **Classifier** (`claude-haiku-5-5`) reads each reply. A score changes only if the quoted words really appear in the message.
 5. **State machine** in `lib/state.ts` chooses the next action.
 
-Lead research is a separate path, in `lib/leads.ts`:
+### Lead research
+
+This is a separate path, in `lib/leads.ts`.
 
 1. **Search** (`claude-sonnet-5-6` with Claude's web search) finds companies that fit `data/icp.json`. Code removes exclusions, `claude-haiku-5-5` ranks the rest, and code keeps six.
 2. **Research** (`claude-sonnet-5-6` with web search and web fetch) collects facts. Quotes and addresses come from the API, not from the model.
 3. **Check.** Code confirms the source, the quote, every number and year, and the company. Then `claude-haiku-5-5` checks that the quote supports the fact.
 4. **Score.** Code scores four tests from 0 to 2, and applies the rule for a lead.
+
+## Project structure
+
+```
+app/          Pages and API routes
+components/   React components
+lib/          Agent, checks, model calls, storage and lead research
+data/         Evidence files and the saved research run
+scripts/      Command-line tools and checks against real models
+tests/        Tests that use fake models
+docs/         Test results, costs, decisions and sample transcripts
+```
+
+<details>
+<summary>Key files</summary>
 
 | File | Holds |
 |---|---|
@@ -87,44 +192,25 @@ Lead research is a separate path, in `lib/leads.ts`:
 | `lib/leads.ts` | Fact checks, scorecard, and the run itself |
 | `lib/thesis.ts` | Scores the thesis accounts the same way, for the comparison on `/leads` |
 
-## Decisions the brief left open
+</details>
 
-- **Planning after the first message is done in code.** The brief's diagram returns to the planner each turn, while its model table allows one planner call per conversation. Code picks the next action and the writer carries it out.
-- **A campaign has three conversations**, one per active account, with the role and mood changing between runs. It counts as three of the 20 conversations allowed per address each day.
-- **Silence moves to day 3, then day 7**, so the second skip is four days. That matches the follow-up days in the brief.
-- **Hindi, Marathi and Telugu messages have a higher word limit**, because the same content can take more words. Telugu openers may also be shorter, because Telugu joins words together.
-- **The agent follows the language the prospect writes in**, and can change at any message. A prospect can also ask for a language or pick one on the page, and the agent then keeps to it. If a change of language is all they ask for, the last message is sent again in the new one. `lib/language.ts` decides.
-- **Mood changes only the suggested replies** a visitor sees. The agent is not told.
-- **A meeting needs a clear yes.** A conditional yes gets the material and two times, never earlier than the day or week the prospect gave, and books nothing.
-- **If a prospect repeats a condition the agent cannot meet**, it notes the request for the Sarvam team and stops. They can write back.
-- **IDFC FIRST Bank was added** from the task note, using the complaints table in its 2025-26 annual report (section 18.12). SBI Life, from the original brief, is listed last as "Planned for February" and cannot be selected.
-- **The agent never brings up the RBI fine on Mahindra Finance.** If asked, it says only that it has nothing to add. `lib/checker.ts` enforces this.
-- **Lenders hear about the RBI rule in force (R4) first.** The draft rule (R3) is a second point at most, and is always called a draft.
+## Testing
 
-### For lead research
+`npm test` passed 118 of 118 on 31 December 2026. The checks against real models were last run on 30 December 2026. Results, costs and gaps are in [docs/testing.md](docs/testing.md).
 
-- **Leads are for show only.** The first plan was to pass the best leads to Autopilot. That was dropped so that no researched company is ever written to. `tests/leads.test.ts` fails if they are connected.
-- **No contact database is used.** Companies come only from public web search.
-- **A page on the company's own website counts as being about the company**, even if the quote does not name it. Many official PDFs do not repeat the name.
-- **Only a count or a trend counts as need.** A fact about who handles complaints does not. This was decided after the first run, and it moved RBL Bank from a lead to "Not now".
-- **"Large" means 5,000 or more** complaints, claims or Ombudsman cases in one period. The figure is a judgement.
-- **If a fact about a staff AI tool fails a check, room for Cowork scores 1**, because the page can no longer say that nothing was found.
-- **Research has its own budget**, `RESEARCH_SPEND_CAP_USD`, $5 a run by default. No new company is started once it is spent.
+An English conversation costs about $0.05 on average, measured over 16 simulated ones. See [docs/cost.md](docs/cost.md).
 
-## Sample conversations and cost
+## Deployment
 
-- [A booked meeting](docs/transcript-booked.md)
-- [An honest failure](docs/transcript-not-booked.md)
-- [Cost per conversation](docs/cost.md), measured from real token usage
+The repository is connected to Vercel, so every push to `main` deploys to production.
 
-The business case, with its assumptions, is on `/how-it-works`.
+To set up a new deployment:
 
-## Facts waiting for a person
-
-Any fact marked `"status": "CONFIRM BEFORE USE"` is removed before a model sees it. To use one, check it and delete the flag.
-
-- **MF2**, Mahindra Finance complaint counts. The figures were not found on the cited page.
-- **P9**, speech benchmark. The figures match the source, but its README says the test was commissioned expecting Sarvam to win, so "independent" may not be fair.
+1. Import the repository into Vercel.
+2. Add a Neon database to the project, which sets `DATABASE_URL`.
+3. Add the required [environment variables](#configuration).
+4. Deploy. The build creates the tables first, and fails if there is no database.
+5. Set a monthly spend limit in both the Anthropic and Sarvam consoles.
 
 ## Known limits
 
@@ -135,3 +221,10 @@ Any fact marked `"status": "CONFIRM BEFORE USE"` is removed before a model sees 
 - Autopilot prospects are AI role-play. Each gets a random hidden situation, and about half are set up so that good answers can win a short demo (see `lib/prospect.ts`). Outcomes say nothing about real reply rates.
 - The checking model can miss a subtle overstatement. The number and ID checks are exact, but cover digits only.
 - Sarvam's API prices in `lib/llm.ts` are introductory rates listed to the end of 2026, and are converted at a fixed rupee rate.
+
+## Documentation
+
+- [Design decisions](docs/decisions.md), including facts still waiting for a person to confirm
+- [What was tested, and what was not](docs/testing.md)
+- [Cost per conversation](docs/cost.md)
+- Sample conversations: [a booked meeting](docs/transcript-booked.md) and [an honest failure](docs/transcript-not-booked.md)
