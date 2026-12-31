@@ -39,6 +39,26 @@ export const ruleInForce = (a: Account) => regulation.find((r) => r.applies_to.i
 /** The fact that links this company to Sarvam already. An opener has to mention it. */
 export const relationshipFact = (a: Account) => (a.warm ? a.facts.find((f) => f.fact.includes("Sarvam")) : undefined);
 
+/**
+ * The fact a first message must lead with, before the link with Sarvam. Most openings have none and start with the link.
+ * A Principal Nodal Officer answers Ombudsman complaints, so for that role the bank's own figures matter most.
+ */
+export const leadFact = (a: Account, role: string) => (a.id === "idfc-first" && /^principal nodal officer$/i.test(role.trim()) ? a.facts.find((f) => f.id === "IF1") : undefined);
+
+/** The rule that goes with that lead: the bank's time limit for answering the RBI Ombudsman. Every other opening uses the rule in force. */
+export const openingRule = (a: Account, role: string) => (leadFact(a, role) ? regulation.find((r) => r.id === "R5") : ruleInForce(a));
+
+/** Facts that show complaints falling. They are no reason to meet, so they are given only to someone who asks. */
+export const FALLING = ["IF2"];
+/** Facts that show why the work is there, strongest first. A follow-up brings one of these before anything about the product. */
+const NEED = ["IF1", "R5", "R4", "R2", "R3", "SG2", "MF4"];
+/** What a follow-up may add, given what they have already been told. */
+export function followUpFacts(a: Account, used: string[]): string[] {
+  const left = evidenceFor(a).map((e) => e.id).filter((id) => !used.includes(id) && !FALLING.includes(id));
+  const need = NEED.filter((id) => left.includes(id));
+  return need.length ? need : left;
+}
+
 const strip = ({ id, fact, source }: Evidence): Evidence => ({ id, fact, source });
 
 export function evidenceFor(account: Account): Evidence[] {

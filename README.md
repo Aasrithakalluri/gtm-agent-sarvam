@@ -46,7 +46,8 @@ Models read and write. Code decides the stage, the limits and when to stop.
 
 | Page | What it shows |
 |---|---|
-| `/` | Play the prospect and talk to the agent |
+| `/` | Outreach. One button writes to three companies, then the visitor answers from a simulated inbox |
+| `/play` | Play the prospect and talk to the agent |
 | `/autopilot` | Hands-free campaigns, with one featured run that booked and one that did not |
 | `/leads` | The last research run: the leads, the companies that did not qualify and why, and a comparison with the thesis accounts |
 | `/how-it-works` | Architecture, model choices, guardrails, limits and the business case |

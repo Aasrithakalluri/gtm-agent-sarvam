@@ -1,5 +1,5 @@
-import { evidenceFor, getAccount, ruleInForce } from "./data";
-import { SLOT_ASK } from "./state";
+import { followUpFacts, getAccount, leadFact, ruleInForce } from "./data";
+import { mayUse, SLOT_ASK } from "./state";
 import type { Action, Conversation, Draft, Indic, Language, Objection, Plan, Sentence } from "./types";
 
 /**
@@ -23,10 +23,10 @@ const WHAT: ByLang<Sentence[]> = {
   te: [s("Indus Cowork ఇలాంటి ఒక ఫైల్‌ను తీసుకుని సంఘటనల క్రమం, నిబంధనల పరిశీలన, లేని ఆధారాల జాబితా, నిర్ణయ నోట్ ముసాయిదా తయారు చేయగలదు."), s("నిర్ణయం తీసుకునేది, సంతకం చేసేది మీ అధికారే.")],
 };
 const READING: ByLang<Sentence> = {
-  en: s("That usually means someone reading the case file, wording and past letters together."),
-  hi: s("इसका मतलब आम तौर पर यह होता है कि किसी को पूरी फ़ाइल, शर्तें और पुराने पत्र साथ में पढ़ने पड़ते हैं।"),
-  mr: s("याचा अर्थ सहसा असा की कुणाला तरी संपूर्ण फाइल, अटी आणि जुनी पत्रे एकत्र वाचावी लागतात."),
-  te: s("అంటే సాధారణంగా ఎవరో ఒకరు మొత్తం ఫైల్, నిబంధనలు, పాత లేఖలు కలిపి చదవాల్సి వస్తుంది."),
+  en: s("That probably means someone reading the case file, wording and past letters together."),
+  hi: s("इसका मतलब शायद यह होता है कि किसी को पूरी फ़ाइल, शर्तें और पुराने पत्र साथ में पढ़ने पड़ते हैं।"),
+  mr: s("याचा अर्थ बहुधा असा की कुणाला तरी संपूर्ण फाइल, अटी आणि जुनी पत्रे एकत्र वाचावी लागतात."),
+  te: s("అంటే బహుశా ఎవరో ఒకరు మొత్తం ఫైల్, నిబంధనలు, పాత లేఖలు కలిపి చదవాల్సి వస్తుంది."),
 };
 const NO_DATA: ByLang<Sentence> = {
   en: s("We would use a made-up case built on your published wording, so no customer data is needed."),
@@ -87,8 +87,22 @@ const LENDER_RULE: Record<"R3" | "R4", ByLang<Sentence>> = {
     te: s("ఇంకా ఖరారు కాని RBI ముసాయిదా నిబంధనల్లో, ఫిర్యాదు పరిష్కారానికి సాధారణ గడువు 30 రోజులు.", "R3"),
   },
 };
+const OMBUDSMAN_RULE: ByLang<Sentence> = {
+  en: s("When the RBI Ombudsman sends a complaint, a bank normally has 15 days to file a written response with documents.", "R5"),
+  hi: s("RBI लोकपाल से शिकायत मिलने पर बैंक को आम तौर पर 15 दिनों के भीतर दस्तावेज़ों के साथ लिखित जवाब देना होता है।", "R5"),
+  mr: s("RBI लोकपालांकडून तक्रार आल्यावर बँकेला साधारणपणे 15 दिवसांच्या आत कागदपत्रांसह लेखी उत्तर द्यावे लागते.", "R5"),
+  te: s("RBI అంబుడ్స్‌మన్ నుంచి ఫిర్యాదు వచ్చాక, బ్యాంక్ సాధారణంగా 15 రోజుల్లోగా పత్రాలతో పాటు రాతపూర్వక సమాధానం ఇవ్వాలి.", "R5"),
+};
+/** For IDFC FIRST Bank's Principal Nodal Officer: the Ombudsman figures first, then the lab in a few words, then the time limit for answering the Ombudsman. */
+const OMBUDSMAN_LEAD: ByLang<Sentence[]> = {
+  en: [s("Your bank's maintainable RBI Ombudsman complaints rose from 3,682 in 2024-25 to 4,824 in 2025-26 (provisional).", "IF1"), s("Your bank and Sarvam also announced a joint R&D Lab.", "IF3"), OMBUDSMAN_RULE.en],
+  hi: [s("RBI लोकपाल के नियमों के तहत मान्य आपके बैंक की शिकायतें 2024-25 में 3,682 से बढ़कर 2025-26 में 4,824 हो गईं (अस्थायी आँकड़ा)।", "IF1"), s("आपके बैंक और Sarvam ने एक साझा R&D Lab की भी घोषणा की है।", "IF3"), OMBUDSMAN_RULE.hi],
+  mr: [s("RBI लोकपालांच्या नियमांनुसार ग्राह्य असलेल्या तुमच्या बँकेच्या तक्रारी 2024-25 मधील 3,682 वरून 2025-26 मध्ये 4,824 झाल्या (तात्पुरता आकडा).", "IF1"), s("तुमची बँक आणि Sarvam ने संयुक्त R&D Lab ची घोषणाही केली आहे.", "IF3"), OMBUDSMAN_RULE.mr],
+  te: [s("RBI అంబుడ్స్‌మన్ నిబంధనల ప్రకారం స్వీకరించదగిన మీ బ్యాంక్ ఫిర్యాదులు 2024-25లో 3,682 నుంచి 2025-26లో 4,824కు పెరిగాయి (తాత్కాలిక సంఖ్య).", "IF1"), s("మీ బ్యాంక్, Sarvam కలిసి ఉమ్మడి R&D Lab ను కూడా ప్రకటించాయి.", "IF3"), OMBUDSMAN_RULE.te],
+};
 function leadFor(c: Conversation, L: Language): Sentence[] {
   const a = getAccount(c.accountId);
+  if (leadFact(a, c.role)) return OMBUDSMAN_LEAD[L];
   return a.type === "insurer" ? LEAD[a.id][L] : [...LEAD[a.id][L], LENDER_RULE[ruleInForce(a) ? "R4" : "R3"][L]];
 }
 const DISCOVERY: ByLang<Sentence> = {
@@ -98,55 +112,85 @@ const DISCOVERY: ByLang<Sentence> = {
   te: s("ఫిర్యాదులకు లేదా వివాదాస్పద కేసులకు కూడా Samur.AI ని విస్తరించే ఆలోచన మీకు ఉందా?", "MF3"),
 };
 
-/** One-line versions of facts, used to give each follow-up something new. */
-const FACT_LINE: [string, ByLang<string>][] = [
-  ["R2", {
+/** Our own reasoning, never a fact from a source: always its own sentence, with "probably" and no citation. */
+const WHOLE_FILE: ByLang<string> = {
+  en: "Disputed cases like these probably need someone to read the whole file.",
+  hi: "ऐसे विवादित मामलों में शायद किसी को पूरी फ़ाइल पढ़नी पड़ती है।",
+  mr: "अशा वादग्रस्त प्रकरणांत बहुधा कुणाला तरी संपूर्ण फाइल वाचावी लागते.",
+  te: "ఇలాంటి వివాదాస్పద కేసుల్లో బహుశా ఎవరో ఒకరు మొత్తం ఫైల్ చదవాల్సి వస్తుంది.",
+};
+const textOf = (x: ByLang<Sentence>): ByLang<string> => ({ en: x.en.text, hi: x.hi.text, mr: x.mr.text, te: x.te.text });
+/** One-line versions of facts, used to give each follow-up something new, and the reasoning that may go with each. */
+const FACT_LINE: Record<string, { fact: ByLang<string>; why?: ByLang<string> }> = {
+  IF1: { fact: textOf({ en: OMBUDSMAN_LEAD.en[0], hi: OMBUDSMAN_LEAD.hi[0], mr: OMBUDSMAN_LEAD.mr[0], te: OMBUDSMAN_LEAD.te[0] }), why: WHOLE_FILE },
+  R5: { fact: textOf(OMBUDSMAN_RULE), why: WHOLE_FILE },
+  R4: { fact: textOf(LENDER_RULE.R4), why: WHOLE_FILE },
+  R3: { fact: textOf(LENDER_RULE.R3), why: WHOLE_FILE },
+  SG2: { why: WHOLE_FILE, fact: {
+    en: "SBI General settled 13,78,376 claims in 2025-26.",
+    hi: "SBI General ने 2025-26 में 13,78,376 दावों का निपटारा किया।",
+    mr: "SBI General ने 2025-26 मध्ये 13,78,376 दावे निकाली काढले.",
+    te: "SBI General 2025-26లో 13,78,376 క్లెయిమ్‌లను పరిష్కరించింది.",
+  } },
+  R2: { why: WHOLE_FILE, fact: {
     en: "If an Ombudsman award is not honoured within 30 days and not appealed, the insurer owes the complainant Rs 5,000 per day.",
     hi: "अगर बीमा कंपनी लोकपाल का निर्णय 30 दिनों में लागू नहीं करती और अपील भी नहीं करती, तो उसे शिकायतकर्ता को Rs 5,000 प्रतिदिन देने होते हैं।",
     mr: "विमा कंपनीने लोकपालांचा निर्णय 30 दिवसांत पाळला नाही आणि अपीलही केले नाही, तर तिला तक्रारदाराला दररोज Rs 5,000 द्यावे लागतात.",
     te: "అంబుడ్స్‌మన్ తీర్పును బీమా కంపెనీ 30 రోజుల్లో అమలు చేయకపోతే, అప్పీల్ కూడా చేయకపోతే, ఫిర్యాదుదారుకు రోజుకు Rs 5,000 చెల్లించాలి.",
-  }],
-  ["IF2", {
-    en: "Your annual report shows 17,170 customer complaints in 2025-26, down from 21,573, and disputed ones usually need a full file read.",
+  } },
+  // Complaints fell, so this is never in a follow-up. It answers someone who asks.
+  IF2: { why: WHOLE_FILE, fact: {
+    en: "Your annual report shows 17,170 customer complaints in 2025-26, down from 21,573 in 2024-25.",
     hi: "आपकी वार्षिक रिपोर्ट के अनुसार 2025-26 में 17,170 ग्राहक शिकायतें मिलीं, जो 2024-25 की 21,573 से कम हैं।",
     mr: "तुमच्या वार्षिक अहवालानुसार 2025-26 मध्ये 17,170 ग्राहक तक्रारी आल्या, 2024-25 मधील 21,573 पेक्षा कमी.",
     te: "మీ వార్షిక నివేదిక ప్రకారం 2025-26లో 17,170 కస్టమర్ ఫిర్యాదులు వచ్చాయి, 2024-25లో వచ్చిన 21,573 కంటే తక్కువ.",
-  }],
-  ["MF4", {
+  } },
+  MF4: { fact: {
     en: "On the October 2026 results call, your CEO said AI spending is directed to revenue, operations and collections.",
     hi: "अक्टूबर 2026 की रिज़ल्ट्स कॉल में आपके CEO ने कहा कि AI पर ख़र्च रेवेन्यू, ऑपरेशंस और कलेक्शंस पर केंद्रित है।",
     mr: "ऑक्टोबर 2026 च्या रिझल्ट्स कॉलमध्ये तुमच्या CEO नी सांगितले की AI वरील खर्च रेव्हेन्यू, ऑपरेशन्स आणि कलेक्शन्सवर केंद्रित आहे.",
     te: "అక్టోబర్ 2026 ఫలితాల కాల్‌లో, AI పై ఖర్చు రెవెన్యూ, ఆపరేషన్స్, కలెక్షన్స్‌పై కేంద్రీకృతమై ఉందని మీ CEO చెప్పారు.",
-  }],
-  ["P2", {
-    en: "Chat in Cowork works in English and 22 Indian languages, which helps when the letters in a file are not in English.",
-    hi: "Cowork में चैट अंग्रेज़ी और 22 भारतीय भाषाओं में काम करती है, जो तब काम आता है जब फ़ाइल के पत्र अंग्रेज़ी में न हों।",
-    mr: "Cowork मधील चॅट इंग्रजी आणि 22 भारतीय भाषांमध्ये चालते, फाइलमधील पत्रे इंग्रजीत नसतील तेव्हा याचा उपयोग होतो.",
-    te: "Cowork లో చాట్ ఇంగ్లిష్‌లోనూ 22 భారతీయ భాషల్లోనూ పనిచేస్తుంది, ఫైల్‌లోని లేఖలు ఇంగ్లిష్‌లో లేనప్పుడు ఇది ఉపయోగపడుతుంది.",
-  }],
-  ["P1", {
-    en: "Cowork returns finished documents and spreadsheets, so the output is a case note your team can edit.",
-    hi: "Cowork तैयार दस्तावेज़ और स्प्रेडशीट देता है, इसलिए नतीजा एक ऐसा केस नोट होता है जिसे आपकी टीम बदल सकती है।",
-    mr: "Cowork तयार दस्तऐवज आणि स्प्रेडशीट देते, त्यामुळे तुमच्या टीमला बदलता येईल अशी केस नोट मिळते.",
-    te: "Cowork పూర్తయిన డాక్యుమెంట్లు, స్ప్రెడ్‌షీట్లు ఇస్తుంది, కాబట్టి మీ టీమ్ మార్చుకోగల కేస్ నోట్ వస్తుంది.",
-  }],
-  ["P5", {
+  } },
+  P2: { fact: {
+    en: "Chat in Cowork works in English and 22 Indian languages.",
+    hi: "Cowork में चैट अंग्रेज़ी और 22 भारतीय भाषाओं में काम करती है।",
+    mr: "Cowork मधील चॅट इंग्रजी आणि 22 भारतीय भाषांमध्ये चालते.",
+    te: "Cowork లో చాట్ ఇంగ్లిష్‌లోనూ 22 భారతీయ భాషల్లోనూ పనిచేస్తుంది.",
+  }, why: {
+    en: "That probably helps when the letters in a file are not in English.",
+    hi: "यह शायद तब काम आए जब फ़ाइल के पत्र अंग्रेज़ी में न हों।",
+    mr: "फाइलमधील पत्रे इंग्रजीत नसतील तेव्हा याचा बहुधा उपयोग होईल.",
+    te: "ఫైల్‌లోని లేఖలు ఇంగ్లిష్‌లో లేనప్పుడు ఇది బహుశా ఉపయోగపడుతుంది.",
+  } },
+  P1: { fact: {
+    en: "Cowork returns finished documents and spreadsheets.",
+    hi: "Cowork तैयार दस्तावेज़ और स्प्रेडशीट देता है।",
+    mr: "Cowork तयार दस्तऐवज आणि स्प्रेडशीट देते.",
+    te: "Cowork పూర్తయిన డాక్యుమెంట్లు, స్ప్రెడ్‌షీట్లు ఇస్తుంది.",
+  }, why: {
+    en: "So the result would probably be a case note your team can edit.",
+    hi: "इसलिए नतीजा शायद ऐसा केस नोट होगा जिसे आपकी टीम बदल सके।",
+    mr: "त्यामुळे तुमच्या टीमला बदलता येईल अशी केस नोट बहुधा मिळेल.",
+    te: "కాబట్టి మీ టీమ్ మార్చుకోగల కేస్ నోట్ బహుశా వస్తుంది.",
+  } },
+  P5: { fact: {
     en: "Sarvam lists ISO 27001:2022 certification and a SOC 2 Type II report available under NDA.",
     hi: "Sarvam ने ISO 27001:2022 प्रमाणन और NDA के तहत उपलब्ध SOC 2 Type II रिपोर्ट सूचीबद्ध की है।",
     mr: "Sarvam ने ISO 27001:2022 प्रमाणपत्र आणि NDA अंतर्गत उपलब्ध SOC 2 Type II अहवाल नमूद केला आहे.",
     te: "Sarvam ISO 27001:2022 సర్టిఫికేషన్‌ను, NDA కింద అందుబాటులో ఉన్న SOC 2 Type II నివేదికను పేర్కొంది.",
-  }],
-  ["P8", {
+  } },
+  P8: { fact: {
     en: "About 2,500 Maharashtra government officials have access to Indus Cowork.",
     hi: "महाराष्ट्र सरकार के लगभग 2,500 अधिकारियों के पास Indus Cowork की पहुँच है।",
     mr: "महाराष्ट्र शासनाच्या सुमारे 2,500 अधिकाऱ्यांना Indus Cowork उपलब्ध आहे.",
     te: "మహారాష్ట్ర ప్రభుత్వంలోని సుమారు 2,500 మంది అధికారులకు Indus Cowork అందుబాటులో ఉంది.",
-  }],
-];
-function newFact(c: Conversation): Sentence {
-  const allowed = new Set(evidenceFor(getAccount(c.accountId)).map((e) => e.id));
-  const [id, line] = FACT_LINE.find(([f]) => allowed.has(f) && !c.usedEvidence.includes(f)) ?? FACT_LINE[2];
-  return s(line[c.language], id);
+  } },
+};
+const factAndWhy = (id: string, L: Language): Sentence[] => { const { fact, why } = FACT_LINE[id]; return [s(fact[L], id), ...(why ? [s(why[L])] : [])]; };
+function newFact(c: Conversation): Sentence[] {
+  const fresh = followUpFacts(getAccount(c.accountId), c.usedEvidence);
+  // Product facts go in the order they are listed above.
+  return factAndWhy(fresh.find((id) => !id.startsWith("P") && id in FACT_LINE) ?? Object.keys(FACT_LINE).find((id) => fresh.includes(id)) ?? "P2", c.language);
 }
 
 const OBJECTION_LINES: Partial<Record<Objection, Sentence[]>> = {
@@ -219,6 +263,34 @@ const NOT_BOOKED: ByLang<Sentence> = {
   mr: s("तुम्ही ते पाहून समाधानी होईपर्यंत काहीही बुक केलेले नाही."),
   te: s("మీరు చూసి సంతృప్తి చెందేవరకు ఏదీ బుక్ కాదు."),
 };
+const LAST_MESSAGE: ByLang<Sentence> = {
+  en: s("This is my last message unless you reply."),
+  hi: s("आपका जवाब न आने पर यह मेरा आख़िरी संदेश है।"),
+  mr: s("तुमचे उत्तर आले नाही तर हा माझा शेवटचा संदेश आहे."),
+  te: s("మీ నుంచి సమాధానం రాకపోతే ఇదే నా చివరి సందేశం."),
+};
+/** Said first when they agree to meet. */
+const WHAT_YOU_SEE: ByLang<Sentence> = {
+  en: s("You will see one made-up case prepared from start to finish, with no customer data."),
+  hi: s("आप एक काल्पनिक केस को शुरू से अंत तक तैयार होते देखेंगे, बिना किसी ग्राहक डेटा के।"),
+  mr: s("तुम्हाला एक काल्पनिक केस सुरुवातीपासून शेवटपर्यंत तयार होताना दिसेल, ग्राहकांच्या डेटाशिवाय."),
+  te: s("ఒక కల్పిత కేసును మొదటి నుంచి చివరి వరకు తయారు చేయడం మీరు చూస్తారు, కస్టమర్ డేటా ఏదీ లేకుండా."),
+};
+const TIMES_AGAIN: ByLang<Sentence> = {
+  en: s("I'm coming back to you about a time for the 20-minute session."),
+  hi: s("20 मिनट की बातचीत के समय के लिए मैं आपको फिर लिख रहा हूँ।"),
+  mr: s("20 मिनिटांच्या चर्चेच्या वेळेसाठी मी तुम्हाला पुन्हा लिहीत आहे."),
+  te: s("20 నిమిషాల సంభాషణ సమయం గురించి మీకు మళ్లీ రాస్తున్నాను."),
+};
+const newTimesQuestion = (c: Conversation): Sentence => {
+  const [a, b] = c.offeredSlots.map((x) => x.label);
+  return {
+    en: s(`${c.condition ? "If it looks right, would" : "Would"} ${a} or ${b} suit you, or would another day be better?`),
+    hi: s(`${c.condition ? "अगर यह ठीक लगे, तो क्या" : "क्या"} ${a} या ${b} आपके लिए ठीक रहेगा, या कोई और दिन बेहतर होगा?`),
+    mr: s(`${c.condition ? "हे योग्य वाटल्यास, " : ""}${a} की ${b} तुम्हाला सोयीचे आहे, की दुसरा दिवस जास्त सोयीचा ठरेल?`),
+    te: s(`${c.condition ? "ఇది సరిగ్గా అనిపిస్తే, " : ""}${a} లేదా ${b} మీకు కుదురుతుందా, లేదా వేరే రోజు మేలా?`),
+  }[c.language];
+};
 const slotQuestion = (c: Conversation): Sentence => {
   const [a, b] = c.offeredSlots.map((x) => x.label);
   return {
@@ -262,16 +334,16 @@ export function template(c: Conversation, a: Action): Draft {
         ? draft([HELLO[L]], leadFor(c, L), WHAT[L], [DISCOVERY[L]])
         : draft([HELLO[L]], [...leadFor(c, L), ...(c.accountId === "sbi-general" ? [READING[L]] : [])], WHAT[L], [NO_DATA[L], MEETING[L]]);
     case "FOLLOW_UP_1":
-      return draft([newFact(c)], [{
+      if (a.ask === SLOT_ASK) return draft([TIMES_AGAIN[L]], [newTimesQuestion(c)]);
+      return draft(newFact(c), [{
         en: s("Would a one-page note be more useful than a call?"),
         hi: s("क्या कॉल के बजाय एक पन्ने का नोट ज़्यादा उपयोगी रहेगा?"),
         mr: s("कॉलऐवजी एका पानाची नोट जास्त उपयोगी ठरेल का?"),
         te: s("కాల్ కంటే ఒక పేజీ నోట్ ఎక్కువ ఉపయోగపడుతుందా?"),
       }[L]]);
     case "FOLLOW_UP_2":
-      return draft([newFact(c)], [{
-        en: s("This is my last message unless you reply."), hi: s("आपका जवाब न आने पर यह मेरा आख़िरी संदेश है।"), mr: s("तुमचे उत्तर आले नाही तर हा माझा शेवटचा संदेश आहे."), te: s("మీ నుంచి సమాధానం రాకపోతే ఇదే నా చివరి సందేశం."),
-      }[L], {
+      if (a.ask === SLOT_ASK) return draft([LAST_MESSAGE[L]], [newTimesQuestion(c)]);
+      return draft(newFact(c).slice(0, 1), [LAST_MESSAGE[L], {
         en: s("Is this yours to look at, or does another role own it?"), hi: s("क्या यह काम आपके पास है, या कोई और पद इसे देखता है?"), mr: s("हे काम तुमच्याकडे आहे की दुसरे पद पाहते?"), te: s("ఈ పని మీరే చూస్తారా, లేదా వేరే హోదాలో ఉన్నవారు చూస్తారా?"),
       }[L]]);
     case "BOOK":
@@ -326,13 +398,14 @@ export function template(c: Conversation, a: Action): Draft {
     case "SEND_MATERIAL": case "OFFER_SLOTS": {
       const known = a.objection && (L === "en" ? OBJECTION_LINES[a.objection] : INDIC_OBJECTION[a.objection]?.[L]);
       const sent = (a.material ?? []).map((m) => SENT[m][L]);
-      return draft([...(a.sayAi ? [YES_AI[L]] : []), ...(known || [])], sent, [...(sent.length && c.condition ? [NOT_BOOKED[L]] : []), closingQuestion(c, a)].filter(Boolean));
+      return draft([...(a.sayAi ? [YES_AI[L]] : []), ...(a.firstYes ? [WHAT_YOU_SEE[L]] : []), ...(known || [])], sent, [...(sent.length && c.condition ? [NOT_BOOKED[L]] : []), closingQuestion(c, a)].filter(Boolean));
     }
     case "ASK_OWNER":
       return draft([{ en: s("Thank you for telling me."), hi: s("बताने के लिए धन्यवाद।"), mr: s("सांगितल्याबद्दल धन्यवाद."), te: s("చెప్పినందుకు ధన్యవాదాలు.") }[L], askSentence(L, a.ask)]);
     default: {
       const known = a.objection && (L === "en" ? OBJECTION_LINES[a.objection] : INDIC_OBJECTION[a.objection]?.[L]);
-      const body = [...(a.sayAi ? [YES_AI[L]] : []), ...(known || (a.sayAi ? [] : [a.nothingAsked ? NOTED[L] : UNKNOWN[L]]))];
+      const asked = c.messages.at(-1), falling = c.accountId === "idfc-first" && !known && asked?.from === "prospect" && mayUse({ ...c, messages: [asked] }, "IF2") && factAndWhy("IF2", L);
+      const body = [...(a.sayAi ? [YES_AI[L]] : []), ...(known || falling || (a.sayAi ? [] : [a.nothingAsked ? NOTED[L] : UNKNOWN[L]]))];
       if (a.waiting) return draft([...(known || []), NOT_BOOKED[L]], [{
         en: s("Take your time with it. You can reply here when you are ready."), hi: s("आराम से देख लीजिए। तैयार होने पर यहीं जवाब दे दीजिए।"), mr: s("सावकाश पाहा. तयार झाल्यावर इथेच उत्तर द्या."), te: s("నిదానంగా చూడండి. సిద్ధమైనప్పుడు ఇక్కడే సమాధానం ఇవ్వండి."),
       }[L]]);
@@ -361,7 +434,7 @@ export function defaultPlan(c: Conversation): Plan {
   const lead = leadFor(c, "en");
   return {
     trigger: lead[0].text,
-    pain: "Someone has to read the whole case file, the wording and past letters together before replying.",
+    pain: "Someone probably has to read the whole case file, the wording and past letters together before replying.",
     proof: "Cowork prepares a timeline, clause check, missing evidence list and draft decision note from one case file.",
     ask: getAccount(c.accountId).discovery_question ?? "20 minutes to watch Cowork work through a made-up case.",
     evidence_ids: lead.flatMap((x) => x.evidence_ids),

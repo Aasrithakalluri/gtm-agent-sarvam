@@ -6,7 +6,7 @@ import { callModel, isMock, Meter } from "./llm";
 import { asksForLanguage, LANGUAGE_NAME, languageOf } from "./language";
 import { linkFor } from "./materials";
 import { classifierInput, CLASSIFIER_SYSTEM, plannerInput, PLANNER_SYSTEM, TRANSLATOR_SYSTEM, translatorInput, writerInput, writerSystem } from "./prompts";
-import { dayAfter, planSlots, withStatedWeek } from "./slots";
+import { dayAfter, hasPassed, planSlots, simulatedNow, withStatedWeek } from "./slots";
 import {
   applyClassification, canReceive, cleanRole, decide, emptyScorecard, isClosed, languageAction, MAX_UNANSWERED, nextQuestion, readShortReply, SLOT_ASK, openingAction, routeFor, saysStop, silenceStep, stageAfter, unanswered,
 } from "./state";
@@ -19,7 +19,7 @@ import {
 export class Closed extends Error {}
 
 export function newConversation(o: {
-  accountId: string; role: string; language: Language; mood?: Mood | null; mode: "play" | "autopilot"; campaignId?: string | null; referredFrom?: string | null;
+  accountId: string; role: string; language: Language; mood?: Mood | null; mode: Conversation["mode"]; campaignId?: string | null; inboxId?: string | null; referredFrom?: string | null;
 }): Conversation {
   getAccount(o.accountId);
   const now = new Date().toISOString();
@@ -28,7 +28,7 @@ export function newConversation(o: {
     id: randomUUID(), mode: o.mode, accountId: o.accountId, role: o.role, language: o.language, mood: o.mood ?? null,
     stage: "RESEARCHED", day: 0, plan: null, scorecard: emptyScorecard(o.role), interested: false, declines: 0, topics: [], objections: [], unknowns: [],
     usedEvidence: [], askedFields: [], slot: null, route: null, handoff: null, referredRole: null, referredFrom: o.referredFrom ?? null,
-    campaignId: o.campaignId ?? null, nextAction: "Write the first message", lastReason: "", messages: [], costUsd: 0, error: null, createdAt: now, updatedAt: now,
+    campaignId: o.campaignId ?? null, inboxId: o.inboxId ?? null, nextAction: "Write the first message", lastReason: "", messages: [], costUsd: 0, error: null, createdAt: now, updatedAt: now,
   };
 }
 
@@ -73,13 +73,16 @@ export async function receive(c: Conversation, text: string, meter: Meter, now =
   k.requested_time = withStatedWeek(k.requested_time, text);
   if (k.language_requested) k.questions = k.questions.filter((q) => !asksForLanguage(q));
   applyClassification(c, k, text);
-  const action = languageAction(c, k) ?? decide(c, k);
+  let action = languageAction(c, k) ?? decide(c, k);
+  const today = simulatedNow(c.day, now), plan = planSlots(k.requested_time, c.notBefore, today);
+  // A holiday, or an offered time that has gone by since, cannot be booked. Offer two that can.
+  if (action.kind === "BOOK" && (action.pick === undefined ? !plan.exact : hasPassed(c.offeredSlots[action.pick], today))) action = { ...action, kind: "OFFER_SLOTS", reason: "That day is not available, so offer two times that are.", ask: SLOT_ASK, pick: undefined };
+  if (action.kind === "OFFER_SLOTS" && !action.restate && !c.messages.some((m) => m.action === "OFFER_SLOTS")) action.firstYes = true;
   if (requested && !action.restate) action.switched = true;
   if (k.language_requested === "other" && action.kind !== "LANGUAGES" && c.messages.findLast((m) => m.from === "agent")?.action !== "LANGUAGES") action.cannotWrite = true;
   if (c.language !== before && !action.restate) action.reason = `${c.replyIn ? `${LANGUAGE_NAME[c.language]} was asked for` : `They wrote in ${LANGUAGE_NAME[c.language]}`}, so the agent now writes in it. ${action.reason}`;
   if (k.asks_if_ai) action.sayAi = true;
   if (k.intent !== "question" && !k.objection && !/[?？]/.test(text)) action.nothingAsked = true;
-  const plan = planSlots(k.requested_time, c.notBefore, now);
   c.notBefore = plan.notBefore;
   if (action.kind === "BOOK") {
     c.slot = action.pick === undefined ? plan.exact! : c.offeredSlots[action.pick];
@@ -88,7 +91,7 @@ export async function receive(c: Conversation, text: string, meter: Meter, now =
     let { options } = plan;
     // Never offer the same pair twice. Move on past the later of the two.
     const last = c.offeredSlots[1];
-    if (last && (k.slot_choice === "neither" || options[0].iso === c.offeredSlots[0].iso)) options = planSlots(null, dayAfter(last), now).options;
+    if (last && (k.slot_choice === "neither" || options[0].iso === c.offeredSlots[0].iso)) options = planSlots(null, dayAfter(last), today).options;
     c.offeredSlots = options;
   }
   if (action.kind === "REFER_CLOSE") c.referredRole = cleanRole(k.referred_role!) || "the role they named";
@@ -103,10 +106,15 @@ export function pickLanguage(c: Conversation, replyIn: Language | null | undefin
 }
 
 /** The prospect says nothing. Moves the clock and follows up if one is due. */
-export async function staySilent(c: Conversation, meter: Meter): Promise<void> {
+export async function staySilent(c: Conversation, meter: Meter, now = new Date()): Promise<void> {
   if (isClosed(c.stage)) throw new Closed("This conversation has ended, so nothing more will be sent.");
   const step = silenceStep(c);
   c.day += step.days;
+  if (step.action?.ask === SLOT_ASK) {
+    // Two times they have not seen, after the simulated day and not before any date they gave.
+    const from = [dayAfter(c.offeredSlots[1]), c.notBefore ?? ""].sort().at(-1)!;
+    c.offeredSlots = planSlots(null, from, simulatedNow(c.day, now)).options;
+  }
   if (step.action) return send(c, step.action, meter);
   c.stage = "NO_RESPONSE";
   c.lastReason = `${unanswered(c) >= MAX_UNANSWERED ? `${MAX_UNANSWERED} messages went unanswered` : "The message limit was reached"}, so the agent stopped.`;

@@ -14,7 +14,10 @@ Choices the brief left open, and why they were made.
 - **If a prospect repeats a condition the agent cannot meet**, it notes the request for the Sarvam team and stops. They can write back.
 - **IDFC FIRST Bank was added** from the task note, using the complaints table in its 2025-26 annual report (section 18.12). SBI Life, from the original brief, is listed last as "Planned for February" and cannot be selected.
 - **The agent never brings up the RBI fine on Mahindra Finance.** If asked, it says only that it has nothing to add. `lib/checker.ts` enforces this.
-- **Lenders hear about the RBI rule in force (R4) first.** The draft rule (R3) is a second point at most, and is always called a draft.
+- **Lenders hear about the RBI rule in force (R4) first.** The draft rule (R3) is a second point at most, and is always called a draft. The exception is IDFC FIRST Bank's Principal Nodal Officer, whose first email leads with Ombudsman complaints and so uses the 15-day limit for answering the Ombudsman (R5, clause 14(2) of the 2026 scheme, read on 31 December 2026).
+- **A follow-up depends on where things stood.** Someone who was offered times gets two new ones and no pitch. Anyone else gets one new fact that shows why the work is there.
+- **Falling complaints are not a reason to meet.** IDFC FIRST Bank's total (IF2) is given only if they ask about it.
+- **Meeting times follow the simulated day**, and skip weekends, 1 January and 26 January.
 
 ## Lead research
 

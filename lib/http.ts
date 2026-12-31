@@ -2,12 +2,23 @@ import { z } from "zod";
 import { Closed } from "./agent";
 import { ModelUnavailable, type Step } from "./llm";
 import { UserError } from "./service";
+import type { Conversation } from "./types";
 
 /** Vercel sets these headers itself, so a visitor cannot forge them there. */
 export const clientIp = (req: Request) =>
   req.headers.get("x-vercel-forwarded-for")?.split(",")[0].trim() || req.headers.get("x-real-ip") || "local";
 
 export const isUuid = (s: string) => z.uuid().safeParse(s).success;
+
+/** Holds the ID of this visitor's own Outreach inbox. Scripts on the page cannot read it. */
+export const INBOX_COOKIE = "outreach_inbox";
+export const inboxCookie = (id: string) => `${INBOX_COOKIE}=${id}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${30 * 86_400}${process.env.VERCEL ? "; Secure" : ""}`;
+export function inboxOf(req: Request): string | null {
+  const id = req.headers.get("cookie")?.split(/;\s*/).find((p) => p.startsWith(`${INBOX_COOKIE}=`))?.slice(INBOX_COOKIE.length + 1);
+  return id && isUuid(id) ? id : null;
+}
+/** An Outreach email opens only for the visitor whose inbox it is in. Every other conversation opens by its link, as before. */
+export const mayOpen = (c: Conversation, inboxId: string | null | undefined) => c.mode !== "outreach" || (!!inboxId && c.inboxId === inboxId);
 
 const NDJSON = "application/x-ndjson";
 /**

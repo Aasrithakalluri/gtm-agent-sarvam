@@ -1,4 +1,4 @@
-import { getAccount } from "./data";
+import { FALLING, getAccount } from "./data";
 import { asksForLanguage, LANGUAGE_NAME } from "./language";
 import { FIELD_LABEL } from "./labels";
 import { namesDay } from "./slots";
@@ -275,16 +275,25 @@ export function stageAfter(c: Conversation, a: Action): Stage {
   }
 }
 
+/** They agreed to meet, or were offered times, and have not turned a call down. A follow-up then is about the time, not the pitch. */
+export const talkingTimes = (c: Conversation) => c.offeredSlots.length === 2 && !c.refusedCall;
+
+const COMPLAINTS = /complaint|grievance|शिकायत|तक्रार|ఫిర్యాదు/iu;
+const HOW_MANY = /how many|total|number|figure|count|volume|trend|\b(?:fall|fell|down|drop|declin|decreas|reduc|lower|fewer|less|rise|rose|rising|gone up|went up)|कितनी|कुल|घट|कम|आँकड़|किती|एकूण|आकड|ఎన్ని|మొత్తం|తగ్గ|సంఖ్య/iu;
+/** A fact that shows complaints falling is used only once they have asked how many there are, or which way they are going. */
+export const mayUse = (c: Conversation, id: string) => !FALLING.includes(id) || c.messages.some((m) => m.from === "prospect" && COMPLAINTS.test(m.text) && HOW_MANY.test(m.text));
+
 /** How far "stay silent" moves the clock, and what happens when it gets there. */
 export function silenceStep(c: Conversation): { days: number; action: Action | null } {
   const n = unanswered(c);
   const total = agentMessages(c).length;
   if (n >= MAX_UNANSWERED || total >= MAX_AGENT_MESSAGES) return { days: 3, action: null };
   const days = FOLLOW_UP_DAYS[n - 1] - (n > 1 ? FOLLOW_UP_DAYS[n - 2] : 0);
+  if (talkingTimes(c)) return { days, action: { kind: n === 1 ? "FOLLOW_UP_1" : "FOLLOW_UP_2", reason: `They were offered times and then went quiet for ${FOLLOW_UP_DAYS[n - 1]} days. Offer two new ones, and do not pitch again.`, ask: SLOT_ASK } };
   return {
     days,
     action: n === 1
-      ? { kind: "FOLLOW_UP_1", reason: "No reply for 3 days. Follow up once with a fact they have not seen.", ask: SUMMARY_ASK }
+      ? { kind: "FOLLOW_UP_1", reason: "No reply for 3 days. Follow up once with a new fact that shows why the work is there.", ask: SUMMARY_ASK }
       : { kind: "FOLLOW_UP_2", reason: "No reply for 7 days. Last follow-up, with a new fact and a smaller ask.", ask: YOURS_ASK },
   };
 }
