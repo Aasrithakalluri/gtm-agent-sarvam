@@ -8,7 +8,12 @@ const IST_OFFSET = 5.5 * 3600_000, DAY = 86_400_000;
 const todayInIndia = (now: Date) => new Date(Math.floor((now.getTime() + IST_OFFSET) / DAY) * DAY);
 const plus = (d: Date, days: number) => new Date(d.getTime() + days * DAY);
 const latest = (...ds: (Date | null)[]) => ds.reduce<Date>((a, b) => (b && b > a ? b : a), new Date(0));
-const workday = (d: Date) => { while ([0, 6].includes(d.getUTCDay())) d = plus(d, 1); return d; };
+/** New Year's Day and Republic Day, as MM-DD. */
+const isHoliday = (d: Date) => ["01-01", "01-26"].includes(isoDay(d).slice(5));
+const workday = (d: Date) => { while ([0, 6].includes(d.getUTCDay()) || isHoliday(d)) d = plus(d, 1); return d; };
+/** Today in the simulation. Staying silent moves it ahead of the real date. */
+export const simulatedNow = (day: number, now = new Date()) => new Date(now.getTime() + day * DAY);
+export const hasPassed = (s: Slot, now: Date) => Date.parse(s.iso) <= now.getTime();
 const onOrAfter = (d: Date, weekday: number) => plus(d, (weekday - d.getUTCDay() + 7) % 7);
 export const isoDay = (d: Date) => d.toISOString().slice(0, 10);
 
@@ -42,7 +47,8 @@ function earliest(t: RequestedTime | null, floor: Date | null, now: Date): Date 
   }[t.week];
   if (t.day && t.day !== "today" && t.day !== "tomorrow") {
     // A weekday on its own means the next one that is not before anything they said earlier.
-    const d = onOrAfter(latest(tomorrow, week || floor), WEEKDAYS.indexOf(t.day));
+    let d = onOrAfter(latest(tomorrow, week || floor), WEEKDAYS.indexOf(t.day));
+    if (!week && !t.after && isHoliday(d)) d = plus(d, 7);
     return plus(d, t.after ? 1 : 0);
   }
   if (t.day) return plus(tomorrow, t.after ? 1 : 0);
@@ -51,14 +57,14 @@ function earliest(t: RequestedTime | null, floor: Date | null, now: Date): Date 
 
 /**
  * Mock slots in India time, on weekdays. Nothing is written to any calendar.
- * `exact` is the time to book if they named a day. `options` are two times to choose from.
+ * `exact` is the time to book if they named a day, or null if that day is a holiday. `options` are two times to choose from.
  */
 export function planSlots(t: RequestedTime | null, notBefore: string | null, now = new Date()): { exact: Slot | null; options: [Slot, Slot]; notBefore: string | null } {
   const floor = notBefore ? new Date(`${notBefore}T00:00:00Z`) : null;
   const wanted = earliest(t, floor, now);
   const day = workday(wanted ?? latest(plus(todayInIndia(now), 1), floor));
   const h = t?.hour_24 ?? null, hour = h !== null && h >= 9 && h <= 18 ? h : null;
-  const exact = namesDay(t) ? slot(day, hour ?? 11) : null;
+  const exact = namesDay(t) && !(wanted && isHoliday(wanted)) ? slot(day, hour ?? 11) : null;
   const second = exact && hour === null ? slot(day, 15) : slot(workday(plus(day, 1)), hour ?? 15);
   return { exact, options: [slot(day, hour ?? 11), second], notBefore: wanted ? isoDay(wanted) : notBefore };
 }
@@ -66,4 +72,4 @@ export function planSlots(t: RequestedTime | null, notBefore: string | null, now
 export const dayAfter = (s: Slot) => isoDay(plus(todayInIndia(new Date(s.iso)), 1));
 
 export const pickSlot = (day: RequestedTime["day"], hour: number | null, now = new Date()): Slot =>
-  planSlots({ day: day ?? "tomorrow", week: null, date: null, after: false, hour_24: hour }, null, now).exact!;
+  planSlots({ day: day ?? "tomorrow", week: null, date: null, after: false, hour_24: hour }, null, now).exact ?? planSlots(null, null, now).options[0];

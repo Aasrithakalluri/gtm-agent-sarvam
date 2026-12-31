@@ -59,7 +59,7 @@ describe("1. a conditional yes", () => {
     const label = (t: Parameters<typeof planSlots>[0], floor: string | null = null) => planSlots(t, floor, WED).options[0].label;
     expect(label(on(null, { week: "next_week" }))).toMatch(/^Monday 4 January/);
     expect(label(on(null, { week: "week_after_next" }))).toMatch(/^Monday 11 January/);
-    expect(label(on(null, { week: "next_month" }))).toMatch(/^Friday 1 January/);
+    expect(label(on(null, { week: "next_month" }))).toMatch(/^Monday 4 January/);
     expect(label(on(null, { date: { day: 10, month: 1 }, after: true }))).toMatch(/^Monday 11 January/);
     expect(label(null, "2027-01-04")).toMatch(/^Monday 4 January/);
     expect(planSlots(on("tuesday", { week: "week_after_next" }), null, WED).exact!.label).toMatch(/^Tuesday 12 January/);
@@ -163,7 +163,7 @@ describe("4. lenders", () => {
   it("leads with the rule in force, and always calls the draft a draft", async () => {
     for (const a of accounts.filter((x) => x.type !== "insurer")) for (const language of LANGUAGES) {
       const c = await started(a.id, language, a.roles[0]);
-      expect(c.messages[0].sentences!.flatMap((s) => s.evidence_ids), a.id).toContain("R4");
+      expect(c.messages[0].sentences!.flatMap((s) => s.evidence_ids), a.id).toContain(a.id === "idfc-first" ? "R5" : "R4");
       expect(ruleProblems(c, act, one("RBI rules set a 30-day limit.", "R3"))).not.toEqual([]);
     }
     expect(getAccount("idfc-first").facts.map((f) => f.id)).toContain("IF3");
@@ -210,7 +210,7 @@ describe("6. companies that already work with Sarvam", () => {
   it("leads with the Ombudsman figures for IDFC FIRST Bank's Principal Nodal Officer, then the lab in one short sentence", async () => {
     for (const language of LANGUAGES) {
       const c = await started("idfc-first", language, "Principal Nodal Officer"), said = c.messages[0].sentences!;
-      expect(said.flatMap((s) => s.evidence_ids)).toEqual(["IF1", "IF3", "R4"]);
+      expect(said.flatMap((s) => s.evidence_ids)).toEqual(["IF1", "IF3", "R5"]);
       expect(said[1].text).toMatch(/3,682[\s\S]*4,824/);
       expect(c.plan!.evidence_ids[0]).toBe("IF1");
     }

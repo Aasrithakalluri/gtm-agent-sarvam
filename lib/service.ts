@@ -47,7 +47,7 @@ async function turn(id: string, fn: (c: Conversation, m: Meter) => Promise<void>
   }
 }
 
-export async function start(ip: string, o: { accountId: string; role: string; language: Language; mood: Mood | null; referredFrom?: string; mode?: "play" | "outreach"; campaignId?: string | null }, onStep?: OnStep): Promise<Conversation> {
+export async function start(ip: string, o: { accountId: string; role: string; language: Language; mood: Mood | null; referredFrom?: string; mode?: "play" | "outreach"; inboxId?: string | null }, onStep?: OnStep): Promise<Conversation> {
   await assertBudget();
   await takeQuota(ip, 1);
   const c = newConversation({ mode: "play", ...o });
@@ -70,7 +70,7 @@ export async function silence(id: string, onStep?: OnStep, replyIn?: ReplyIn, on
 export async function startReferral(ip: string, id: string, onStep?: OnStep) {
   const c = await store().get(id);
   if (!c?.referredRole || c.stage !== "REFERRED") throw new UserError("There is no referral to follow here.");
-  return start(ip, { accountId: c.accountId, role: c.referredRole, language: c.language, mood: c.mood, referredFrom: c.role, ...(c.mode === "outreach" ? { mode: c.mode, campaignId: c.campaignId } : {}) }, onStep);
+  return start(ip, { accountId: c.accountId, role: c.referredRole, language: c.language, mood: c.mood, referredFrom: c.role, ...(c.mode === "outreach" ? { mode: c.mode, inboxId: c.inboxId } : {}) }, onStep);
 }
 
 /** Creates one conversation per account. runCampaign then works through them with nobody typing. */
@@ -93,7 +93,7 @@ export async function createOutreach(ip: string): Promise<string> {
   await takeQuota(ip, OUTREACH.length);
   const id = randomUUID();
   for (const { accountId } of OUTREACH)
-    await store().create(newConversation({ accountId, role: getAccount(accountId).roles[0], language: "en", mode: "outreach", campaignId: id }));
+    await store().create(newConversation({ accountId, role: getAccount(accountId).roles[0], language: "en", mode: "outreach", inboxId: id }));
   return id;
 }
 /** Writes the first email. Asking twice changes nothing, so a refresh or "Try again" cannot send it twice. */
@@ -101,7 +101,7 @@ export async function writeFirst(id: string, onStep?: OnStep) {
   await assertBudget();
   return turn(id, async (c, m) => { if (!c.messages.length) await open(c, m); }, onStep);
 }
-export const inbox = async (id: string) => inOrder((await store().campaign(id)).filter((c) => c.mode === "outreach"));
+export const inbox = async (id: string) => inOrder(await store().inbox(id));
 
 const RUN_BUDGET_MS = 230_000;
 export async function runCampaign(id: string): Promise<void> {

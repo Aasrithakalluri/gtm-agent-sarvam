@@ -18,7 +18,7 @@ export function inboxOf(req: Request): string | null {
   return id && isUuid(id) ? id : null;
 }
 /** An Outreach email opens only for the visitor whose inbox it is in. Every other conversation opens by its link, as before. */
-export const mayOpen = (c: Conversation, inboxId: string | null | undefined) => c.mode !== "outreach" || (!!inboxId && c.campaignId === inboxId);
+export const mayOpen = (c: Conversation, inboxId: string | null | undefined) => c.mode !== "outreach" || (!!inboxId && c.inboxId === inboxId);
 
 const NDJSON = "application/x-ndjson";
 /**

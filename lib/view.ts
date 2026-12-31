@@ -9,7 +9,7 @@ export function toView(c: Conversation) {
   const account = getAccount(c.accountId);
   const used = new Set(c.messages.flatMap((m) => m.sentences?.flatMap((s) => s.evidence_ids) ?? []));
   const evidence: Record<string, Evidence> = Object.fromEntries(evidenceFor(account).filter((e) => used.has(e.id)).map((e) => [e.id, e]));
-  const { campaignId: _campaign, usedEvidence: _used, askedFields: _asked, ...rest } = c;
+  const { campaignId: _campaign, inboxId: _inbox, usedEvidence: _used, askedFields: _asked, ...rest } = c;
   return {
     ...rest,
     messages: c.messages.map(({ english: _english, ...m }) => ({ ...m, checkNotes: m.checkNotes?.map((n) => (n.startsWith("Model call failed") ? "A model did not answer in time, so wording kept in code was used." : n)) })),

@@ -49,6 +49,8 @@ export interface Action {
   sayAi?: boolean;
   /** They made a statement and asked nothing, so there is nothing to say "I don't know" to. */
   nothingAsked?: boolean;
+  /** They have just said yes to a meeting, so start with what they will see. */
+  firstYes?: boolean;
   /** They have turned down a meeting, so this message must not offer one. */
   declined?: boolean;
 }
@@ -152,6 +154,8 @@ export interface Conversation {
   referredRole: string | null;
   referredFrom: string | null;
   campaignId: string | null;
+  /** The Outreach inbox this email is in. Only its visitor may open it. */
+  inboxId: string | null;
   nextAction: string;
   lastReason: string;
   messages: Message[];
@@ -163,7 +167,7 @@ export interface Conversation {
 
 /** Fields added after the first release. Also fills in conversations stored before then. */
 export const laterFields = () => ({
-  replyIn: null, refusedCall: false, step: null, condition: null, notBefore: null, offeredSlots: [], materialsSent: [], questions: [], concerns: [], details: [],
+  inboxId: null, replyIn: null, refusedCall: false, step: null, condition: null, notBefore: null, offeredSlots: [], materialsSent: [], questions: [], concerns: [], details: [],
 }) satisfies Partial<Conversation>;
 
 export const DraftSchema = z.object({

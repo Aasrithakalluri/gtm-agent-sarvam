@@ -17,6 +17,7 @@ const SOURCES: Record<string, { name: string; kind: string }> = {
   "https://www.caalley.com/irdai_mc/MC_Protection_of_Policyholders_interests_2024.pdf": { name: "IRDAI master circular on protecting policyholders' interests, 2024", kind: "Regulator's document, copy hosted by caalley.com (PDF)" },
   "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13271": { name: "Reserve Bank of India, directions for banks", kind: "Regulator's own page" },
   "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13274": { name: "Reserve Bank of India, directions for finance companies", kind: "Regulator's own page" },
+  "https://bandhan.bank.in/sites/default/files/2026-07/RBI-Integrated-Ombudsman-Scheme-2026.pdf": { name: "Reserve Bank Integrated Ombudsman Scheme 2026, clause 14(2)", kind: "Regulator's document, copy hosted by Bandhan Bank (PDF)" },
   "https://taxguru.in/rbi/rbi-issues-draft-directions-strengthen-grievance-redress-mechanism-banks-nbfcs.html": { name: "TaxGuru, on the RBI's draft complaint-handling rules", kind: "Article about the regulator's draft" },
 };
 /** Sites the research run used often, where the address alone does not say whose page it is. */

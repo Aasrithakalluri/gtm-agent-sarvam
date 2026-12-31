@@ -373,7 +373,7 @@ describe("evidence", () => {
     expect(pickSlot("tuesday", null, wed).label).toBe("Tuesday 5 January, 11:00 IST");
     expect(pickSlot("tomorrow", 15, wed)).toEqual({ label: "Thursday 31 December, 15:00 IST", iso: "2026-12-31T09:30:00.000Z" });
     expect(pickSlot("saturday", 3, wed).label).toBe("Monday 4 January, 11:00 IST");
-    expect(pickSlot("today", null, new Date("2026-12-30T20:00:00Z")).label).toBe("Friday 1 January, 11:00 IST");
+    expect(pickSlot("today", null, new Date("2026-12-30T20:00:00Z")).label).toBe("Monday 4 January, 11:00 IST");
   });
 });
 

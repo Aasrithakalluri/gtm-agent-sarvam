@@ -90,12 +90,14 @@ describe("the preview", () => {
 describe("the visitor is the prospect", () => {
   it("the simulated prospect never replies, even if the inbox is run as a campaign", async () => {
     const v = visitor(), [r] = await v.run();
-    const id = (await store().get(r.id))!.campaignId!;
+    const saved = (await store().get(r.id))!, id = saved.inboxId!;
+    // Without a campaign ID, neither this Autopilot nor an older version sharing the database can list or run it.
+    expect(saved.campaignId).toBeNull();
     await runCampaign(id);
     expect((await getCampaign(new Request("http://x/"), { params: Promise.resolve({ id }) })).status).toBe(404);
     expect(await (await getCampaigns()).json()).toEqual([]);
     expect(jobs).not.toContain("prospect");
-    for (const c of await store().campaign(id)) expect(c.messages.map((m) => m.from)).toEqual(["agent"]);
+    for (const c of await store().inbox(id)) expect(c.messages.map((m) => m.from)).toEqual(["agent"]);
   });
   it("a follow-up lands in the same thread, and the agent stops after the last one", async () => {
     const v = visitor(), id = (await v.run())[0].id, seen = [];
@@ -164,7 +166,9 @@ describe("privacy", () => {
       expect((await other.open(mine[0].id)).status).toBe(404);
       for (const action of ["open", "reply", "silence", "referral"]) expect((await other.act(mine[0].id, action, { text: "Hello" })).status).toBe(404);
     }
-    expect((await a.open(mine[0].id)).status).toBe(200);
+    const seen = await a.open(mine[0].id);
+    expect(seen.status).toBe(200);
+    expect(await seen.json()).not.toHaveProperty("inboxId");
   });
   it("a Play the prospect conversation still opens by its link, without email headers", async () => {
     const made = await (await visitor().play()).json(), res = await visitor().open(made.id);

@@ -16,8 +16,9 @@ export interface Store {
   take(key: string, amount: number, limit: number): Promise<boolean>;
   spentTodayUsd(): Promise<number>;
   campaign(id: string): Promise<Conversation[]>;
-  /** For the Autopilot page, which anyone can see. A visitor's own outreach inbox is never in it. */
   recentCampaigns(limit: number): Promise<Conversation[]>;
+  /** One visitor's Outreach emails. These have no campaign ID, so nothing that lists or runs campaigns can find them. */
+  inbox(id: string): Promise<Conversation[]>;
   /** Research runs are kept apart from conversations, and so is what they cost. */
   saveLeadRun(r: LeadRun): Promise<void>;
   lastLeadRun(): Promise<LeadRun | null>;
@@ -96,8 +97,9 @@ export class PgStore implements Store {
   async get(id: string) { return (await this.load("where id = $1", [id]))[0] ?? null; }
   async campaign(id: string) { return this.load("where campaign_id = $1 order by created_at, id", [id]); }
   async recentCampaigns(limit: number) {
-    return this.load(`where campaign_id in (select campaign_id from conversations where campaign_id is not null and mode <> 'outreach' group by campaign_id order by min(created_at) desc limit $1) order by created_at desc, id`, [limit]);
+    return this.load(`where campaign_id in (select campaign_id from conversations where campaign_id is not null group by campaign_id order by min(created_at) desc limit $1) order by created_at desc, id`, [limit]);
   }
+  async inbox(id: string) { return this.load("where mode = 'outreach' and state->>'inboxId' = $1 order by created_at, id", [id]); }
   async lock(id: string, seconds: number) {
     const { rows } = await this.db.query(
       `update conversations set locked_until = now() + make_interval(secs => $2) where id = $1 and (locked_until is null or locked_until < now()) returning id`, [id, seconds]);
@@ -159,8 +161,9 @@ export class MemoryStore implements Store {
   async lastLeadRun() { return structuredClone([...this.runs.values()].filter((r) => r.status === "done").sort((a, b) => b.startedAt.localeCompare(a.startedAt))[0] ?? null); }
   async spentTodayUsd() { return this.spent.get(this.today()) ?? 0; }
   async campaign(id: string) { return [...this.rows.values()].filter((c) => c.campaignId === id).map((c) => structuredClone(c)); }
+  async inbox(id: string) { return [...this.rows.values()].filter((c) => c.mode === "outreach" && c.inboxId === id).map((c) => structuredClone(c)); }
   async recentCampaigns(limit: number) {
-    const all = [...this.rows.values()].filter((c) => c.campaignId && c.mode !== "outreach").reverse();
+    const all = [...this.rows.values()].filter((c) => c.campaignId).reverse();
     const ids = [...new Set(all.map((c) => c.campaignId))].slice(0, limit);
     return all.filter((c) => ids.includes(c.campaignId)).map((c) => structuredClone(c));
   }
