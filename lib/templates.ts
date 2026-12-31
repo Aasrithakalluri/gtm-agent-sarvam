@@ -1,4 +1,4 @@
-import { followUpFacts, getAccount, leadFact, ruleInForce } from "./data";
+import { followUpFacts, getAccount, leadFact, OWN_AI, ruleInForce } from "./data";
 import { mayUse, SLOT_ASK } from "./state";
 import type { Action, Conversation, Draft, Indic, Language, Objection, Plan, Sentence } from "./types";
 
@@ -132,11 +132,16 @@ const FACT_LINE: Record<string, { fact: ByLang<string>; why?: ByLang<string> }> 
     mr: "SBI General ने 2025-26 मध्ये 13,78,376 दावे निकाली काढले.",
     te: "SBI General 2025-26లో 13,78,376 క్లెయిమ్‌లను పరిష్కరించింది.",
   } },
-  R2: { why: WHOLE_FILE, fact: {
-    en: "If an Ombudsman award is not honoured within 30 days and not appealed, the insurer owes the complainant Rs 5,000 per day.",
-    hi: "अगर बीमा कंपनी लोकपाल का निर्णय 30 दिनों में लागू नहीं करती और अपील भी नहीं करती, तो उसे शिकायतकर्ता को Rs 5,000 प्रतिदिन देने होते हैं।",
-    mr: "विमा कंपनीने लोकपालांचा निर्णय 30 दिवसांत पाळला नाही आणि अपीलही केले नाही, तर तिला तक्रारदाराला दररोज Rs 5,000 द्यावे लागतात.",
-    te: "అంబుడ్స్‌మన్ తీర్పును బీమా కంపెనీ 30 రోజుల్లో అమలు చేయకపోతే, అప్పీల్ కూడా చేయకపోతే, ఫిర్యాదుదారుకు రోజుకు Rs 5,000 చెల్లించాలి.",
+  SG3: { fact: {
+    en: "Your annual report describes AI in the contact centre, sales support and document processing.",
+    hi: "आपकी वार्षिक रिपोर्ट में कॉन्टैक्ट सेंटर, बिक्री सहायता और दस्तावेज़ प्रोसेसिंग में AI के इस्तेमाल का ज़िक्र है।",
+    mr: "तुमच्या वार्षिक अहवालात कॉन्टॅक्ट सेंटर, विक्री सहाय्य आणि दस्तऐवज प्रक्रियेतील AI च्या वापराचा उल्लेख आहे.",
+    te: "మీ వార్షిక నివేదికలో కాంటాక్ట్ సెంటర్, సేల్స్ సపోర్ట్, డాక్యుమెంట్ ప్రాసెసింగ్‌లో AI వాడకం గురించి ఉంది.",
+  }, why: {
+    en: "Cowork would do a different job: preparing one disputed file.",
+    hi: "Cowork एक अलग काम करेगा: एक विवादित फ़ाइल तैयार करना।",
+    mr: "Cowork वेगळे काम करेल: एक वादग्रस्त फाइल तयार करणे.",
+    te: "Cowork వేరే పని చేస్తుంది: ఒక వివాదాస్పద ఫైల్‌ను సిద్ధం చేయడం.",
   } },
   // Complaints fell, so this is never in a follow-up. It answers someone who asks.
   IF2: { why: WHOLE_FILE, fact: {
@@ -343,7 +348,8 @@ export function template(c: Conversation, a: Action): Draft {
       }[L]]);
     case "FOLLOW_UP_2":
       if (a.ask === SLOT_ASK) return draft([LAST_MESSAGE[L]], [newTimesQuestion(c)]);
-      return draft(newFact(c).slice(0, 1), [LAST_MESSAGE[L], {
+      // Shorter than the first, but the line on where they use AI makes no sense without the one after it.
+      return draft(newFact(c).filter((x, i, [fact]) => !i || fact.evidence_ids.includes(OWN_AI)), [LAST_MESSAGE[L], {
         en: s("Is this yours to look at, or does another role own it?"), hi: s("क्या यह काम आपके पास है, या कोई और पद इसे देखता है?"), mr: s("हे काम तुमच्याकडे आहे की दुसरे पद पाहते?"), te: s("ఈ పని మీరే చూస్తారా, లేదా వేరే హోదాలో ఉన్నవారు చూస్తారా?"),
       }[L]]);
     case "BOOK":

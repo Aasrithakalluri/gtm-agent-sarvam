@@ -1,32 +1,27 @@
 import { activeAccounts, regulation, ruleInForce, type Account } from "./data";
-import { scoreLead, type LeadCompany, type LeadFact, type LeadRun, type LeadScore, type Test } from "./leads";
+import { LEAD_TOTAL, TESTS, type LeadCompany, type LeadRun, type LeadScore, type Test } from "./leads";
 import { sameCompany } from "./leadSource";
 
-/** Puts the hand-picked thesis accounts through the scorecard the agent uses, so the two lists can be compared. */
+/** The thesis accounts, scored by hand on the four tests the agent uses, so the two lists can be compared. */
 
-/** What each hand-checked fact shows, read by a person. A fact still waiting for confirmation is dropped before it gets here. */
-const READ: Record<string, { kind: LeadFact["kind"] } & Partial<LeadFact["tags"]>> = {
-  MF1: { kind: "link", link: "direct" }, MF2: { kind: "need", count: 43174 }, MF3: { kind: "room", room: "some_office_ai" },
-  IF1: { kind: "need", count: 4824, trend: "rising" }, IF2: { kind: "need", count: 17170, trend: "falling" }, IF3: { kind: "link", link: "direct" },
-  SG1: { kind: "need", count: 6779, trend: "rising" }, SG2: { kind: "need" }, SG3: { kind: "room", room: "some_office_ai" },
-};
-/** The scorecard speaks for a web search. These accounts never had one, so a gap has to be worded differently. */
-const GAP: Partial<Record<Test, string>> = {
-  link: "None in the hand-built evidence file.",
-  need: "Its complaint figure is still waiting for a person to confirm it, so it does not count.",
-  room: "None in the hand-built evidence file, but nobody searched for one the way the agent did.",
+/** Each score, with the ID of the fact behind it or a reason in words. The leads page shows these. No prompt or message can reach them. */
+const BY_HAND: Record<string, Record<Exclude<Test, "deadline">, [0 | 1 | 2, string]>> = {
+  "mahindra-finance": {
+    link: [2, "MF1"], room: [1, "MF3"],
+    need: [2, "Based on a public RBI order of February 2026 about late escalation of some rejected complaints. Never used in messages."],
+  },
+  "idfc-first": { link: [2, "IF3"], need: [2, "IF1"], room: [1, "Not searched, so we do not claim there is none."] },
+  "sbi-general": { link: [0, "None in the hand-built evidence file."], need: [2, "SG1"], room: [1, "SG3"] },
 };
 
 export function scoreAccount(a: Account): LeadScore {
-  const facts = a.facts.flatMap((f): LeadFact[] => {
-    const t = READ[f.id];
-    return t ? [{ id: f.id, company: a.name, kind: t.kind, fact: f.fact, source_url: f.source, source_title: "", cited_text: "", period: "", found_at: "", status: "verified", problems: [],
-      tags: { link: t.link ?? null, room: t.room ?? null, count: t.count ?? null, trend: t.trend ?? null } }] : [];
-  });
+  const hand = BY_HAND[a.id];
+  if (!hand) throw new Error(`No hand score for ${a.id}`);
   const rule = a.type === "insurer" ? regulation.find((r) => r.id === "R1") : ruleInForce(a);
-  const s = scoreLead(facts, rule ?? null);
-  for (const t of ["link", "need", "room"] as const) if (s.tests[t].value === (t === "room" ? 2 : 0)) s.tests[t].reason = GAP[t]!;
-  return s;
+  const score = ([value, why]: [0 | 1 | 2, string]) => ({ value, reason: a.facts.find((f) => f.id === why)?.fact ?? why });
+  const tests: LeadScore["tests"] = { link: score(hand.link), deadline: score([rule ? 2 : 0, rule?.fact ?? "No confirmed deadline."]), need: score(hand.need), room: score(hand.room) };
+  const total = TESTS.reduce((n, t) => n + tests[t].value, 0), lead = total >= LEAD_TOTAL && tests.deadline.value === 2 && tests.need.value > 0;
+  return { tests, total, lead, verdict: lead ? "Lead" : "Not now" };
 }
 
 export interface Compared { name: string; from: "thesis" | "agent" | "both"; score: LeadScore }

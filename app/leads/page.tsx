@@ -44,7 +44,6 @@ export default async function Page() {
   const when = new Date(run.finishedAt ?? run.startedAt).toLocaleString("en-IN", { dateStyle: "long", timeStyle: "short", timeZone: "Asia/Kolkata" });
   const row = (id: string) => cmp.rows.find((r) => r.name === id);
   const missedNbfc = cmp.thesisOnly.filter((a) => a.type === "nbfc"), noNbfc = !run.companies.some((c) => c.type === "nbfc");
-  const notPassing = cmp.rows.filter((r) => r.from === "thesis" && !r.score.lead);
   const agentLinks = run.companies.filter((c) => (c.score?.tests.link.value ?? 0) > 0).length;
   const thesisLinks = cmp.thesisOnly.filter((a) => (row(a.name)?.score.tests.link.value ?? 0) > 0).map((a) => a.name);
   return (
@@ -88,11 +87,11 @@ export default async function Page() {
           <div><dt>Found only by the agent</dt><dd>{cmp.agentOnly.length ? list(cmp.agentOnly) : "None"}</dd></div>
           <div><dt>In the thesis but not found</dt><dd>{cmp.thesisOnly.length ? list(cmp.thesisOnly.map((a) => a.name)) : "None"}</dd></div>
         </dl>
-        <p>This table puts both lists through the same scorecard. A lead needs {LEAD_TOTAL} of 8, a deadline that applies directly, and a verified need.</p>
+        <p>Both lists are scored on the same four tests. Code scored the agent&apos;s companies. The thesis accounts are <b>scored by hand</b>. A lead needs {LEAD_TOTAL} of 8, a deadline that applies directly, and a verified need.</p>
         <div className="scroll sheet" style={{ marginTop: 0 }}><table className="list compare">
           <thead><tr><th>Company</th><th>List</th>{TESTS.map((t) => <th key={t}>{TEST_NAME[t]}</th>)}<th>Total</th><th>Passes</th></tr></thead>
           <tbody>{cmp.rows.map((r) => (
-            <tr key={r.name}><td data-label="Company"><b>{r.name}</b></td><td data-label="List">{FROM[r.from]}</td>
+            <tr key={r.name}><td data-label="Company"><b>{r.name}</b></td><td data-label="List">{FROM[r.from]}{r.from === "thesis" && <small>Scored by hand</small>}</td>
               {TESTS.map((t) => <td key={t} data-label={TEST_NAME[t]} className="num">{r.score.tests[t].value}</td>)}
               <td data-label="Total" className="num"><b>{r.score.total}</b></td><td data-label="Passes">{r.score.lead ? "Yes" : "No"}</td></tr>))}</tbody>
         </table></div>
@@ -100,13 +99,11 @@ export default async function Page() {
         <ul className="plain">
           {missedNbfc.length > 0 && noNbfc && <li><b>The search has a blind spot.</b> The agent researched no finance company, which is what {list(missedNbfc.map((a) => a.name))} is.</li>}
           {thesisLinks.length > 0 && agentLinks === 0 && <li><b>The thesis is stronger on relationships.</b> {list(thesisLinks)} already {thesisLinks.length === 1 ? "works" : "work"} with Sarvam. The agent found no Sarvam link for any company it researched.</li>}
-          {notPassing.map((r) => <li key={r.name}><b>{r.name} would not pass the agent&apos;s own rule today.</b> {r.score.tests.need.value === 0 ? r.score.tests.need.reason : r.score.verdict}</li>)}
-          {row("IDFC FIRST Bank")?.from === "thesis" && <li><b>IDFC FIRST Bank&apos;s 8 is generous.</b> Nobody searched it for staff AI tools, and although its Ombudsman complaints rose in 2025-26, its complaints overall fell.</li>}
-          <li><b>The two lists were not checked the same way.</b> A person collected the thesis facts and read them for this table. The agent&apos;s facts went through the checks in code.</li>
+          <li><b>The two lists were not checked the same way.</b> A person collected the thesis facts and scored them by hand. The agent&apos;s facts went through the checks in code, and code scored them.</li>
           <li><b>A low score can mean the agent could not read the page.</b> Some annual reports came back cut off before the complaint figures, and those facts were rejected.</li>
           <li><b>This is one run.</b> Another could name different companies. It is not a reason to change the order of the thesis accounts.</li>
         </ul>
-        <details className="company"><summary><b>Why each thesis account scores what it does</b></summary>
+        <details className="company"><summary><b>Why each thesis account scores what it does</b><span>Scored by hand</span></summary>
           {cmp.rows.filter((r) => r.from === "thesis").map((r) => <div key={r.name}><h4>{r.name}, {r.score.total} of 8</h4><Score score={r.score} /></div>)}
         </details>
       </section>

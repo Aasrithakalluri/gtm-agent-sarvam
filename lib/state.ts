@@ -293,7 +293,7 @@ export function silenceStep(c: Conversation): { days: number; action: Action | n
   return {
     days,
     action: n === 1
-      ? { kind: "FOLLOW_UP_1", reason: "No reply for 3 days. Follow up once with a new fact that shows why the work is there.", ask: SUMMARY_ASK }
+      ? { kind: "FOLLOW_UP_1", reason: "No reply for 3 days. Follow up once with one new fact.", ask: SUMMARY_ASK }
       : { kind: "FOLLOW_UP_2", reason: "No reply for 7 days. Last follow-up, with a new fact and a smaller ask.", ask: YOURS_ASK },
   };
 }

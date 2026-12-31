@@ -51,10 +51,15 @@ export const openingRule = (a: Account, role: string) => (leadFact(a, role) ? re
 /** Facts that show complaints falling. They are no reason to meet, so they are given only to someone who asks. */
 export const FALLING = ["IF2"];
 /** Facts that show why the work is there, strongest first. A follow-up brings one of these before anything about the product. */
-const NEED = ["IF1", "R5", "R4", "R2", "R3", "SG2", "MF4"];
+const NEED = ["IF1", "R5", "R4", "R3", "SG2", "MF4"];
+/** The daily amount owed for ignoring an Ombudsman award. It reads as a threat, so no follow-up uses it. */
+export const NOT_IN_FOLLOW_UPS = ["R2"];
+/** SBI General's own account of where it uses AI. Its first follow-up starts here, to say that Cowork does a different job. */
+export const OWN_AI = "SG3";
 /** What a follow-up may add, given what they have already been told. */
 export function followUpFacts(a: Account, used: string[]): string[] {
-  const left = evidenceFor(a).map((e) => e.id).filter((id) => !used.includes(id) && !FALLING.includes(id));
+  const left = evidenceFor(a).map((e) => e.id).filter((id) => !used.includes(id) && !FALLING.includes(id) && !NOT_IN_FOLLOW_UPS.includes(id));
+  if (left.includes(OWN_AI)) return [OWN_AI];
   const need = NEED.filter((id) => left.includes(id));
   return need.length ? need : left;
 }

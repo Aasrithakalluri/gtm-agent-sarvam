@@ -17,12 +17,15 @@ export function Campaigns() {
   const [rows, setRows] = useState<CampaignRow[] | null>(null);
   const [active, setActive] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  /** Kept apart from `error`, so a successful update clears it without hiding why a campaign did not start. */
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
 
   const load = useCallback(async () => {
     const res = await fetch("/api/campaigns", { cache: "no-store" }).catch(() => null);
     const data = await res?.json().catch(() => null);
-    if (!res?.ok) return setError(data?.error ?? "We could not load the campaigns. Refresh the page to try again.");
+    if (!res?.ok) return setLoadError(data?.error ?? "We could not load the campaigns. Refresh the page to try again.");
+    setLoadError(null);
     setRows(data);
     setActive((data as CampaignRow[]).find((r) => !r.closed)?.campaignId ?? null);
   }, []);
@@ -50,7 +53,7 @@ export function Campaigns() {
         <button className="sv-btn sv-btn--primary" onClick={run} disabled={starting || !!active}>{active ? "Campaign running" : "Run campaign"}</button>
         <span className="note">Each run counts as three of your 50 conversations a day.</span>
       </div>
-      {error && <p className="error" role="alert" style={{ marginTop: "1rem" }}>{error}</p>}
+      {(error ?? loadError) && <p className="error" role="alert" style={{ marginTop: "1rem" }}>{error ?? loadError}</p>}
       {rows?.length === 0 && <p className="note" style={{ marginTop: "1.5rem" }}>No campaigns yet. Run one and the agent will write to all three companies by itself.</p>}
       {campaigns.map((id) => {
         const list = rows!.filter((r) => r.campaignId === id);

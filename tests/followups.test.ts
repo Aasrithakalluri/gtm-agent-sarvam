@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { newConversation, receive, staySilent } from "../lib/agent";
 import { ruleProblems } from "../lib/checker";
-import { accounts, evidenceFor, getAccount, regulation } from "../lib/data";
+import { accounts, evidenceFor, followUpFacts, getAccount, regulation } from "../lib/data";
 import { setFakeModel } from "../lib/llm";
 import { writerInput, writerSystem } from "../lib/prompts";
 import { hasPassed, planSlots, simulatedNow } from "../lib/slots";
@@ -93,7 +93,7 @@ describe("2. follow-up after no reply at all", () => {
     }
     expect(facts["idfc-first Principal Nodal Officer"]).toEqual(["R4"]);
     expect(facts["idfc-first Head of Customer Service"]).toEqual(["IF1"]);
-    expect(facts["sbi-general Head of Grievance Redressal"]).toEqual(["R2"]);
+    expect(facts["sbi-general Head of Grievance Redressal"]).toEqual(["SG3"]);
   });
   it("gives IDFC FIRST Bank's total only once they ask", async () => {
     const c = await started("idfc-first"), act: Action = { kind: "ANSWER", reason: "", ask: null };
@@ -108,6 +108,34 @@ describe("2. follow-up after no reply at all", () => {
     expect(ruleProblems(c, act, total)).toEqual([]);
     await staySilent(c, meter(), WED);
     expect(last(c).text).not.toContain("17,170");
+  });
+});
+
+describe("SBI General when nobody replies", () => {
+  it("says where it already uses AI and that Cowork does a different job, and never mentions the daily penalty", async () => {
+    for (const role of getAccount("sbi-general").roles) for (const language of LANGUAGES) {
+      const c = await started("sbi-general", language, role);
+      await staySilent(c, meter(), WED);
+      expect(last(c).sentences![0].evidence_ids).toEqual(["SG3"]);
+      expect(last(c).sentences![1]).toMatchObject({ evidence_ids: [], text: expect.stringContaining("Cowork") });
+      if (language === "en") expect(last(c).text).toMatch(/annual report describes AI in the contact centre, sales support and document processing\. Cowork would do a different job: preparing one disputed file\./);
+      await staySilent(c, meter(), WED);
+      expect(last(c)).toMatchObject({ action: "FOLLOW_UP_2" });
+      expect(c.messages.map((m) => m.text).join()).not.toMatch(/5,?000/);
+    }
+  });
+  it("sends back a model draft that uses the penalty, or leaves out the different job", async () => {
+    const c = await started("sbi-general"), act: Action = { kind: "FOLLOW_UP_1", reason: "", ask: "x" };
+    const problems = (...s: [string, ...string[]][]) => ruleProblems(c, act, { paragraphs: [{ sentences: s.map(([text, ...evidence_ids]) => ({ text, evidence_ids })) }], unknowns: [] }).join(" ");
+    const report: [string, string] = ["Your annual report describes AI in the contact centre, sales support and document processing.", "SG3"], job: [string] = ["Cowork would do a different job: preparing one disputed file."], ask: [string] = ["Would a note help?"];
+    expect(problems(report, job, ask)).toBe("");
+    expect(problems(report, ask)).toMatch(/different job/);
+    expect(problems(report, job, ["An ignored award costs Rs 5,000 per day.", "R2"], ask)).toMatch(/Leave penalties/);
+    expect(problems(report, job, ["There is a daily penalty for late awards."], ask)).toMatch(/Leave penalties/);
+    expect(writerInput(c, act, null, [])).toMatch(/Take the new fact from: SG3\n[\s\S]*different job/);
+  });
+  it("keeps the penalty out of every company's follow-ups, whatever was used before", () => {
+    for (const a of accounts) for (const e of [null, ...evidenceFor(a)]) expect(followUpFacts(a, evidenceFor(a).map((x) => x.id).filter((id) => e && id !== e.id))).not.toContain("R2");
   });
 });
 
@@ -147,7 +175,10 @@ it("4. no cited sentence in the fixed wording holds our own reasoning", async ()
   }
   const c = await started("sbi-general");
   await staySilent(c, meter(), WED);
-  expect(last(c).sentences![1]).toMatchObject({ text: expect.stringContaining("probably"), evidence_ids: [] });
+  expect(last(c).sentences![1]).toMatchObject({ text: expect.stringContaining("Cowork would do a different job"), evidence_ids: [] });
+  const bank = await started("idfc-first");
+  await staySilent(bank, meter(), WED);
+  expect(last(bank).sentences![1]).toMatchObject({ text: expect.stringContaining("probably"), evidence_ids: [] });
   expect(ruleProblems(c, { kind: "FOLLOW_UP_2", reason: "", ask: "x" }, one("SBI General settled 13,78,376 claims, and disputed ones usually need a full file read. Yours?", "SG2")).join()).toMatch(/separate sentences/);
 });
 
