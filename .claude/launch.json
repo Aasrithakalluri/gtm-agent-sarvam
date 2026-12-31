@@ -1,0 +1,3 @@
+{ "version": "0.0.1", "configurations": [
+  { "name": "app-offline", "runtimeExecutable": "node", "runtimeArgs": ["scripts/dev-offline.mjs"], "port": 3100 }
+] }
