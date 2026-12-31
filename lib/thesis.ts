@@ -10,7 +10,7 @@ const BY_HAND: Record<string, Record<Exclude<Test, "deadline">, [0 | 1 | 2, stri
     link: [2, "MF1"], room: [1, "MF3"],
     need: [2, "Based on a public RBI order of February 2026 about late escalation of some rejected complaints. Never used in messages."],
   },
-  "idfc-first": { link: [2, "IF3"], need: [2, "IF1"], room: [1, "Not searched, so we do not claim there is none."] },
+  "idfc-first": { link: [2, "IF3"], need: [2, "IF1"], room: [1, "Not confirmed. Ask which AI tools staff use today."] },
   "sbi-general": { link: [0, "None in the hand-built evidence file."], need: [2, "SG1"], room: [1, "SG3"] },
 };
 

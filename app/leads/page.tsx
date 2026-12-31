@@ -50,7 +50,7 @@ export default async function Page() {
     <>
       <h1>{leads.length ? `The agent found ${count(leads.length, "lead")}` : "The agent found no leads"}</h1>
       <p className="lede">It searched the public web, researched {count(run.companies.length, "company", "companies")}, checked each fact against its source in code, and scored them on four tests.</p>
-      <p className="lede"><b>Companies and facts are real and public. Nobody is contacted.</b> This page shows that the agent can find leads. It stops there: no message is written to these companies, not even a simulated one, and no person is looked up.</p>
+      <p className="lede"><b>Companies and facts are real and public. Nobody is contacted.</b> This page shows that the agent can find leads. It stops there: no message is written to these companies, not even a simulated one, and no person is looked up. Outreach writes to simulated people at the three companies chosen in the thesis.</p>
       <dl className="totals">{([["Found", run.found], ["Researched", run.companies.length], ["Facts kept", run.companies.flatMap((c) => c.facts).filter((f) => f.status === "verified").length], ["Facts rejected", run.companies.flatMap((c) => c.facts).filter((f) => f.status === "unverified").length], ["Leads", leads.length], ["Run cost", `$${run.costUsd.toFixed(2)}`]] as const).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <p className="note" style={{ marginTop: ".6rem" }}>Last completed run: {when}, India time. {run.note}</p>
 

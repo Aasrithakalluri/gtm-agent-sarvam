@@ -23,7 +23,7 @@ describe("the thesis accounts on the agent's scorecard", () => {
     expect(values("idfc-first")).toEqual([2, 2, 2, 1, true]);
     expect(values("sbi-general")).toEqual([0, 2, 2, 1, true]);
     expect(activeAccounts.map((a) => scoreAccount(a).total)).toEqual([7, 7, 5]);
-    expect(scoreAccount(getAccount("idfc-first")).tests.room.reason).toBe("Not searched, so we do not claim there is none.");
+    expect(scoreAccount(getAccount("idfc-first")).tests.room.reason).toBe("Not confirmed. Ask which AI tools staff use today.");
   });
   it("never shows the complaint figure for Mahindra Finance that is still unconfirmed", () => {
     expect(JSON.stringify(compare(run))).not.toMatch(/43,?174/);
