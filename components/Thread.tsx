@@ -104,6 +104,7 @@ export function Thinking({ view, live }: { view: View; live?: boolean }) {
     <aside className="side sheet" aria-label="What the agent is thinking">
       <section>
         <div className="who"><span className={live ? "sv-orb sv-orb--live" : "sv-orb"} aria-hidden="true" /><h2>What the agent is thinking</h2></div>
+        {view.email && <p className="note team">For Sarvam's team only. The prospect would not see this.</p>}
       </section>
       <section>
         <h3>Stage</h3>

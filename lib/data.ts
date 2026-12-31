@@ -39,6 +39,12 @@ export const ruleInForce = (a: Account) => regulation.find((r) => r.applies_to.i
 /** The fact that links this company to Sarvam already. An opener has to mention it. */
 export const relationshipFact = (a: Account) => (a.warm ? a.facts.find((f) => f.fact.includes("Sarvam")) : undefined);
 
+/**
+ * The fact a first message must lead with, before the link with Sarvam. Most openings have none and start with the link.
+ * A Principal Nodal Officer answers Ombudsman complaints, so for that role the bank's own figures matter most.
+ */
+export const leadFact = (a: Account, role: string) => (a.id === "idfc-first" && /^principal nodal officer$/i.test(role.trim()) ? a.facts.find((f) => f.id === "IF1") : undefined);
+
 const strip = ({ id, fact, source }: Evidence): Evidence => ({ id, fact, source });
 
 export function evidenceFor(account: Account): Evidence[] {

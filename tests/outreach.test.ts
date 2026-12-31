@@ -78,6 +78,15 @@ describe("starting outreach", () => {
   });
 });
 
+describe("the preview", () => {
+  it("shows the first sentence about them, not the introduction", async () => {
+    const v = visitor(), rows = await v.run();
+    expect(rows.map((r) => r.firstLine)).toEqual([expect.stringContaining("1 crore calls"), expect.stringContaining("4,824"), expect.stringContaining("6,779")]);
+    await v.act(rows[0].id, "silence");
+    expect((await v.inbox())[0].firstLine).toBe((await store().get(rows[0].id))!.messages[1].sentences![0].text);
+  });
+});
+
 describe("the visitor is the prospect", () => {
   it("the simulated prospect never replies, even if the inbox is run as a campaign", async () => {
     const v = visitor(), [r] = await v.run();

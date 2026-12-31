@@ -1,5 +1,5 @@
 import { LANGUAGE_NAME } from "./language";
-import { evidenceFor, getAccount, publishedSource, relationshipFact, ruleInForce } from "./data";
+import { evidenceFor, getAccount, leadFact, publishedSource, relationshipFact, ruleInForce } from "./data";
 import { MATERIAL_SUMMARY } from "./materials";
 import { SLOT_ASK } from "./state";
 import { translatedAsk } from "./templates";
@@ -45,10 +45,10 @@ Choose:
 Use only the evidence given and refer to it by ID. Pick at least one company fact and one regulation fact, and at most four IDs in total. If the evidence links the company with Sarvam already, include that fact and build on it, because this person will expect us to know. A rule already in force comes before a draft rule. Use a draft rule only as a second point. Write each field in one or two plain English sentences.`;
 
 export function plannerInput(c: Conversation): string {
-  const a = getAccount(c.accountId);
+  const a = getAccount(c.accountId), lead = leadFact(a, c.role), relation = relationshipFact(a);
   return `Company: ${a.name} (${a.type}). Already linked with Sarvam: ${a.warm ? "yes, see the evidence" : "not known"}.
 Role: ${c.role}
-The ask must be: ${a.discovery_question ? `this exact question: ${a.discovery_question}` : askWording(c)}
+The ask must be: ${a.discovery_question ? `this exact question: ${a.discovery_question}` : askWording(c)}${lead ? `\nThe trigger must be ${lead.id}: ${lead.fact} The link with Sarvam (${relation!.id}) is a short second point. Include both IDs.` : ""}
 
 Evidence:
 ${evidenceBlock(c)}`;
@@ -132,9 +132,11 @@ export function writerInput(c: Conversation, a: Action, plan: Plan | null, feedb
   if (a.kind === "BOOK" && c.slot) parts.push(`Slot: ${c.slot.label}\nJoining from Sarvam: the ${c.route} team`);
   if (a.kind === "OPEN" && plan) parts.push(`Plan:\n- Trigger: ${plan.trigger}\n- Consequence for them: ${plan.pain}\n- What Cowork does: ${plan.proof}\n- Evidence to use: ${plan.evidence_ids.join(", ")}`);
   const relation = a.kind === "OPEN" ? relationshipFact(getAccount(c.accountId)) : undefined;
-  if (relation) parts.push(`Right after the greeting, mention the existing link with Sarvam in one short sentence, citing ${relation.id}: ${relation.fact} Then use one other company fact at most.`);
+  const lead = a.kind === "OPEN" ? leadFact(getAccount(c.accountId), c.role) : undefined;
+  if (lead && relation) parts.push(`Follow this order. Right after the greeting, lead with this company fact, citing ${lead.id}: ${lead.fact} Give both numbers with their years, and keep the word "provisional" for the latest one. Next, mention the link with Sarvam in one short sentence of its own, citing ${relation.id}: ${relation.fact} Then the regulation. Use no other company fact. This message may run to 100 words.`);
+  else if (relation) parts.push(`Right after the greeting, mention the existing link with Sarvam in one short sentence, citing ${relation.id}: ${relation.fact} Then use one other company fact at most.`);
   const rule = a.kind === "OPEN" ? ruleInForce(getAccount(c.accountId)) : undefined;
-  if (rule) parts.push(`The regulation to lead with is ${rule.id}, which is in force: ${rule.fact}`);
+  if (rule) parts.push(`The regulation to ${lead ? "use" : "lead with"} is ${rule.id}, which is in force: ${rule.fact}`);
   if (a.kind.startsWith("FOLLOW_UP")) parts.push(`Evidence already used: ${c.usedEvidence.join(", ") || "none"}`);
   if (c.messages.length) parts.push(`Conversation so far:\n${transcript(c)}`);
   if (feedback.length) parts.push(`Your last draft was rejected. Fix these problems:\n${feedback.map((f) => `- ${f}`).join("\n")}`);

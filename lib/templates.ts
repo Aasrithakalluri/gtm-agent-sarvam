@@ -1,4 +1,4 @@
-import { evidenceFor, getAccount, ruleInForce } from "./data";
+import { evidenceFor, getAccount, leadFact, ruleInForce } from "./data";
 import { SLOT_ASK } from "./state";
 import type { Action, Conversation, Draft, Indic, Language, Objection, Plan, Sentence } from "./types";
 
@@ -87,8 +87,16 @@ const LENDER_RULE: Record<"R3" | "R4", ByLang<Sentence>> = {
     te: s("ఇంకా ఖరారు కాని RBI ముసాయిదా నిబంధనల్లో, ఫిర్యాదు పరిష్కారానికి సాధారణ గడువు 30 రోజులు.", "R3"),
   },
 };
+/** For IDFC FIRST Bank's Principal Nodal Officer: the Ombudsman figures first, then the lab in a few words, then the rule in force. */
+const OMBUDSMAN_LEAD: ByLang<Sentence[]> = {
+  en: [s("Your bank's maintainable RBI Ombudsman complaints rose from 3,682 in 2024-25 to 4,824 in 2025-26 (provisional).", "IF1"), s("Your bank and Sarvam also announced a joint R&D Lab.", "IF3"), s("RBI rules already in force send rejected complaints to the Internal Ombudsman, with a final decision inside 30 days.", "R4")],
+  hi: [s("RBI लोकपाल के नियमों के तहत मान्य आपके बैंक की शिकायतें 2024-25 में 3,682 से बढ़कर 2025-26 में 4,824 हो गईं (अस्थायी आँकड़ा)।", "IF1"), s("आपके बैंक और Sarvam ने एक साझा R&D Lab की भी घोषणा की है।", "IF3"), LENDER_RULE.R4.hi],
+  mr: [s("RBI लोकपालांच्या नियमांनुसार ग्राह्य असलेल्या तुमच्या बँकेच्या तक्रारी 2024-25 मधील 3,682 वरून 2025-26 मध्ये 4,824 झाल्या (तात्पुरता आकडा).", "IF1"), s("तुमची बँक आणि Sarvam ने संयुक्त R&D Lab ची घोषणाही केली आहे.", "IF3"), LENDER_RULE.R4.mr],
+  te: [s("RBI అంబుడ్స్‌మన్ నిబంధనల ప్రకారం స్వీకరించదగిన మీ బ్యాంక్ ఫిర్యాదులు 2024-25లో 3,682 నుంచి 2025-26లో 4,824కు పెరిగాయి (తాత్కాలిక సంఖ్య).", "IF1"), s("మీ బ్యాంక్, Sarvam కలిసి ఉమ్మడి R&D Lab ను కూడా ప్రకటించాయి.", "IF3"), LENDER_RULE.R4.te],
+};
 function leadFor(c: Conversation, L: Language): Sentence[] {
   const a = getAccount(c.accountId);
+  if (leadFact(a, c.role)) return OMBUDSMAN_LEAD[L];
   return a.type === "insurer" ? LEAD[a.id][L] : [...LEAD[a.id][L], LENDER_RULE[ruleInForce(a) ? "R4" : "R3"][L]];
 }
 const DISCOVERY: ByLang<Sentence> = {

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { receive } from "../lib/agent";
+import { newConversation, open as sendFirst, receive } from "../lib/agent";
 import { isHonestNo, ruleProblems } from "../lib/checker";
 import { accounts, activeAccounts, getAccount } from "../lib/data";
 import { handleSteps } from "../lib/http";
@@ -206,6 +206,35 @@ describe("6. companies that already work with Sarvam", () => {
       const c = await started(id, "en", getAccount(id).roles[0]);
       expect(c.messages[0].sentences!.flatMap((s) => s.evidence_ids)).toContain(fact);
     }
+  });
+  it("leads with the Ombudsman figures for IDFC FIRST Bank's Principal Nodal Officer, then the lab in one short sentence", async () => {
+    for (const language of LANGUAGES) {
+      const c = await started("idfc-first", language, "Principal Nodal Officer"), said = c.messages[0].sentences!;
+      expect(said.flatMap((s) => s.evidence_ids)).toEqual(["IF1", "IF3", "R4"]);
+      expect(said[1].text).toMatch(/3,682[\s\S]*4,824/);
+      expect(c.plan!.evidence_ids[0]).toBe("IF1");
+    }
+    const other = await started("idfc-first", "en", "Head of Customer Service");
+    expect(other.messages[0].sentences!.flatMap((s) => s.evidence_ids)).toEqual(["IF3", "R4"]);
+  });
+  it("rejects a first message to that role that breaks the order, drops a figure or drops provisional", async () => {
+    const open: Action = { kind: "OPEN", reason: "", ask: "x" };
+    const c = await started("idfc-first", "en", "Principal Nodal Officer"), good = c.messages[0].sentences!;
+    const problems = (sentences: typeof good) => ruleProblems(c, open, { paragraphs: [{ sentences: sentences.slice(0, 1) }, { sentences: sentences.slice(1, 4) }, { sentences: sentences.slice(4) }], unknowns: [] }).join(" ");
+    const edit = (i: number, text: string) => good.map((s, n) => (n === i ? { ...s, text } : s));
+    expect(problems(good)).toBe("");
+    expect(problems([good[0], good[2], good[1], ...good.slice(3)])).toMatch(/first fact/);
+    expect(problems([good[0], good[3], good[1], good[2], ...good.slice(4)])).toMatch(/first fact/);
+    expect(problems(edit(1, good[1].text.replace(" (provisional)", "")))).toMatch(/provisional/);
+    expect(problems(edit(1, "Ombudsman complaints reached 4,824 in 2025-26 (provisional)."))).toMatch(/both/);
+    expect(problems(edit(4, `${good[4].text} The lab matters.`))).toMatch(/one short sentence/);
+  });
+  it("tells the planner and the writer about that order", async () => {
+    const seen: string[] = [];
+    fake({ onWrite: (u) => seen.push(u) });
+    for (const role of ["Principal Nodal Officer", "Head of Customer Service"]) await sendFirst(newConversation({ accountId: "idfc-first", role, language: "en", mode: "play" }), meter());
+    expect(seen[0]).toMatch(/lead with this company fact, citing IF1[\s\S]*one short sentence of its own, citing IF3/);
+    expect(seen[1]).not.toContain("citing IF1");
   });
   it("does not claim the lab is separate", async () => {
     const c = await started("idfc-first");

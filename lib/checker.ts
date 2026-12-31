@@ -1,4 +1,4 @@
-import { evidenceFor, getAccount, isAccountFact, isRegulationFact, relationshipFact, ruleInForce } from "./data";
+import { evidenceFor, getAccount, isAccountFact, isRegulationFact, leadFact, relationshipFact, ruleInForce } from "./data";
 import { CANARY, CHECKER_SYSTEM, checkerInput } from "./prompts";
 import { callModel, type Meter } from "./llm";
 import { FINE, SLOT_ASK } from "./state";
@@ -135,6 +135,7 @@ function missedTopics(c: Conversation, a: Action, text: string): string[] {
   return out;
 }
 
+const PROVISIONAL = /\bprovisional\b|अस्थायी|तात्पुरत|తాత్కాలిక/iu;
 const SAYS_AI = /\bAI\b|एआई|एआय|कृत्रिम|ఏఐ|కృత్రిమ/u;
 /** Checks that need no model. An empty list means it passed. */
 export const ruleProblems = (c: Conversation, a: Action, d: Draft): string[] => findProblems(c, a, d).map((p) => p.problem);
@@ -162,6 +163,16 @@ export function findProblems(c: Conversation, a: Action, d: Draft): Problem[] {
     if (!SAYS_AI.test(text)) problems.push("Say in the first sentence that you are an AI agent.");
     const relation = relationshipFact(account);
     if (relation && !ids.includes(relation.id)) problems.push(`Mention the existing link between the company and Sarvam, citing ${relation.id}: ${relation.fact}`);
+    const lead = leadFact(account, c.role);
+    if (lead) {
+      const cites = sentences.find((s) => s.evidence_ids.length)?.evidence_ids ?? [];
+      if (cites[0] !== lead.id || cites.includes(relation!.id)) problems.push(`The first fact, right after the greeting, must be ${lead.id}: ${lead.fact}`);
+      const said = new Set(sentences.filter((s) => s.evidence_ids.includes(lead.id)).flatMap((s) => numbersIn(s.text)));
+      if (!["3682", "4824"].every((n) => said.has(n))) problems.push("Give both Ombudsman complaint figures: 3,682 and 4,824.");
+      if (!PROVISIONAL.test(text)) problems.push("Say that the 2025-26 figure is provisional.");
+      const link = sentences.filter((s) => s.evidence_ids.includes(relation!.id) || /\blab\b/i.test(s.text));
+      if (link.length > 1 || link.some((s) => wordCount(s.text) > 20)) problems.push("Mention the joint lab in one short sentence only, under 20 words.");
+    }
     const rule = ruleInForce(account);
     if (rule && !ids.includes(rule.id)) problems.push(`Lead with the rule already in force, citing ${rule.id}: ${rule.fact}`);
     if (account.discovery_question && !indic && !text.includes(account.discovery_question)) problems.push(`The one question must be exactly: ${account.discovery_question}`);

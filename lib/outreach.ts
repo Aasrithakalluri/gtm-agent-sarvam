@@ -40,13 +40,19 @@ export function inboxStatus(c: Conversation): InboxStatus {
   return hasReplied(c) ? "Replied" : "Waiting for reply";
 }
 
+/** The preview: the first sentence about them. A first email opens by saying it is from an AI agent, so that line is passed over. */
+function preview(c: Conversation): string {
+  const m = c.messages.findLast((x) => x.from === "agent"), all = m?.sentences ?? [];
+  return (m?.action === "OPEN" ? all.find((s) => s.evidence_ids.length) ?? all[1] : all[0])?.text ?? m?.text.split("\n")[0] ?? "";
+}
+
 /** One email in the inbox, as the browser sees it. */
 export function toInboxRow(c: Conversation) {
-  const sent = c.messages.length > 0, latest = c.messages.findLast((m) => m.from === "agent");
+  const sent = c.messages.length > 0;
   const next = sent && !isClosed(c.stage) && !hasReplied(c) ? silenceStep(c) : null;
   return {
     id: c.id, account: getAccount(c.accountId).name, role: c.role, referredFrom: c.referredFrom, why: OUTREACH[place(c)]?.why ?? "", ...emailOf(c)!, sent,
-    firstLine: latest?.sentences?.[0]?.text ?? latest?.text.split("\n")[0] ?? "", day: c.day, status: inboxStatus(c),
+    firstLine: preview(c), day: c.day, status: inboxStatus(c),
     /** Only an unanswered email can be skipped ahead. `followsUp` is false once the agent has no follow-up left. */
     skip: next && { days: next.days, followsUp: !!next.action },
     followUps: followUps(c).length, replied: hasReplied(c), booked: c.stage === "BOOKED",

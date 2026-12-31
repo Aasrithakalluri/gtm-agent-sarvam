@@ -139,7 +139,7 @@ export function Outreach({ initial, failed, offline }: { initial: InboxRow[]; fa
               </Link>
               <div className="state">
                 <span className="note">Day {r.day}</span><span className={`sv-badge sv-badge--sm ${BADGE[r.status]}`}>{r.status}</span>
-                {r.skip && <button className="sv-btn sv-btn--secondary sv-btn--sm" disabled={!!skipping || starting} onClick={() => skip(r.id)}>{skipping === r.id ? "Skipping ahead" : r.skip.followsUp ? `Skip ${r.skip.days} days to the next follow-up` : `Skip ${r.skip.days} days (no follow-ups left)`}</button>}
+                {r.skip && <button className="sv-btn sv-btn--secondary sv-btn--sm" disabled={!!skipping || starting} title={r.skip.followsUp ? "The agent sends its next follow-up" : "No follow-ups are left, so the agent stops"} aria-label={`Skip ${r.skip.days} days for ${r.account}`} onClick={() => skip(r.id)}>{skipping === r.id ? "Skipping ahead" : `Skip ${r.skip.days} days`}</button>}
               </div>
               {error?.id === r.id && <p className="error" role="alert">{error.text}</p>}
             </li>
