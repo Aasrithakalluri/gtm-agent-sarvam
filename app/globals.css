@@ -270,7 +270,8 @@ body { margin: 0; background: var(--sf); }
     main { padding: 40px 0 72px; }
     main:has(.desk) { padding-top: 16px; }
     .top nav { padding: 0 8px; gap: 0; }
-    .top a { padding: 10px 9px; font-size: 14px; }
+    /* The two long labels wrap onto two lines when all five tabs would not fit on one. */
+    .top a { display: grid; place-items: center; min-height: 44px; padding: 4px 9px; font-size: 14px; line-height: 17px; text-align: center; white-space: normal; }
     .sv-hero { padding-top: calc(var(--header) + 32px); }
     .sv-hero h1 { font-size: 44px; }
     .sv-hero .lede { font-size: 17px; }
@@ -306,6 +307,10 @@ body { margin: 0; background: var(--sf); }
     .compare td { grid-template-columns: 1fr auto; }
     .compare td:first-child { display: block; grid-column: 1 / -1; font-size: 18px; }
     .compare td:first-child::before { content: none; }
+  }
+  @media (max-width: 374px) {
+    .top nav { padding: 0 4px; }
+    .top a { padding: 4px 5px; font-size: 13px; }
   }
 }
 
