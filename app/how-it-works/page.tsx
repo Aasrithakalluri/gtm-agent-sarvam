@@ -142,7 +142,7 @@ export default function Page() {
         </section>
         <section>
           <h2>Privacy and limits</h2>
-          <p>Conversations are stored so that transcripts can be opened later, so please do not enter real personal data. Your IP address is stored only as a keyed hash, to allow 20 conversations a day. The whole demo pauses when it reaches its daily budget.</p>
+          <p>Conversations are stored so that transcripts can be opened later, so please do not enter real personal data. Your IP address is stored only as a keyed hash, to allow 50 conversations a day. The whole demo pauses when it reaches its daily budget.</p>
         </section>
       </div>
     </>

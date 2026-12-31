@@ -5,7 +5,7 @@ Choices the brief left open, and why they were made.
 ## Outreach conversations
 
 - **Planning after the first message is done in code.** The brief's diagram returns to the planner each turn, while its model table allows one planner call per conversation. Code picks the next action and the writer carries it out.
-- **A campaign has three conversations**, one per active account, with the role and mood changing between runs. It counts as three of the 20 conversations allowed per address each day.
+- **A campaign has three conversations**, one per active account, with the role and mood changing between runs. It counts as three of the 50 conversations allowed per address each day.
 - **Silence moves to day 3, then day 7**, so the second skip is four days. That matches the follow-up days in the brief.
 - **Hindi, Marathi and Telugu messages have a higher word limit**, because the same content can take more words. Telugu openers may also be shorter, because Telugu joins words together.
 - **The agent follows the language the prospect writes in**, and can change at any message. A prospect can also ask for a language or pick one on the page, and the agent then keeps to it. If a change of language is all they ask for, the last message is sent again in the new one. `lib/language.ts` decides.

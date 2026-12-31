@@ -48,7 +48,7 @@ export function Campaigns() {
     <>
       <div className="row" style={{ marginTop: "40px" }}>
         <button className="sv-btn sv-btn--primary" onClick={run} disabled={starting || !!active}>{active ? "Campaign running" : "Run campaign"}</button>
-        <span className="note">Each run counts as three of your 20 conversations a day.</span>
+        <span className="note">Each run counts as three of your 50 conversations a day.</span>
       </div>
       {error && <p className="error" role="alert" style={{ marginTop: "1rem" }}>{error}</p>}
       {rows?.length === 0 && <p className="note" style={{ marginTop: "1.5rem" }}>No campaigns yet. Run one and the agent will write to all three companies by itself.</p>}

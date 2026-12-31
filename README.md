@@ -42,7 +42,7 @@ Models read and write. Code decides the stage, the limits and when to stop.
 - **Four languages.** The agent follows the language the prospect writes in and can switch at any message.
 - **Visible reasoning.** A side panel shows the agent's stage, scorecard, evidence and reasoning.
 - **Autopilot.** Runs a conversation at three companies with nobody typing.
-- **Built-in limits.** A daily spend cap, and 20 conversations a day from one address.
+- **Built-in limits.** A daily spend cap, and 50 conversations a day from one address.
 
 | Page | What it shows |
 |---|---|

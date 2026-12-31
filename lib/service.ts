@@ -9,7 +9,7 @@ import { MOODS, type Conversation, type Language, type Mood } from "./types";
 
 export class UserError extends Error { constructor(message: string, readonly status = 400) { super(message); } }
 
-const PER_IP = 20;
+const PER_IP = 50;
 const spendCap = () => Number(process.env.DAILY_SPEND_CAP_USD) || 5;
 
 async function assertBudget() {
