@@ -14,7 +14,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const view = toView(c);
   return (
     <>
-      <p><Link href="/autopilot">Back to all campaigns</Link></p>
+      <p className="back"><Link href="/autopilot">Back to all campaigns</Link></p>
       {view.offline && <p className="offline">Offline mode. Both sides use keyword matching and fixed wording, with no AI model running.</p>}
       <Transcript view={view} />
     </>

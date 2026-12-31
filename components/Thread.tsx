@@ -9,6 +9,8 @@ export const STAGE_LABEL: Record<Stage, string> = {
   RESEARCHED: "Researched", CONTACTED: "Contacted", ENGAGED: "Engaged", QUALIFIED: "Qualified", BOOKED: "Booked",
   REFERRED: "Referred", NURTURE: "Not now", OPTED_OUT: "Opted out", NO_RESPONSE: "No response",
 };
+/** The badge colour for a stage. The word always goes with it. */
+export const stageBadge = (s: Stage) => (s === "BOOKED" ? "sv-badge--green" : s === "OPTED_OUT" || s === "NO_RESPONSE" ? "sv-badge--red" : s === "NURTURE" ? "sv-badge--yellow" : "sv-badge--indigo");
 const PATH: Stage[] = ["RESEARCHED", "CONTACTED", "ENGAGED", "QUALIFIED", "BOOKED"];
 const CHECK: Record<NonNullable<Message["check"]>, string> = {
   passed: "Passed on the first draft.", rewritten: "First draft was rejected and rewritten.",
@@ -63,10 +65,10 @@ export function Mail({ m, view }: { m: Message; view: View }) {
   const agent = m.from === "agent", lang = m.language ?? view.language;
   const cites = agent ? citations(m, view.evidence) : [];
   return (
-    <article className={agent ? "mail" : "mail you"} lang={agent ? lang : undefined}>
+    <article className={agent ? "mail sv-enter" : "mail you"} lang={agent ? lang : undefined}>
       <header lang="en"><b>{agent ? "AI agent for Sarvam's Cowork team" : `${view.role} (simulated)`}</b><span className="note">Day {m.day}</span></header>
-      <div className="text">{agent ? <AgentText m={m} cites={cites} /> : m.text}</div>
-      {m.links?.map((l) => <p key={l.href} lang="en"><a className="btn page" href={l.href} target="_blank" rel="noreferrer">{l.label}</a></p>)}
+      <div className={`sv-bubble ${agent ? "sv-bubble--agent" : "sv-bubble--user"}`}>{agent ? <AgentText m={m} cites={cites} /> : m.text}</div>
+      {m.links?.map((l) => <p key={l.href} lang="en"><a className="sv-btn sv-btn--outline page" href={l.href} target="_blank" rel="noreferrer">{l.label}</a></p>)}
       {cites.length > 0 && <Citations cites={cites} lang={lang} />}
     </article>
   );
@@ -94,20 +96,20 @@ export function Booked({ view }: { view: View }) {
   );
 }
 
-export function Thinking({ view }: { view: View }) {
+export function Thinking({ view, live }: { view: View; live?: boolean }) {
   const last = view.messages.findLast((m) => m.from === "agent");
   const cites = citations(last, view.evidence);
   const reached = PATH.indexOf(view.stage);
   return (
     <aside className="side sheet" aria-label="What the agent is thinking">
       <section>
-        <h2>What the agent is thinking</h2>
+        <div className="who"><span className={live ? "sv-orb sv-orb--live" : "sv-orb"} aria-hidden="true" /><h2>What the agent is thinking</h2></div>
       </section>
       <section>
         <h3>Stage</h3>
         <ol className="path">
-          {PATH.map((s, i) => <li key={s} className={s === view.stage ? "now" : i < reached ? "done" : ""} aria-current={s === view.stage ? "step" : undefined}>{STAGE_LABEL[s]}</li>)}
-          {reached < 0 && <li className="exit" aria-current="step">{STAGE_LABEL[view.stage]}</li>}
+          {PATH.map((s, i) => <li key={s} className={s === view.stage ? `sv-badge sv-badge--sm ${stageBadge(s)}` : i < reached ? "done" : ""} aria-current={s === view.stage ? "step" : undefined}>{STAGE_LABEL[s]}</li>)}
+          {reached < 0 && <li className={`sv-badge sv-badge--sm ${stageBadge(view.stage)}`} aria-current="step">{STAGE_LABEL[view.stage]}</li>}
         </ol>
         {view.step === "MATERIAL_SENT" && <p><b>Material sent.</b> {view.condition ? `Waiting on: ${view.condition}.` : "Waiting for their view of it."}</p>}
         <p>{view.lastReason}</p>
