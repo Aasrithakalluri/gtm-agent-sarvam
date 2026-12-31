@@ -1,6 +1,6 @@
 # Cowork outreach agent
 
-Live demo: https://cowork-outreach-demo.vercel.app
+Live demo: https://gtm-agent-sarvam.vercel.app
 
 An AI agent for Sarvam's Indus Cowork that does two separate things:
 
