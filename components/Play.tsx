@@ -1,35 +1,16 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Step } from "@/lib/llm";
 import type { Language, Mood } from "@/lib/types";
 import type { View } from "@/lib/view";
+import { api } from "./api";
 import { suggestionsFor } from "./suggestions";
 import { Booked, Mail, Thinking } from "./Thread";
 import { UI } from "./ui";
 
 const LANGS: [Language, string][] = [["en", "English"], ["hi", "हिन्दी (Hindi)"], ["mr", "मराठी (Marathi)"], ["te", "తెలుగు (Telugu)"]];
 const MOODS: [Mood, string][] = [["curious", "Curious"], ["sceptical", "Sceptical"], ["busy", "Busy"], ["hostile", "Hostile"]];
-
-async function api(path: string, body?: unknown, onStep?: (s: Step) => void): Promise<View> {
-  const res = await fetch(path, body === undefined ? { cache: "no-store" } : { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/x-ndjson, application/json" }, body: JSON.stringify(body) })
-    .catch(() => { throw new Error("We could not reach the server. Check your connection and try again."); });
-  if (res.body && res.headers.get("content-type")?.includes("ndjson")) {
-    const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
-    for (let rest = "", chunk; !(chunk = await reader.read().catch(() => { throw new Error("The connection dropped. Refresh the page to see where the conversation got to."); })).done;) {
-      const lines = (rest + chunk.value).split("\n");
-      rest = lines.pop()!;
-      for (const l of lines.filter(Boolean).map((x) => JSON.parse(x))) {
-        if (l.step) onStep?.(l.step);
-        else if (l.status === 200) return l.body;
-        else throw new Error(l.body?.error ?? "Something went wrong. Please try again.");
-      }
-    }
-    throw new Error("The connection dropped. Refresh the page to see where the conversation got to.");
-  }
-  const data = await res.json().catch(() => null);
-  if (!res.ok || !data) throw new Error(data?.error ?? "Something went wrong. Please try again.");
-  return data;
-}
 
 const Dots = () => <span className="sv-typing" aria-hidden="true"><i /><i /><i /></span>;
 
@@ -49,15 +30,16 @@ function Options<T extends string>({ legend, name, options, value, onChange }: {
   );
 }
 
-export function Play({ accounts }: { accounts: { id: string; name: string; roles: string[]; planned?: string }[] }) {
+/** `initial` is an email opened from the Outreach inbox. Without it, this is the Play the prospect page. */
+export function Play({ accounts, initial = null }: { accounts: { id: string; name: string; roles: string[]; planned?: string }[]; initial?: View | null }) {
   const [accountId, setAccount] = useState(accounts[0].id);
   const account = accounts.find((a) => a.id === accountId)!;
   const [role, setRole] = useState(account.roles[0]);
   const [language, setLanguage] = useState<Language>("en");
   const [mood, setMood] = useState<Mood>("curious");
   /** Null follows whatever language the visitor writes in. */
-  const [replyIn, setReplyIn] = useState<Language | null>(null);
-  const [view, setView] = useState<View | null>(null);
+  const [replyIn, setReplyIn] = useState<Language | null>(initial?.replyIn ?? null);
+  const [view, setView] = useState<View | null>(initial);
   const [draft, setDraft] = useState("");
   const [sent, setSent] = useState<string | null>(null);
   const [steps, setSteps] = useState<Step[]>([]);
@@ -71,10 +53,10 @@ export function Play({ accounts }: { accounts: { id: string; name: string; roles
   useEffect(() => {
     setReady(true);
     const id = new URLSearchParams(location.search).get("c");
-    if (!id) return;
+    if (!id || initial) return;
     setBusy("Opening your conversation");
     api(`/api/conversations/${id}`).then((v) => { setView(v); setReplyIn(v.replyIn); }).catch((e) => setError(e.message)).finally(() => setBusy(null));
-  }, []);
+  }, [initial]);
   useEffect(() => { if (count > 1 || sent) end.current?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }, [count, sent]);
 
   async function run(label: string, fn: (onStep: (s: Step) => void) => Promise<View>, fresh = false) {
@@ -82,7 +64,7 @@ export function Play({ accounts }: { accounts: { id: string; name: string; roles
     try {
       const v = await fn((s) => setSteps((all) => (all.at(-1) === s ? all : [...all, s])));
       setView(v); setReplyIn(v.replyIn); setDraft("");
-      if (fresh) { history.replaceState(null, "", `/?c=${v.id}`); scrollTo(0, 0); }
+      if (fresh) { history.replaceState(null, "", v.email ? `/inbox/${v.id}` : `/play?c=${v.id}`); scrollTo(0, 0); }
     } catch (e) { setError((e as Error).message); }
     setBusy(null); setSent(null);
   }
@@ -93,7 +75,7 @@ export function Play({ accounts }: { accounts: { id: string; name: string; roles
     setSent(text);
     run("Reading your reply, writing an answer and checking its claims", (on) => api(`/api/conversations/${view.id}/reply`, { text, replyIn }, on));
   };
-  const restart = () => { setView(null); setError(null); setDraft(""); history.replaceState(null, "", "/"); scrollTo(0, 0); };
+  const restart = () => { setView(null); setError(null); setDraft(""); history.replaceState(null, "", "/play"); scrollTo(0, 0); };
 
   if (!view) return (
     <section className="sv-hero">
@@ -125,12 +107,13 @@ export function Play({ accounts }: { accounts: { id: string; name: string; roles
   const open = view.canReply, speaking = replyIn ?? view.language, ui = UI[speaking];
   return (
     <>
+      {view.email && <p className="back"><Link href="/#inbox">Back to inbox</Link></p>}
       {view.offline && <p className="offline">Offline mode. Replies use keyword matching and fixed wording, with no AI model running.</p>}
       <div className="desk">
         <div className="sheet talk">
           <div className="head">
-            <div><h1>{view.accountName}</h1><p className="note">You are the {view.role} (simulated){view.referredFrom ? `, referred by the ${view.referredFrom}` : ""}</p></div>
-            <button className="sv-btn sv-btn--outline" onClick={restart} disabled={!!busy}>Restart</button>
+            <div><h1>{view.email?.subject ?? view.accountName}</h1>{view.email && <dl className="envelope"><div><dt>From</dt><dd>{view.email.from}</dd></div><div><dt>To</dt><dd>{view.email.to}</dd></div></dl>}<p className="note">You are the {view.role} (simulated){view.referredFrom ? `, referred by the ${view.referredFrom}` : ""}</p></div>
+            {!view.email && <button className="sv-btn sv-btn--outline" onClick={restart} disabled={!!busy}>Restart</button>}
           </div>
           <div className="thread sv-wash">
           {view.messages.map((m) => <Mail key={m.id} m={m} view={view} />)}
@@ -163,7 +146,7 @@ export function Play({ accounts }: { accounts: { id: string; name: string; roles
               {!draft && !busy && <div className="chips">{suggestionsFor({ ...view, language: speaking }).map((s) => <button type="button" key={s} className="chip" lang={speaking} onClick={() => setDraft(s)}>{s}</button>)}</div>}
               <p className="note" id="privacy">{ui.privacy} {draft.length > 1200 && ui.left(1500 - draft.length)}</p>
             </form>
-          ) : <div className="reply"><div><button className="sv-btn sv-btn--primary" onClick={restart}>{ui.another}</button></div></div>}
+          ) : <div className="reply"><div>{view.email ? <Link className="sv-btn sv-btn--primary" href="/#inbox">Back to inbox</Link> : <button className="sv-btn sv-btn--primary" onClick={restart}>{ui.another}</button>}</div></div>}
         </div>
         <Thinking view={view} live={!!busy} />
       </div>

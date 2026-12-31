@@ -111,7 +111,8 @@ export interface Handoff {
 
 export interface Conversation {
   id: string;
-  mode: "play" | "autopilot";
+  /** outreach: started from the Outreach page and answered by the visitor, never by the simulated prospect. */
+  mode: "play" | "autopilot" | "outreach";
   accountId: string;
   role: string;
   /** The language in use now. */

@@ -1,5 +1,6 @@
 import { evidenceFor, getAccount } from "./data";
 import { isMock } from "./llm";
+import { emailOf } from "./outreach";
 import { askKind, canReceive, isClosed, silenceStep, totalScore } from "./state";
 import type { Conversation, Evidence } from "./types";
 
@@ -13,7 +14,7 @@ export function toView(c: Conversation) {
     ...rest,
     messages: c.messages.map(({ english: _english, ...m }) => ({ ...m, checkNotes: m.checkNotes?.map((n) => (n.startsWith("Model call failed") ? "A model did not answer in time, so wording kept in code was used." : n)) })),
     accountName: account.name, evidence, score: totalScore(c.scorecard), closed: isClosed(c.stage), canReply: canReceive(c), askKind: askKind(c),
-    silenceDays: isClosed(c.stage) || !c.messages.length ? null : silenceStep(c).days, offline: isMock(),
+    silenceDays: isClosed(c.stage) || !c.messages.length ? null : silenceStep(c).days, offline: isMock(), email: emailOf(c),
   };
 }
 export type View = ReturnType<typeof toView>;

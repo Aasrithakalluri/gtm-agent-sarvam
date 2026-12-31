@@ -16,6 +16,7 @@ export interface Store {
   take(key: string, amount: number, limit: number): Promise<boolean>;
   spentTodayUsd(): Promise<number>;
   campaign(id: string): Promise<Conversation[]>;
+  /** For the Autopilot page, which anyone can see. A visitor's own outreach inbox is never in it. */
   recentCampaigns(limit: number): Promise<Conversation[]>;
   /** Research runs are kept apart from conversations, and so is what they cost. */
   saveLeadRun(r: LeadRun): Promise<void>;
@@ -95,7 +96,7 @@ export class PgStore implements Store {
   async get(id: string) { return (await this.load("where id = $1", [id]))[0] ?? null; }
   async campaign(id: string) { return this.load("where campaign_id = $1 order by created_at, id", [id]); }
   async recentCampaigns(limit: number) {
-    return this.load(`where campaign_id in (select campaign_id from conversations where campaign_id is not null group by campaign_id order by min(created_at) desc limit $1) order by created_at desc, id`, [limit]);
+    return this.load(`where campaign_id in (select campaign_id from conversations where campaign_id is not null and mode <> 'outreach' group by campaign_id order by min(created_at) desc limit $1) order by created_at desc, id`, [limit]);
   }
   async lock(id: string, seconds: number) {
     const { rows } = await this.db.query(
@@ -159,7 +160,7 @@ export class MemoryStore implements Store {
   async spentTodayUsd() { return this.spent.get(this.today()) ?? 0; }
   async campaign(id: string) { return [...this.rows.values()].filter((c) => c.campaignId === id).map((c) => structuredClone(c)); }
   async recentCampaigns(limit: number) {
-    const all = [...this.rows.values()].filter((c) => c.campaignId).reverse();
+    const all = [...this.rows.values()].filter((c) => c.campaignId && c.mode !== "outreach").reverse();
     const ids = [...new Set(all.map((c) => c.campaignId))].slice(0, limit);
     return all.filter((c) => ids.includes(c.campaignId)).map((c) => structuredClone(c));
   }

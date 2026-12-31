@@ -1,7 +1,8 @@
 import { createHmac, randomUUID } from "node:crypto";
 import { newConversation, open, pickLanguage, receive, staySilent } from "./agent";
-import { activeAccounts } from "./data";
+import { activeAccounts, getAccount } from "./data";
 import { Meter, ModelUnavailable, type Step } from "./llm";
+import { hasReplied, inOrder, OUTREACH } from "./outreach";
 import { simulateReply } from "./prospect";
 import { isClosed } from "./state";
 import { store } from "./store";
@@ -46,22 +47,30 @@ async function turn(id: string, fn: (c: Conversation, m: Meter) => Promise<void>
   }
 }
 
-export async function start(ip: string, o: { accountId: string; role: string; language: Language; mood: Mood | null; referredFrom?: string }, onStep?: OnStep): Promise<Conversation> {
+export async function start(ip: string, o: { accountId: string; role: string; language: Language; mood: Mood | null; referredFrom?: string; mode?: "play" | "outreach"; campaignId?: string | null }, onStep?: OnStep): Promise<Conversation> {
   await assertBudget();
   await takeQuota(ip, 1);
-  const c = newConversation({ ...o, mode: "play" });
+  const c = newConversation({ mode: "play", ...o });
   await store().create(c);
   return turn(c.id, open, onStep);
 }
 
 type ReplyIn = Language | null | undefined;
 export async function reply(id: string, text: string, onStep?: OnStep, replyIn?: ReplyIn) { await assertBudget(); return turn(id, (c, m) => receive(c, text, m, new Date(), replyIn), onStep); }
-export async function silence(id: string, onStep?: OnStep, replyIn?: ReplyIn) { await assertBudget(); return turn(id, (c, m) => { pickLanguage(c, replyIn); return staySilent(c, m); }, onStep); }
+/** From the inbox, a skip counts only while the email is unanswered. The check is inside the turn, so a reply sent just before it wins. */
+export async function silence(id: string, onStep?: OnStep, replyIn?: ReplyIn, onlyUnanswered = false) {
+  await assertBudget();
+  return turn(id, async (c, m) => {
+    if (onlyUnanswered && hasReplied(c)) throw new UserError("They have replied, so this follow-up was cancelled.", 409);
+    pickLanguage(c, replyIn);
+    return staySilent(c, m);
+  }, onStep);
+}
 
 export async function startReferral(ip: string, id: string, onStep?: OnStep) {
   const c = await store().get(id);
   if (!c?.referredRole || c.stage !== "REFERRED") throw new UserError("There is no referral to follow here.");
-  return start(ip, { accountId: c.accountId, role: c.referredRole, language: c.language, mood: c.mood, referredFrom: c.role }, onStep);
+  return start(ip, { accountId: c.accountId, role: c.referredRole, language: c.language, mood: c.mood, referredFrom: c.role, ...(c.mode === "outreach" ? { mode: c.mode, campaignId: c.campaignId } : {}) }, onStep);
 }
 
 /** Creates one conversation per account. runCampaign then works through them with nobody typing. */
@@ -78,10 +87,26 @@ export async function createCampaign(ip: string): Promise<string> {
   return id;
 }
 
+/** Creates one unwritten email per company, for one visitor. The page then asks for each to be written, so its progress is real. */
+export async function createOutreach(ip: string): Promise<string> {
+  await assertBudget();
+  await takeQuota(ip, OUTREACH.length);
+  const id = randomUUID();
+  for (const { accountId } of OUTREACH)
+    await store().create(newConversation({ accountId, role: getAccount(accountId).roles[0], language: "en", mode: "outreach", campaignId: id }));
+  return id;
+}
+/** Writes the first email. Asking twice changes nothing, so a refresh or "Try again" cannot send it twice. */
+export async function writeFirst(id: string, onStep?: OnStep) {
+  await assertBudget();
+  return turn(id, async (c, m) => { if (!c.messages.length) await open(c, m); }, onStep);
+}
+export const inbox = async (id: string) => inOrder((await store().campaign(id)).filter((c) => c.mode === "outreach"));
+
 const RUN_BUDGET_MS = 230_000;
 export async function runCampaign(id: string): Promise<void> {
   const deadline = Date.now() + RUN_BUDGET_MS;
-  await Promise.all((await store().campaign(id)).filter((c) => !isClosed(c.stage)).map((c) => runOne(c.id, deadline)));
+  await Promise.all((await store().campaign(id)).filter((c) => c.mode === "autopilot" && !isClosed(c.stage)).map((c) => runOne(c.id, deadline)));
 }
 
 async function runOne(id: string, deadline: number): Promise<void> {

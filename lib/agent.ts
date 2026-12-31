@@ -19,7 +19,7 @@ import {
 export class Closed extends Error {}
 
 export function newConversation(o: {
-  accountId: string; role: string; language: Language; mood?: Mood | null; mode: "play" | "autopilot"; campaignId?: string | null; referredFrom?: string | null;
+  accountId: string; role: string; language: Language; mood?: Mood | null; mode: Conversation["mode"]; campaignId?: string | null; referredFrom?: string | null;
 }): Conversation {
   getAccount(o.accountId);
   const now = new Date().toISOString();
