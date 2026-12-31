@@ -1,35 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Devanagari, Anek_Telugu, Hind_Guntur, Mukta } from "next/font/google";
-import Link from "next/link";
+import { DM_Mono, DM_Sans, Newsreader, Noto_Sans_Devanagari, Noto_Sans_Telugu } from "next/font/google";
+import { Nav } from "@/components/Nav";
+import "./sarvam-ui.css";
 import "./globals.css";
 
-const display = Anek_Devanagari({ subsets: ["latin", "devanagari"], variable: "--display" });
-const body = Mukta({ subsets: ["latin", "devanagari"], weight: ["400", "500", "600"], variable: "--body" });
-// Telugu letters come from these. They download only when a page shows some.
-const displayTe = Anek_Telugu({ subsets: ["telugu"], variable: "--display-te", preload: false });
-const bodyTe = Hind_Guntur({ subsets: ["telugu"], weight: ["400", "500", "600"], variable: "--body-te", preload: false });
+const sans = DM_Sans({ subsets: ["latin"], axes: ["opsz"], variable: "--sans" });
+const serif = Newsreader({ subsets: ["latin"], axes: ["opsz"], variable: "--serif" });
+const mono = DM_Mono({ subsets: ["latin"], weight: "400", variable: "--mono", preload: false });
+// Hindi, Marathi and Telugu letters come from these. They download only when a page shows some.
+const deva = Noto_Sans_Devanagari({ subsets: ["devanagari"], variable: "--deva", preload: false });
+const telu = Noto_Sans_Telugu({ subsets: ["telugu"], variable: "--telu", preload: false });
 
 export const metadata: Metadata = {
   title: "Cowork outreach agent (demo)",
   description: "An AI agent that runs outreach conversations with simulated people. Built for a hiring assignment.",
   robots: { index: false },
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#12343b" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#fcfcfc" };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${displayTe.variable} ${bodyTe.variable}`}>
+    <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable} ${deva.variable} ${telu.variable}`}>
       <body>
-        <p className="banner">Demo built for a hiring assignment. Not an official Sarvam product. All people are simulated.</p>
-        <header className="top">
-          <nav aria-label="Pages">
-            <Link href="/">Play the prospect</Link>
-            <Link href="/leads">Leads</Link>
-            <Link href="/autopilot">Autopilot</Link>
-            <Link href="/how-it-works">How it works</Link>
-          </nav>
-        </header>
-        <main>{children}</main>
+        <div className="sv">
+          <p className="banner">Demo built for a hiring assignment. Not an official Sarvam product. All people are simulated.</p>
+          <header className="top"><Nav /></header>
+          <main>{children}</main>
+        </div>
       </body>
     </html>
   );

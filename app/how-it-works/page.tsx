@@ -2,23 +2,23 @@ import Link from "next/link";
 export const metadata = { title: "How it works: Cowork outreach agent (demo)" };
 
 type Kind = "model" | "code" | "data";
-const FILL: Record<Kind, [string, string]> = { model: ["#e2f1ef", "#0b6a68"], code: ["#ffffff", "#56686d"], data: ["#fff1d6", "#e2a33c"] };
+const FILL: Record<Kind, [string, string]> = { model: ["#e8effc", "#556adc"], code: ["#ffffff", "#999999"], data: ["#feede6", "#ee7944"] };
 function Box({ x, y, w, title, sub, kind }: { x: number; y: number; w: number; title: string; sub: string; kind: Kind }) {
   return (
     <g>
-      <rect x={x} y={y} width={w} height={54} rx={7} fill={FILL[kind][0]} stroke={FILL[kind][1]} strokeWidth={1.5} />
-      <text x={x + w / 2} y={y + 23} textAnchor="middle" fontSize={15} fontWeight={600} fill="#14262b">{title}</text>
-      <text x={x + w / 2} y={y + 42} textAnchor="middle" fontSize={13} fill="#56686d">{sub}</text>
+      <rect x={x} y={y} width={w} height={54} rx={12} fill={FILL[kind][0]} stroke={FILL[kind][1]} strokeWidth={1.5} />
+      <text x={x + w / 2} y={y + 23} textAnchor="middle" fontSize={15} fontWeight={600} fill="#1f1f1f">{title}</text>
+      <text x={x + w / 2} y={y + 42} textAnchor="middle" fontSize={12} fill="#666666">{sub}</text>
     </g>
   );
 }
-const Arrow = ({ d }: { d: string }) => <path d={d} fill="none" stroke="#56686d" strokeWidth={1.6} markerEnd="url(#tip)" />;
+const Arrow = ({ d }: { d: string }) => <path d={d} fill="none" stroke="#666666" strokeWidth={1.6} markerEnd="url(#tip)" />;
 
 function Diagram() {
   return (
     <div className="diagram">
       <svg viewBox="0 0 680 500" role="img" aria-label="Evidence feeds a planner, then a writer, then a checker. Drafts that fail are rewritten once, then replaced with fixed wording. Replies are classified, code updates the scorecard and stage, and decides the next action.">
-        <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#56686d" /></marker></defs>
+        <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#666666" /></marker></defs>
         <Box x={20} y={10} w={200} title="Evidence files" sub="accounts, regulation, product" kind="data" />
         <Box x={20} y={104} w={200} title="Planner" sub="Opus 5.6, once per conversation" kind="model" />
         <Box x={20} y={198} w={200} title="Writer" sub="Sonnet 5.6, then sarvam-105b" kind="model" />
@@ -33,10 +33,10 @@ function Diagram() {
         <Arrow d="M220 427H438" /><Arrow d="M550 400V348" /><Arrow d="M550 292V254" /><Arrow d="M550 198V160" /><Arrow d="M550 104V66" />
         <Arrow d="M440 131H330V225H222" />
         <Arrow d="M220 310H262V240H222" />
-        <text x={270} y={282} fontSize={13} fill="#56686d">fails: rewrite once,</text><text x={270} y={299} fontSize={13} fill="#56686d">then fixed wording</text>
-        <text x={329} y={418} textAnchor="middle" fontSize={13} fill="#56686d">no reply: day 3, day 7, stop</text>
-        <text x={385} y={122} textAnchor="middle" fontSize={13} fill="#56686d">carry on</text>
-        <g fontSize={13} fill="#14262b">
+        <text x={270} y={282} fontSize={13} fill="#666666">fails: rewrite once,</text><text x={270} y={299} fontSize={13} fill="#666666">then fixed wording</text>
+        <text x={329} y={418} textAnchor="middle" fontSize={13} fill="#666666">no reply: day 3, day 7, stop</text>
+        <text x={385} y={122} textAnchor="middle" fontSize={13} fill="#666666">carry on</text>
+        <g fontSize={13} fill="#1f1f1f">
           <rect x={20} y={474} width={14} height={14} rx={3} fill={FILL.model[0]} stroke={FILL.model[1]} /><text x={40} y={486}>A model decides</text>
           <rect x={170} y={474} width={14} height={14} rx={3} fill={FILL.code[0]} stroke={FILL.code[1]} /><text x={190} y={486}>Code decides</text>
           <rect x={300} y={474} width={14} height={14} rx={3} fill={FILL.data[0]} stroke={FILL.data[1]} /><text x={320} y={486}>Input</text>

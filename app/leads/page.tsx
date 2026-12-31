@@ -59,8 +59,8 @@ export default async function Page() {
         <h2>Leads</h2>
         {leads.length === 0 && <p>No company passed in this run.</p>}
         {leads.map((c) => (
-          <article key={c.id} className="lead">
-            <header><h3>{c.company}</h3><span className="note">{KIND[c.type]}</span><b className="total">{c.score!.total} of 8</b></header>
+          <article key={c.id} className="company">
+            <header><h3>{c.company}</h3><span className="sv-badge sv-badge--sm sv-badge--indigo">{KIND[c.type]}</span><b className="total">{c.score!.total} of 8</b></header>
             <Detail c={c} />
           </article>))}
       </section>
@@ -68,7 +68,7 @@ export default async function Page() {
       <section className="leads">
         <h2>Researched, but not now</h2>
         {rest.map((c) => (
-          <details key={c.id} className="lead">
+          <details key={c.id} className="company">
             <summary><b>{c.company}</b><span>{c.score ? c.score.verdict : "Research failed, so it has no score."}</span></summary>
             {c.status === "done" && <Detail c={c} />}
           </details>))}
@@ -106,7 +106,7 @@ export default async function Page() {
           <li><b>A low score can mean the agent could not read the page.</b> Some annual reports came back cut off before the complaint figures, and those facts were rejected.</li>
           <li><b>This is one run.</b> Another could name different companies. It is not a reason to change the order of the thesis accounts.</li>
         </ul>
-        <details className="lead"><summary><b>Why each thesis account scores what it does</b></summary>
+        <details className="company"><summary><b>Why each thesis account scores what it does</b></summary>
           {cmp.rows.filter((r) => r.from === "thesis").map((r) => <div key={r.name}><h4>{r.name}, {r.score.total} of 8</h4><Score score={r.score} /></div>)}
         </details>
       </section>
