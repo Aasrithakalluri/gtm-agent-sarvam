@@ -1,0 +1,382 @@
+{
+  "company": "IndusInd Bank",
+  "type": "bank",
+  "at": "2026-12-30T18:32:47.865Z",
+  "facts": [
+    {
+      "id": "F1",
+      "company": "IndusInd Bank",
+      "kind": "need",
+      "fact": "IndusInd Bank's FY 2025-26 sheet puts its customer complaint intake at 242027.",
+      "source_url": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/complaint-analysis-FY-25-26.pdf",
+      "source_title": "",
+      "cited_text": "Particulars March 31, 2026\r\nComplaints received by the bank from its customer\r\n1 Number of complaints received during the year 242027\r\n2 Number of complaints disposed during the year 230214\r\n3 Number of complaints pending at the end of the year 26717\r\nMaintainable complaints received by the Bank from Offices of Banking Ombudsman (OBOs)\r\nNo.",
+      "period": "FY 2025-26",
+      "found_at": "2026-12-30T18:32:47.865Z",
+      "sensitive": false
+    },
+    {
+      "id": "F2",
+      "company": "IndusInd Bank",
+      "kind": "need",
+      "fact": "IndusInd Bank closed out 230214 complaints in FY 2025-26.",
+      "source_url": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/complaint-analysis-FY-25-26.pdf",
+      "source_title": "",
+      "cited_text": "Particulars March 31, 2026\r\nComplaints received by the bank from its customer\r\n1 Number of complaints received during the year 242027\r\n2 Number of complaints disposed during the year 230214\r\n3 Number of complaints pending at the end of the year 26717\r\nMaintainable complaints received by the Bank from Offices of Banking Ombudsman (OBOs)\r\nNo.",
+      "period": "FY 2025-26",
+      "found_at": "2026-12-30T18:32:47.865Z",
+      "sensitive": false
+    },
+    {
+      "id": "F3",
+      "company": "IndusInd Bank",
+      "kind": "need",
+      "fact": "IndusInd Bank had 26717 unresolved complaints at the end of FY 2025-26.",
+      "source_url": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/complaint-analysis-FY-25-26.pdf",
+      "source_title": "",
+      "cited_text": "Particulars March 31, 2026\r\nComplaints received by the bank from its customer\r\n1 Number of complaints received during the year 242027\r\n2 Number of complaints disposed during the year 230214\r\n3 Number of complaints pending at the end of the year 26717\r\nMaintainable complaints received by the Bank from Offices of Banking Ombudsman (OBOs)\r\nNo.",
+      "period": "FY 2025-26",
+      "found_at": "2026-12-30T18:32:47.865Z",
+      "sensitive": false
+    },
+    {
+      "id": "F4",
+      "company": "IndusInd Bank",
+      "kind": "need",
+      "fact": "IndusInd Bank logged 8374 maintainable complaints through the Banking Ombudsman offices in FY 2025-26.",
+      "source_url": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/complaint-analysis-FY-25-26.pdf",
+      "source_title": "",
+      "cited_text": "Particulars March 31, 2026\r\n4 Number of maintainable complaints received by the Bank from OBOs 8374\r\n4.1 Of 5, number of complaints resolved in favour of the Bank from OBOs* 3634\r\n4.2 Of 5, number of complaints resolved through\r\nconciliation/mediation/advisories issued by BOs.",
+      "period": "FY 2025-26",
+      "found_at": "2026-12-30T18:32:47.865Z",
+      "sensitive": false
+    },
+    {
+      "id": "F5",
+      "company": "IndusInd Bank",
+      "kind": "need",
+      "fact": "IndusInd Bank had 3634 Ombudsman cases decided its way in FY 2025-26.",
+      "source_url": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/complaint-analysis-FY-25-26.pdf",
+      "source_title": "",
+      "cited_text": "Particulars March 31, 2026\r\n4 Number of maintainable complaints received by the Bank from OBOs 8374\r\n4.1 Of 5, number of complaints resolved in favour of the Bank from OBOs* 3634\r\n4.2 Of 5, number of complaints resolved through\r\nconciliation/mediation/advisories issued by BOs.",
+      "period": "FY 2025-26",
+      "found_at": "2026-12-30T18:32:47.865Z",
+      "sensitive": false
+    },
+    {
+      "id": "F6",
+      "company": "IndusInd Bank",
+      "kind": "need",
+      "fact": "IndusInd Bank saw 4738 Ombudsman cases settled by conciliation, mediation or advisory in FY 2025-26.",
+      "source_url": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/complaint-analysis-FY-25-26.pdf",
+      "source_title": "",
+      "cited_text": "4738\r\n4.3 Of 5, number of complaints resolved after passing of Awards by BOs\r\nagainst the Bank 2\r\n5\r\nNumber of awards unimplemented within the stipulated time (other\r\nthan those appealed) 1",
+      "period": "FY 2025-26",
+      "found_at": "2026-12-30T18:32:47.865Z",
+      "sensitive": false
+    },
+    {
+      "id": "F7",
+      "company": "IndusInd Bank",
+      "kind": "need",
+      "fact": "IndusInd Bank had 2 Ombudsman cases end in an award against it in FY 2025-26.",
+      "source_url": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/complaint-analysis-FY-25-26.pdf",
+      "source_title": "",
+      "cited_text": "4738\r\n4.3 Of 5, number of complaints resolved after passing of Awards by BOs\r\nagainst the Bank 2\r\n5\r\nNumber of awards unimplemented within the stipulated time (other\r\nthan those appealed) 1",
+      "period": "FY 2025-26",
+      "found_at": "2026-12-30T18:32:47.865Z",
+      "sensitive": true
+    },
+    {
+      "id": "F8",
+      "company": "IndusInd Bank",
+      "kind": "need",
+      "fact": "IndusInd Bank reported 1 Ombudsman award as not implemented on time in FY 2025-26, excluding appeals.",
+      "source_url": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/complaint-analysis-FY-25-26.pdf",
+      "source_title": "",
+      "cited_text": "4738\r\n4.3 Of 5, number of complaints resolved after passing of Awards by BOs\r\nagainst the Bank 2\r\n5\r\nNumber of awards unimplemented within the stipulated time (other\r\nthan those appealed) 1",
+      "period": "FY 2025-26",
+      "found_at": "2026-12-30T18:32:47.865Z",
+      "sensitive": true
+    },
+    {
+      "id": "F9",
+      "company": "IndusInd Bank",
+      "kind": "need",
+      "fact": "IndusInd Bank's stated year-on-year rise in complaints for FY 2025-26 is 249.73 percent.",
+      "source_url": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/complaint-analysis-FY-25-26.pdf",
+      "source_title": "",
+      "cited_text": "of complaints\r\nreceived over the\r\nprevious year\r\nNumber of\r\ncomplaints\r\npending at the\r\nend of the year\r\nOf 5, number of\r\ncomplaints\r\npending beyond\r\n30 days\r\n1 2 3 4 5 6\r\nG1 - Internet/Mobile/Electronic Banking 2,953 50,511 262.32 5,784 1,049\r\nG2 - Account opening/difficulty in \r\noperation of accounts 4,389 42,449 122.37 6,240 2,069\r\nG3 - Loans and advances 2,514 38,037 144.23 3,477 862\r\nG4 - Credit Cards 2,601 37,570 280.42 2,437 429\r\nG5 - Recovery Agents/Direct Sales Agents 577 10,250 192.61 1,509 522\r\nG6 – Others 1,870 63,210 775.36 7,270 3,150\r\nTotal 14,904 2,42,027 249.73 26,717 8,081",
+      "period": "FY 2025-26",
+      "found_at": "2026-12-30T18:32:47.865Z",
+      "sensitive": false
+    },
+    {
+      "id": "F10",
+      "company": "IndusInd Bank",
+      "kind": "need",
+      "fact": "In IndusInd Bank's grounds table, the column holding the FY 2025-26 total is labelled FY 24-25.",
+      "source_url": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/complaint-analysis-FY-25-26.pdf",
+      "source_title": "",
+      "cited_text": "Details of top six grounds of complaints received by the bank from customers during FY 25-26\r\nComplaints received by the bank from its customer\r\nGrounds of complaints\r\nNumber of\r\ncomplaints\r\npending at the\r\nbeginning of the\r\nyear\r\nNumber of\r\ncomplaints\r\nreceived during\r\nthe year (FY 24-\r\n25)\r\n% increase\r\n/(decrease) in the\r\nno.",
+      "period": "FY 2025-26",
+      "found_at": "2026-12-30T18:32:47.865Z",
+      "sensitive": false
+    },
+    {
+      "id": "F11",
+      "company": "IndusInd Bank",
+      "kind": "need",
+      "fact": "IndusInd Bank's sustainability filing gives a customer complaint figure of 1,22,331 for FY 2025-2026.",
+      "source_url": "https://www.indusind.bank.in/content/dam/indusind-corporate/corporate-announcement/Others/SE-Intimation-BRSR.pdf",
+      "source_title": "Bank",
+      "cited_text": "|  |  |  |  |  | FY 2025-2026  |  |  |  |  | FY 2024-2025  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| C...",
+      "period": "FY 2025-26",
+      "found_at": "2026-12-30T18:32:47.865Z",
+      "sensitive": false
+    },
+    {
+      "id": "F12",
+      "company": "IndusInd Bank",
+      "kind": "need",
+      "fact": "IndusInd Bank's sustainability filing gives a customer complaint figure of 80,062 for FY 2024-2025.",
+      "source_url": "https://www.indusind.bank.in/content/dam/indusind-corporate/corporate-announcement/Others/SE-Intimation-BRSR.pdf",
+      "source_title": "Bank",
+      "cited_text": "|  |  |  |  |  | FY 2025-2026  |  |  |  |  | FY 2024-2025  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| C...",
+      "period": "FY 2024-25",
+      "found_at": "2026-12-30T18:32:47.865Z",
+      "sensitive": false
+    },
+    {
+      "id": "F13",
+      "company": "IndusInd Bank",
+      "kind": "room",
+      "fact": "IndusInd Bank counted 15,000+ monthly active users on Indus Compass, its AI knowledge management platform for staff.",
+      "source_url": "https://www.indusind.bank.in/content/dam/indusind-corporate/investors/QuarterFinancialResults/FY2026-2027/Quarter1/IndusInd-Bank_Analyst-Call_Q1FY27_20260722.pdf",
+      "source_title": "",
+      "cited_text": "Our AI-powered knowledge management \r\nplatform, Indus Compass, serves 15,000+ monthly active users and delivers \r\n55,000+ responses every month, while our enterprise AI chat platform has \r\n12,200 monthly active users generating around 875,000 interactions each \r\nmonth.",
+      "period": "Q1 FY27",
+      "found_at": "2026-12-30T18:32:47.865Z",
+      "sensitive": false
+    },
+    {
+      "id": "F14",
+      "company": "IndusInd Bank",
+      "kind": "room",
+      "fact": "IndusInd Bank's AI chat service for in-house staff use had 12,200 monthly active users.",
+      "source_url": "https://www.indusind.bank.in/content/dam/indusind-corporate/investors/QuarterFinancialResults/FY2026-2027/Quarter1/IndusInd-Bank_Analyst-Call_Q1FY27_20260722.pdf",
+      "source_title": "",
+      "cited_text": "Our AI-powered knowledge management \r\nplatform, Indus Compass, serves 15,000+ monthly active users and delivers \r\n55,000+ responses every month, while our enterprise AI chat platform has \r\n12,200 monthly active users generating around 875,000 interactions each \r\nmonth.",
+      "period": "Q1 FY27",
+      "found_at": "2026-12-30T18:32:47.865Z",
+      "sensitive": false
+    }
+  ],
+  "roles": [
+    {
+      "title": "Principal Nodal Officer",
+      "why": "Owns bank-wide complaint handling"
+    },
+    {
+      "title": "Head of Customer Care",
+      "why": "Complaint escalation role"
+    },
+    {
+      "title": "Head – Internal Audit",
+      "why": "Leads audit, reporting functionally to the Audit Committee"
+    }
+  ],
+  "not_found": [
+    "FY 2024-25 complaint and Ombudsman counts on the same basis",
+    "Existing IndusInd Bank work with Sarvam (one search only)",
+    "Any link between Indus Compass and Sarvam's Indus product"
+  ],
+  "deadline": {
+    "id": "R4",
+    "fact": "Under RBI directions in force since 14 January 2026, a complaint that a bank rejects or only partly resolves must go to its Internal Ombudsman, and the customer must get a final decision within 30 days of complaining.",
+    "source": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13271"
+  },
+  "notes": "**IndusInd Bank notes, as of 30 December 2026**\n\n**1. Complaints and Ombudsman numbers**\n\nAll figures are from the bank's own pages.\n\n- IndusInd Bank's FY 2025-26 sheet puts customer complaint intake at 242027 [c1].\n- IndusInd Bank closed out 230214 [c2] complaints in FY 2025-26.\n- IndusInd Bank's unresolved count at the end of FY 2025-26 was 26717 [c3].\n- IndusInd Bank logged 8374 [c4] maintainable complaints through the Banking Ombudsman offices in FY 2025-26.\n- IndusInd Bank's tally of Ombudsman cases decided its way in FY 2025-26 is 3634 [c5].\n- IndusInd Bank saw 4738 [c6] Ombudsman cases settled by conciliation, mediation or advisory in FY 2025-26.\n- IndusInd Bank had 2 [c7] Ombudsman cases end in an award against it in FY 2025-26.\n- IndusInd Bank reported 1 [c8] award as not implemented on time in FY 2025-26, excluding appeals.\n- IndusInd Bank's stated year-on-year rise in complaints for FY 2025-26 is 249.73 [c9] percent.\n- Not found: the FY 2024-25 complaint and Ombudsman counts on the same basis.\n\n**Check before using these:**\n- In the grounds table, the column holding the FY 2025-26 total is labelled FY 24-25 [c10], which looks like a labelling error.\n- IndusInd Bank's sustainability filing gives different customer complaint figures, 1,22,331 for FY 2025-2026 and 80,062 for FY 2024-2025 [c11]. I saw only a search excerpt, so I can't explain the gap, and the two series shouldn't be mixed.\n\n**2. Work with Sarvam**\n\n- Not found: any existing work between IndusInd Bank and Sarvam. This rests on one search, so it doesn't prove there is none.\n\n**3. AI tools for staff**\n\nThese are internal tools, not customer chatbots.\n\n- **Knowledge tool:** IndusInd Bank counted 15,000+ monthly active users on Indus Compass [c12], its AI knowledge management platform, in its Q1 FY27 call (2026).\n- **Internal chat:** IndusInd Bank's in-house-use AI chat service had 12,200 [c13] monthly active users as of that 2026 call.\n\nI saw nothing linking Indus Compass to Sarvam's product, which is also called Indus.\n\n**4. Job titles**\n\n- **Complaints:** IndusInd Bank's grievance policy, as seen in 2026, gives bank-wide complaint handling to the Principal Nodal Officer [c14].\n- **Complaint escalation:** IndusInd Bank's grievance web page, possibly dating from 2025, lists a Head of Customer Care [c15] escalation role.\n- **Audit:** IndusInd Bank's FY 2025-26 report places the Head – Internal Audit [c16] under the board's Audit Committee for functional reporting.",
+  "sources": [
+    {
+      "url": "https://www.jpmorgan.com/content/dam/jpm/global/disclosures/IN/trend-analysis-for-the-complaints-received.pdf",
+      "title": "Trend Analysis of Customer Complaints received in FY 2025-26 and FY 2024-25 Sr"
+    },
+    {
+      "url": "https://sbi.bank.in/documents/53471/263971/18062026_Disclosure+of+complaints+to+be+uploaded+on+the+bank+website.pdf/bbfe9e11-d5a1-7602-b733-f45586868bd6",
+      "title": "Bank"
+    },
+    {
+      "url": "https://www.indusind.bank.in/content/dam/regulatoryDisclosure/customer-policy/Customer-Rights-Policy.pdf",
+      "title": "1 CUSTOMER RIGHTS POLICY Version 6 January 2026 IndusInd Bank Ltd."
+    },
+    {
+      "url": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/complaint-analysis-FY-25-26.pdf",
+      "title": ""
+    },
+    {
+      "url": "https://www.indusind.bank.in/content/dam/regulatoryDisclosure/customer-policy/Customer-Protection-policy.pdf",
+      "title": "1 CUSTOMER PROTECTION POLICY Version 6 January 2026 IndusInd Bank Ltd."
+    },
+    {
+      "url": "https://www.indusind.bank.in/content/dam/indusind-corporate/corporate-announcement/Others/SE-Intimation-BRSR.pdf",
+      "title": "Bank"
+    },
+    {
+      "url": "https://www.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/grievance-redressal-mechanism.pdf",
+      "title": "Grievance Redressal Mechanism"
+    },
+    {
+      "url": "https://www.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/grievance_redressal_policy.pdf",
+      "title": "Grievance Redressal Policy"
+    },
+    {
+      "url": "https://www.business-standard.com/amp/economy/news/reserve-bank-of-india-ombudsman-resolves-95-of-complaints-in-fy24-125012600508_1.html",
+      "title": "Reserve Bank of India ombudsman resolves 95% of complaints in FY24"
+    },
+    {
+      "url": "https://www.sarvam.ai/partnerships/maharashtra-government",
+      "title": "Sarvam AI x Government of Maharashtra"
+    },
+    {
+      "url": "https://inc42.com/features/skin-in-the-game-why-banks-are-taking-stakes-in-ai-labs/",
+      "title": "Skin In The Game: Why Banks Are Taking Stakes In AI Labs Skin In The Game: Why Banks Are Taking Stakes In AI Labs"
+    },
+    {
+      "url": "https://sqmagazine.co.uk/sarvam-ai-indus-maharashtra-government/",
+      "title": "Sarvam Indus Brings Secure AI to Maharashtra Government"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Sarvam_AI",
+      "title": "Sarvam AI"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/IndusInd_Bank",
+      "title": "IndusInd Bank"
+    },
+    {
+      "url": "https://alphasignal.ai/news/sarvam-ai-s-indus-wins-maharashtra-putting-sovereign-ai-to-work-for-2-500",
+      "title": "Sarvam AI's Indus Wins Maharashtra, Putting Sovereign AI to Work for 2,500 Officials"
+    },
+    {
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2209737&reg=3&lang=1",
+      "title": "Press Release Page"
+    },
+    {
+      "url": "https://karvtechinsider.com/ai/news/sarvam-partners-with-maharashtra-government-to-deploy-indus-across-state-departments",
+      "title": "Sarvam Partners with Maharashtra Government to Deploy Indus Across State Departments"
+    },
+    {
+      "url": "https://anantamias.com/sarvam-ai/",
+      "title": "Sarvam AI: India's Sovereign LLM Under the IndiaAI Mission - Anantam IAS"
+    },
+    {
+      "url": "https://www.indusind.bank.in/content/dam/indusind-corporate/generic/IndusInd_Bank_Integrated_Report_2025-26.pdf",
+      "title": "Integrated Annual Report 2025-26 EMPOWERING AMBITION. EXPANDING POSSIBILITY."
+    },
+    {
+      "url": "https://finance.yahoo.com/quote/INDUSINDBK.BO/earnings/INDUSINDBK.BO-Q4-2026-earnings_call-537641.html",
+      "title": "INDUSIND BANK LTD. (INDUSINDBK.BO) Q4 25/26 earnings call transcript"
+    },
+    {
+      "url": "https://www.indusind.bank.in/content/dam/indusind-corporate/investors/QuarterFinancialResults/FY2025-2026/Quarter4/IndusInd-Bank_Analyst-Call-Q4FY26-20260424.pdf",
+      "title": "Page 1 of 16 Q4 FY26 Earnings Conference Call MANAGEMENT:"
+    },
+    {
+      "url": "https://www.hirist.com/indusind-bank-careers",
+      "title": "IndusInd Bank Careers, 5 IndusInd Bank Jobs, December 2026"
+    },
+    {
+      "url": "https://www.tradingview.com/news/moodys:2f1131432352b:0-indusind-bank-adds-4-300-employees-plans-100-branches/",
+      "title": "IndusInd Bank Adds 4,300 Employees, Plans 100 Branches — TradingView News"
+    },
+    {
+      "url": "https://tracxn.com/d/legal-entities/india/indusind-bank-ltd./__kSspiDgj-fDB0DIibL-GViJ-jcUGzjoLehN--x6J10c",
+      "title": "INDUSIND BANK LTD. - 2026 Company Profile & Financials - Tracxn"
+    },
+    {
+      "url": "https://thesisloop.ai/thesis/indusind-bank-investment-analysis-evaluating-growth-levers-and-risk-profiles-in-1326d95c-6230-4172-8958-f5a399c5f6a6",
+      "title": "IndusInd Bank (532187) Investment Thesis 2026: Evaluating Growth…"
+    },
+    {
+      "url": "https://www.indusind.bank.in/content/dam/indusind-corporate/investors/QuarterFinancialResults/FY2026-2027/Quarter1/IndusInd-Bank_Analyst-Call_Q1FY27_20260722.pdf",
+      "title": ""
+    },
+    {
+      "url": "https://www.paisabazaar.com/indusind-bank/personal-loan-customer-care/",
+      "title": "Indusind Bank Personal Loan Customer Care: Tollfree Number & Complaints Submission"
+    },
+    {
+      "url": "https://www.indusind.bank.in/content/dam/indusind-corporate/Other/covid-restructuring/GrievanceRedressal-Restructuring2.0Cards-PL.pdf",
+      "title": "Redressal of Customer Grievances related to the restructuring of the Personal"
+    },
+    {
+      "url": "https://www.indusind.bank.in/in/en/personal/grievance-redressal.html",
+      "title": "Customer Complaint & Grievance Redressal Policy"
+    },
+    {
+      "url": "https://www.wishfin.com/home-loans/indusind-bank-home-loan-customer-care-number-7442/",
+      "title": "IndusInd Bank Home Loan Customer Care Number - Toll-Free Numbers 24x7"
+    },
+    {
+      "url": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/Directory-of-Key-Bank-Officials.pdf",
+      "title": "IndusInd Bank Ltd."
+    },
+    {
+      "url": "https://creditcardcorner.com/indusind-bank-credit-card-customer-care/",
+      "title": "IndusInd Bank Credit Card Customer Care number 2025 - Credit Card Corner"
+    },
+    {
+      "url": "https://www.mymoneymantra.com/indusind-bank-credit-card-customer-care",
+      "title": "IndusInd Bank Credit Card Customer Care - 24x7 Toll Free Number"
+    },
+    {
+      "url": "https://www.buddyloan.com/indusind-bank-personal-loan-customer-care-number",
+      "title": "IndusInd Personal Loan Customer Care Number"
+    },
+    {
+      "url": "https://www.bankingstuffs.com/indusind-bank-customer-care-toll-free-number/",
+      "title": "IndusInd Bank Customer Care Toll Free Number, Email ID & Head Office Address - Banking Stuffs"
+    },
+    {
+      "url": "https://www.indusind.bank.in/content/dam/indusind-corporate/corporate-announcement/Others/SEAppointmentOfHIA01092025.pdf",
+      "title": "Page 1 of 2 September 1, 2025"
+    },
+    {
+      "url": "https://www.indusind.bank.in/content/dam/indusind-corporate/corporate-announcement/Others/SEDisclosure-ChangeInSMP28012026.pdf",
+      "title": "Page 1 of 3"
+    },
+    {
+      "url": "https://www.business-standard.com/companies/news/indusind-bank-strengthens-leadership-team-with-key-appointments-125100901179_1.html",
+      "title": "IndusInd Bank strengthens leadership team with key new appointments"
+    },
+    {
+      "url": "https://nsearchives.nseindia.com/corporate/INDUSINDBK3_28012026194307_SEDisclosure_ChangeInSMP28012026.pdf",
+      "title": "Page 1 of 3 Solitaire Corporate Park Office: IndusInd Bank Limited, Building"
+    },
+    {
+      "url": "https://indiaeducationdiary.in/indusind-bank-strengthens-its-leadership-team-with-key-appointments/",
+      "title": "IndusInd Bank Strengthens Its Leadership Team With Key Appointments   - India Education"
+    },
+    {
+      "url": "https://www.psuconnect.in/bank-news/indusind-bank-announces-major-senior-management-changes-effective-april-30-2026",
+      "title": "IndusInd Bank Announces Major Senior Management Changes Effective April 30, 2026"
+    },
+    {
+      "url": "https://www.psuconnect.in/bank-news/indusind-bank-announces-key-changes-in-senior-management",
+      "title": "IndusInd Bank Announces Key Changes in Senior Management"
+    },
+    {
+      "url": "https://www.apnnews.com/indusind-bank-strengthens-its-leadership-team-with-key-appointments/",
+      "title": "IndusInd Bank Strengthens Its Leadership Team With Key Appointments - APN News"
+    },
+    {
+      "url": "https://scanx.trade/stock-market-news/earnings/indusind-bank-q3-net-profit-plunges-91-to-1-30-billion-revenue-declines/31018824",
+      "title": "IndusInd Bank Publishes Q3FY26 Earnings Call Transcript Following Results"
+    }
+  ],
+  "searches": 5,
+  "fetches": 2,
+  "errors": [],
+  "costUsd": 0.3964455
+}

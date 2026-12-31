@@ -1,0 +1,179 @@
+{
+  "at": "2026-12-30T18:32:08.342Z",
+  "from": "web",
+  "note": "Company list from public web search.",
+  "companies": [
+    {
+      "name": "Star Health",
+      "type": "insurer",
+      "why": "Its FY26 filing, as compiled by an aggregator, shows 25,072 registered complaints, so the workload is very heavy.",
+      "source": "https://happyinsurance.in/health-insurance/companies/complaints/",
+      "employees": null
+    },
+    {
+      "name": "Care Health",
+      "type": "insurer",
+      "why": "The ombudsman data for FY25 puts its caseload at 4,423.",
+      "source": "https://www.cbinsights.com/company/aditya-birla-health-insurance",
+      "employees": null
+    },
+    {
+      "name": "Niva Bupa",
+      "type": "insurer",
+      "why": "An aggregator counts 6,399 complaints in FY26, although its rate per claim fell.",
+      "source": "https://happyinsurance.in/health-insurance/companies/complaints/",
+      "employees": null
+    },
+    {
+      "name": "Aditya Birla Health",
+      "type": "insurer",
+      "why": "It appears next after Care and Niva Bupa among the health segment's most complained-about insurers.",
+      "source": "https://www.cbinsights.com/company/aditya-birla-health-insurance",
+      "employees": null
+    },
+    {
+      "name": "HDFC Life",
+      "type": "insurer",
+      "why": "Unfair-practice cases number 1,873 out of 4,151, the most among private life insurers.",
+      "source": "https://cafemutual.com/news/insurance/39488-nearly-half-of-complaints-against-private-life-insurers-are-about-unfair-business-practices",
+      "employees": null
+    },
+    {
+      "name": "Axis Max Life",
+      "type": "insurer",
+      "why": "Unfair-practice cases account for 1,381 of its 2,979 complaints.",
+      "source": "https://cafemutual.com/news/insurance/39488-nearly-half-of-complaints-against-private-life-insurers-are-about-unfair-business-practices",
+      "employees": null
+    },
+    {
+      "name": "PNB MetLife",
+      "type": "insurer",
+      "why": "Unfair-practice cases make up an unusually high 78% of its caseload.",
+      "source": "https://cafemutual.com/news/insurance/39488-nearly-half-of-complaints-against-private-life-insurers-are-about-unfair-business-practices",
+      "employees": null
+    },
+    {
+      "name": "Bajaj Life",
+      "type": "insurer",
+      "why": "Half of its 2,477 complaints are unfair-practice cases.",
+      "source": "https://cafemutual.com/news/insurance/39488-nearly-half-of-complaints-against-private-life-insurers-are-about-unfair-business-practices",
+      "employees": null
+    },
+    {
+      "name": "ICICI Prudential Life",
+      "type": "insurer",
+      "why": "April–June 2026 alone brought it 1,560 complaints.",
+      "source": "https://cafemutual.com/news/insurance/38537-which-insurers-received-the-most-complaints-in-q1-fy27",
+      "employees": null
+    },
+    {
+      "name": "SBI Life",
+      "type": "insurer",
+      "why": "It had 1,974 complaints in April–June 2026, but the government exclusion needs checking since its parent, State Bank of India, is state-owned.",
+      "source": "https://cafemutual.com/news/insurance/38537-which-insurers-received-the-most-complaints-in-q1-fy27",
+      "employees": null
+    },
+    {
+      "name": "Shriram Life",
+      "type": "insurer",
+      "why": "Mis-selling and similar issues explain 917 of 1,709 cases.",
+      "source": "https://cafemutual.com/news/insurance/39488-nearly-half-of-complaints-against-private-life-insurers-are-about-unfair-business-practices",
+      "employees": null
+    },
+    {
+      "name": "Bharti Life",
+      "type": "insurer",
+      "why": "Its unfair-practice share is 88%, on 1,031 complaints.",
+      "source": "https://cafemutual.com/news/insurance/39488-nearly-half-of-complaints-against-private-life-insurers-are-about-unfair-business-practices",
+      "employees": null
+    },
+    {
+      "name": "IndusInd Bank",
+      "type": "bank",
+      "why": "Its own disclosure reports 242,027 complaints in FY26, with 26,717 still pending at year-end.",
+      "source": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/complaint-analysis-FY-25-26.pdf",
+      "employees": null
+    }
+  ],
+  "keep": [
+    {
+      "name": "IndusInd Bank",
+      "type": "bank",
+      "why": "Its own disclosure reports 242,027 complaints in FY26, with 26,717 still pending at year-end.",
+      "source": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/complaint-analysis-FY-25-26.pdf",
+      "employees": null,
+      "reason": "Its own disclosure shows 242,027 complaints in FY26 with 26,717 still pending, the heaviest complaint workload and a private bank."
+    },
+    {
+      "name": "Star Health",
+      "type": "insurer",
+      "why": "Its FY26 filing, as compiled by an aggregator, shows 25,072 registered complaints, so the workload is very heavy.",
+      "source": "https://happyinsurance.in/health-insurance/companies/complaints/",
+      "employees": null,
+      "reason": "An aggregator counts 25,072 registered complaints in its FY26 filing, a very heavy load, though the figure is second-hand."
+    },
+    {
+      "name": "ICICI Prudential Life",
+      "type": "insurer",
+      "why": "April–June 2026 alone brought it 1,560 complaints.",
+      "source": "https://cafemutual.com/news/insurance/38537-which-insurers-received-the-most-complaints-in-q1-fy27",
+      "employees": null,
+      "reason": "It logged 1,560 complaints in April–June 2026 alone, signalling a rising and current complaint workload at a private insurer."
+    },
+    {
+      "name": "Niva Bupa",
+      "type": "insurer",
+      "why": "An aggregator counts 6,399 complaints in FY26, although its rate per claim fell.",
+      "source": "https://happyinsurance.in/health-insurance/companies/complaints/",
+      "employees": null,
+      "reason": "An aggregator counts 6,399 complaints in FY26, a large volume even though the rate per claim fell."
+    },
+    {
+      "name": "HDFC Life",
+      "type": "insurer",
+      "why": "Unfair-practice cases number 1,873 out of 4,151, the most among private life insurers.",
+      "source": "https://cafemutual.com/news/insurance/39488-nearly-half-of-complaints-against-private-life-insurers-are-about-unfair-business-practices",
+      "employees": null,
+      "reason": "Unfair-practice cases number 1,873 of 4,151 complaints, the most among private life insurers, showing heavy conduct-related audit work."
+    },
+    {
+      "name": "Bharti Life",
+      "type": "insurer",
+      "why": "Its unfair-practice share is 88%, on 1,031 complaints.",
+      "source": "https://cafemutual.com/news/insurance/39488-nearly-half-of-complaints-against-private-life-insurers-are-about-unfair-business-practices",
+      "employees": null,
+      "reason": "Unfair-practice cases make up 88% of its 1,031 complaints, a high share that points to heavy conduct-review work."
+    }
+  ],
+  "rejected": [
+    {
+      "name": "PNB MetLife",
+      "reason": "Owned by the government, and the description asks for private companies."
+    },
+    {
+      "name": "Axis Max Life",
+      "reason": "Ranked below the first 6. Unfair-practice cases account for 1,381 of its 2,979 complaints, a substantial conduct-related workload."
+    },
+    {
+      "name": "Bajaj Life",
+      "reason": "Ranked below the first 6. Half of its 2,477 complaints are unfair-practice cases, a sizeable conduct-related load."
+    },
+    {
+      "name": "SBI Life",
+      "reason": "Ranked below the first 6. It had 1,974 complaints in April–June 2026, a heavy volume, but its state-owned parent needs checking against the exclusion."
+    },
+    {
+      "name": "Care Health",
+      "reason": "Ranked below the first 6. The ombudsman data for FY25 shows a caseload of 4,423, a moderate but clear complaint workload."
+    },
+    {
+      "name": "Shriram Life",
+      "reason": "Ranked below the first 6. Mis-selling and similar issues explain 917 of 1,709 cases, a meaningful but smaller workload."
+    },
+    {
+      "name": "Aditya Birla Health",
+      "reason": "Ranked below the first 6. It is only placed among the most complained-about health insurers, with no volume figure given, so the evidence is weakest."
+    }
+  ],
+  "costUsd": 0.28266909999999995
+}

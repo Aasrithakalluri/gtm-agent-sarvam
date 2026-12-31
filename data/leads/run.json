@@ -1,0 +1,1788 @@
+{
+  "id": "727fbfa6-5eb7-477f-922a-8a4463542a7f",
+  "startedAt": "2026-12-30T18:36:45.580Z",
+  "finishedAt": "2026-12-30T18:39:05.431Z",
+  "status": "done",
+  "from": "web",
+  "note": "Company list from public web search.",
+  "found": 10,
+  "rejected": [
+    {
+      "name": "Axis Bank",
+      "reason": "Large assistants already in place."
+    },
+    {
+      "name": "Niva Bupa",
+      "reason": "Ranked below the first 6. It had 6,399 complaints on the aggregator page, though its rate per claim fell from FY25."
+    },
+    {
+      "name": "Aditya Birla Health",
+      "reason": "Ranked below the first 6. Insurance Ombudsman data for FY25 show 2,354 complaints, a moderate load."
+    },
+    {
+      "name": "HDFC ERGO",
+      "reason": "Ranked below the first 6. It has 1,542 complaints in the FY25 ombudsman data, a modest load and the weakest fit."
+    }
+  ],
+  "companies": [
+    {
+      "id": "L6",
+      "company": "Care Health",
+      "type": "insurer",
+      "status": "done",
+      "error": null,
+      "picked_because": "An aggregator of insurer filings lists 10,648 complaints, a meaningful insurer load.",
+      "facts": [
+        {
+          "id": "L6-F1",
+          "company": "Care Health",
+          "kind": "need",
+          "fact": "Care Health had a total of 10,648 complaints in FY2025-26.",
+          "source_url": "https://happyinsurance.in/health-insurance/care-health/",
+          "source_title": "Care Health Insurance Review: Plans, Claims and Who It Fits",
+          "cited_text": "Complaints registered in the year\n\n**10,648**FY2025-26\n\n- FY2025-26 *10,648*\n\n#### How many claims does it process? … For scale: Care Health Insurance recorded 64.78 complaints of every kind per 10,000 claims in FY2025-26, easing from 67.22 the year before.",
+          "period": "FY2025-26",
+          "found_at": "2026-12-30T18:38:16.824Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": 10648,
+            "trend": null
+          }
+        },
+        {
+          "id": "L6-F2",
+          "company": "Care Health",
+          "kind": "need",
+          "fact": "Care Health's complaint rate was 64.8 per 10,000 claims in FY2025-26.",
+          "source_url": "https://happyinsurance.in/health-insurance/care-health/",
+          "source_title": "Care Health Insurance Review: Plans, Claims and Who It Fits",
+          "cited_text": "10,648FY2025-26 · **Care Health recorded 10,648 complaints on its FY2025-26 filing**, and 64.8 complaints per 10,000 claims, slightly down from 67.2 t...",
+          "period": "FY2025-26",
+          "found_at": "2026-12-30T18:38:16.824Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L6-F3",
+          "company": "Care Health",
+          "kind": "need",
+          "fact": "Care Health's complaint rate was 67.2 per 10,000 claims in FY2024-25.",
+          "source_url": "https://happyinsurance.in/health-insurance/care-health/",
+          "source_title": "Care Health Insurance Review: Plans, Claims and Who It Fits",
+          "cited_text": "10,648FY2025-26 · **Care Health recorded 10,648 complaints on its FY2025-26 filing**, and 64.8 complaints per 10,000 claims, slightly down from 67.2 t...",
+          "period": "FY2024-25",
+          "found_at": "2026-12-30T18:38:16.824Z",
+          "problems": [
+            "The year is not in the quote, the title or the address: FY2025."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L6-F4",
+          "company": "Care Health",
+          "kind": "need",
+          "fact": "Care Health's claim-related grievances ran at 42.19 per 10,000 claims in FY2025-26.",
+          "source_url": "https://happyinsurance.in/health-insurance/care-health/",
+          "source_title": "Care Health Insurance Review: Plans, Claims and Who It Fits",
+          "cited_text": "**By year:** 40.15 (FY23-24) → 47.16 (FY24-25) → 42.19 (FY25-26), up, then down.",
+          "period": "FY2025-26",
+          "found_at": "2026-12-30T18:38:16.824Z",
+          "problems": [
+            "Not in the quote: 10000."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L6-F5",
+          "company": "Care Health",
+          "kind": "need",
+          "fact": "Care Health's claim-related grievance rate was 47.16 per 10,000 claims in FY2024-25.",
+          "source_url": "https://happyinsurance.in/health-insurance/care-health/",
+          "source_title": "Care Health Insurance Review: Plans, Claims and Who It Fits",
+          "cited_text": "**By year:** 40.15 (FY23-24) → 47.16 (FY24-25) → 42.19 (FY25-26), up, then down.",
+          "period": "FY2024-25",
+          "found_at": "2026-12-30T18:38:16.824Z",
+          "problems": [
+            "Not in the quote: 10000."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L6-F6",
+          "company": "Care Health",
+          "kind": "need",
+          "fact": "A secondary profile puts Care Health's tally at 2,391 complaints in Q1 FY2026-27.",
+          "source_url": "https://myrupia.in/care-health/",
+          "source_title": "Care Health Insurance: Claim Ratio & Company Profile 2026",
+          "cited_text": "# Care Health Insurance\n## Grievance and Complaints Record\nMeasure · Care Health (Q1 FY 2026-27) · Sector context (FY 2024-25)\nTotal complaints receiv...",
+          "period": "Q1 FY2026-27",
+          "found_at": "2026-12-30T18:38:16.824Z",
+          "problems": [
+            "Not in the quote: 2391.",
+            "The quote does not support it. The passage is cut off before the complaint total figure."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L6-F7",
+          "company": "Care Health",
+          "kind": "need",
+          "fact": "Care Health's insurer-reported claim volume was 16.29 lakh claims booked in FY2025-26.",
+          "source_url": "https://happyinsurance.in/health-insurance/care-health/",
+          "source_title": "Care Health Insurance Review: Plans, Claims and Who It Fits",
+          "cited_text": "**Latest (insurer-reported):** 16.29 lakh claims booked · FY2025-26  ·  **Last IRDAI-verified:** 14.87 lakh · FY2024-25.",
+          "period": "FY2025-26",
+          "found_at": "2026-12-30T18:38:16.824Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L6-F8",
+          "company": "Care Health",
+          "kind": "need",
+          "fact": "Care Health's claim volume, marked IRDAI-verified, was 14.87 lakh in FY2024-25.",
+          "source_url": "https://happyinsurance.in/health-insurance/care-health/",
+          "source_title": "Care Health Insurance Review: Plans, Claims and Who It Fits",
+          "cited_text": "**Latest (insurer-reported):** 16.29 lakh claims booked · FY2025-26  ·  **Last IRDAI-verified:** 14.87 lakh · FY2024-25.",
+          "period": "FY2024-25",
+          "found_at": "2026-12-30T18:38:16.824Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L6-F9",
+          "company": "Care Health",
+          "kind": "need",
+          "fact": "Coverage of the Insurance Ombudsman report gives Care Health a load of 4,423 complaints in FY2024-25.",
+          "source_url": "https://www.insurancebusinessmag.com/asia/news/breaking-news/india-regulator-challenges-insurers-on-costs-and-misselling-566738.aspx",
+          "source_title": "India regulator challenges insurers on costs and mis-selling",
+          "cited_text": "Care Health Insurance Ltd followed with 4,423 complaints, Niva Bupa Health Insurance Co. Ltd with 3,983, and Aditya Birla Health Insurance Co. Ltd wit...",
+          "period": "FY2024-25",
+          "found_at": "2026-12-30T18:38:16.824Z",
+          "problems": [
+            "The year is not in the quote, the title or the address: FY2025.",
+            "The quote does not support it. The passage gives 4,423 complaints for Care Health but does not state the year FY2024-25."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": 4423,
+            "trend": null
+          }
+        },
+        {
+          "id": "L6-F10",
+          "company": "Care Health",
+          "kind": "need",
+          "fact": "Care Health's Insurance Ombudsman figure for FY2023-24 was reported as 3,718.",
+          "source_url": "https://cafemutual.com/news/insurance/34181-55-of-health-insurance-complaints-are-resolved-in-favour-of-policyholders",
+          "source_title": "55% of health insurance complaints are resolved in favour of policyholders - Cafemutual.com",
+          "cited_text": "Care Health Insurance and Niva Bupa Health also received large number complaints with 3,718 complaints and 2,511 complaints, respectively.",
+          "period": "FY2023-24",
+          "found_at": "2026-12-30T18:38:16.824Z",
+          "problems": [
+            "The year is not in the quote, the title or the address: FY2024.",
+            "The quote does not support it. The passage gives 3,718 for Care Health but no year is stated."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": 3718,
+            "trend": null
+          }
+        },
+        {
+          "id": "L6-F11",
+          "company": "Care Health",
+          "kind": "need",
+          "fact": "An aggregator table shows 3,836 Ombudsman complaints received about Care Health in FY2024-25.",
+          "source_url": "https://happyinsurance.in/health-insurance/companies/complaints/",
+          "source_title": "Health Insurance Complaints FY2025-26",
+          "cited_text": "## Health insurance complaints by insurer, FY2025-26\n| Insurer | All complaints per 10,000 claims / FY2023-24 · insurer filing | All complaints per 10...",
+          "period": "FY2024-25",
+          "found_at": "2026-12-30T18:38:16.824Z",
+          "problems": [
+            "Not in the quote: 3836.",
+            "The year is not in the quote, the title or the address: FY2025.",
+            "The page does not name the company and is not its own site.",
+            "The quote does not support it. The passage is a table header cut off before any Care Health figure."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L6-F12",
+          "company": "Care Health",
+          "kind": "need",
+          "fact": "An aggregator table lists Care Health's Ombudsman receipts as 3,419 in FY2023-24.",
+          "source_url": "https://happyinsurance.in/health-insurance/companies/complaints/",
+          "source_title": "Health Insurance Complaints FY2025-26",
+          "cited_text": "## Health insurance complaints by insurer, FY2025-26\n| Insurer | All complaints per 10,000 claims / FY2023-24 · insurer filing | All complaints per 10...",
+          "period": "FY2023-24",
+          "found_at": "2026-12-30T18:38:16.824Z",
+          "problems": [
+            "Not in the quote: 3419.",
+            "The page does not name the company and is not its own site.",
+            "The quote does not support it. The passage is a table header cut off before the figure."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L6-F13",
+          "company": "Care Health",
+          "kind": "need",
+          "fact": "Care Health's Ombudsman total of 4,423 reportedly counts carried-forward as well as new cases.",
+          "source_url": "https://www.insurancebusinessmag.com/asia/news/breaking-news/india-regulator-challenges-insurers-on-costs-and-misselling-566738.aspx",
+          "source_title": "India regulator challenges insurers on costs and mis-selling",
+          "cited_text": "The CIO’s Annual Report 2024-25, covering both carried-forward and new cases, shows that Star Health & Allied Insurance Co. Ltd recorded 12,186 compla...",
+          "period": "FY2024-25",
+          "found_at": "2026-12-30T18:38:16.824Z",
+          "problems": [
+            "Not in the quote: 4423.",
+            "The page does not name the company and is not its own site.",
+            "The quote does not support it. The passage's 12,186 figure is for Star Health, not Care Health, and does not mention Care Health's carried-forward counting."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L6-F14",
+          "company": "Care Health",
+          "kind": "room",
+          "fact": "Care Health has a partnership in which OneBanc brings its own AI-led platform to corporate group health cover.",
+          "source_url": "https://www.pninews.com/amp/onebanc-enters-into-a-corporate-agency-agreement-with-care-health-insurance-to-build-a-healthier-workforce-through-ai-led-integrated-health-insurance-ecosystem/",
+          "source_title": "OneBanc enters into a Corporate Agency Agreement with Care Health Insurance to build a healthier workforce through AI-Led, Integrated Health Insurance Ecosystem - Press Network of India",
+          "cited_text": "●OneBanc brings its deep-technology, AI-led orchestration platform, purpose-built to connect HRMS, payroll, employee banking, benefits administration,...",
+          "period": null,
+          "found_at": "2026-12-30T18:38:16.824Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        }
+      ],
+      "roles": [
+        {
+          "title": "Grievance Redressal Officer",
+          "why": "Owns grievance handling; listed in the Ombudsman council's directory, year not given."
+        },
+        {
+          "title": "Manager Customer Service",
+          "why": "Complaint escalation point, based on a weak, undated source."
+        },
+        {
+          "title": "Head of Claims",
+          "why": "Usual title: owns claims work at a health insurer."
+        }
+      ],
+      "not_found": [
+        "Existing work between Care Health and Sarvam",
+        "AI tools used by Care Health's own staff",
+        "A third job title, including claims head or audit head"
+      ],
+      "deadline": {
+        "id": "R1",
+        "fact": "Insurers must resolve a complaint within 14 days. A rejection needs reasons that refer to the relevant policy terms.",
+        "source": "https://www.caalley.com/irdai_mc/MC_Protection_of_Policyholders_interests_2024.pdf"
+      },
+      "score": {
+        "tests": {
+          "link": {
+            "value": 0,
+            "reason": "None found in public sources."
+          },
+          "deadline": {
+            "value": 2,
+            "reason": "Insurers must resolve a complaint within 14 days. A rejection needs reasons that refer to the relevant policy terms."
+          },
+          "need": {
+            "value": 2,
+            "reason": "Care Health had a total of 10,648 complaints in FY2025-26."
+          },
+          "room": {
+            "value": 2,
+            "reason": "No AI tool for office staff found in public sources."
+          }
+        },
+        "total": 6,
+        "lead": true,
+        "verdict": "Lead"
+      },
+      "searches": 5,
+      "fetches": 2,
+      "costUsd": 0.36704467999999996
+    },
+    {
+      "id": "L4",
+      "company": "Star Health",
+      "type": "insurer",
+      "status": "done",
+      "error": null,
+      "picked_because": "An aggregator of insurer filings puts its FY26 complaints at 25,072, a heavy insurer load.",
+      "facts": [
+        {
+          "id": "L4-F1",
+          "company": "Star Health",
+          "kind": "need",
+          "fact": "Star Health registered a total of 17,828 complaints in April to December 2025, on the researcher's reading of the company's grievance form.",
+          "source_url": "https://d28c6jni2fmamz.cloudfront.net/PD_FY_26_Q3_5aa20779c8.pdf",
+          "source_title": "",
+          "cited_text": "Name of Insurer: Star Health And Allied Insurance Co Ltd\r\nStatement as on December 31, 2025\r\nGRIEVANCE DISPOSAL\r\nFully \r\nAccepted\r\nPartial Accepted Rejected\r\n1 Complaints made by customers\r\na) Proposal Related 3 33 16 6 12 2 105 \r\nb) Claims Related 359 3,678 1,597 921 1,284 235 13,015 \r\nc) Policy Related 38 644 367 114 155 46 2,070 \r\nd) Premium Related 16 284 44 9 230 17 850 \r\ne) Refund Related 24 151 105 25 35 10 487 \r\nf) Coverage Related 3 46 17 7 21 4 120 \r\ng) Cover Note Related - - - - - - - \r\nh) Product Related 9 74 30 20 29 4 228 \r\ni) Others (to be specified)\r\n(i) Claim\r\n(ii) Policy\r\n(iii) Others\r\n 24 373 199 53 127 18 953 \r\nTotal 476 5,283 2,375 1,155 1,893 336 17,828 \r\n2\r\nTotal No.",
+          "period": "April-December 2025",
+          "found_at": "2026-12-30T18:37:51.648Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": 17828,
+            "trend": null
+          }
+        },
+        {
+          "id": "L4-F2",
+          "company": "Star Health",
+          "kind": "need",
+          "fact": "Claims accounted for 13,015 of Star Health's complaints in April to December 2025.",
+          "source_url": "https://d28c6jni2fmamz.cloudfront.net/PD_FY_26_Q3_5aa20779c8.pdf",
+          "source_title": "",
+          "cited_text": "Name of Insurer: Star Health And Allied Insurance Co Ltd\r\nStatement as on December 31, 2025\r\nGRIEVANCE DISPOSAL\r\nFully \r\nAccepted\r\nPartial Accepted Rejected\r\n1 Complaints made by customers\r\na) Proposal Related 3 33 16 6 12 2 105 \r\nb) Claims Related 359 3,678 1,597 921 1,284 235 13,015 \r\nc) Policy Related 38 644 367 114 155 46 2,070 \r\nd) Premium Related 16 284 44 9 230 17 850 \r\ne) Refund Related 24 151 105 25 35 10 487 \r\nf) Coverage Related 3 46 17 7 21 4 120 \r\ng) Cover Note Related - - - - - - - \r\nh) Product Related 9 74 30 20 29 4 228 \r\ni) Others (to be specified)\r\n(i) Claim\r\n(ii) Policy\r\n(iii) Others\r\n 24 373 199 53 127 18 953 \r\nTotal 476 5,283 2,375 1,155 1,893 336 17,828 \r\n2\r\nTotal No.",
+          "period": "April-December 2025",
+          "found_at": "2026-12-30T18:37:51.648Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": 13015,
+            "trend": null
+          }
+        },
+        {
+          "id": "L4-F3",
+          "company": "Star Health",
+          "kind": "need",
+          "fact": "Star Health had 54.12 claim complaints per 10,000 claims in April to December 2025.",
+          "source_url": "https://d28c6jni2fmamz.cloudfront.net/PD_FY_26_Q3_5aa20779c8.pdf",
+          "source_title": "",
+          "cited_text": "of Claim Complaints (current \r\nyear) per 10,000 claims registered \r\n(current year):\r\n54.12\r\nNumber\r\nPercentage to Pending \r\ncomplaints Number\r\nPercentage to \r\nPending complaints Number\r\nPercentage to Pending \r\ncomplaints\r\na) Up to 15 days 336 100% 0\r\n0% 336 100%\r\nb) 15 - 30 days 0 0% 0\r\n0% 0 0%\r\nc) 30 - 90 days 0 0% 0\r\n0% 0 0%\r\nd) 90 days & Beyond 0 0% 0\r\n0% 0 0%\r\nTotal Number of Complaints 336 100% 0 0% 336 100%\r\n*Total Policies include Certificate of Insurance issued under Group Policies\r\nSl.No\r\n8\r\nParticulars\r\nDuration wise Pending Status\r\nOpening Balance\r\nAdditions during the \r\nquarter (net of duplicate \r\ncomplaints)\r\nComplaints Pending at the \r\nend of the quarter\r\nTotal Complaints registered \r\nup to the quarter during the \r\nfinancial year\r\nFORM NL-45-GRIEVANCE DISPOSAL\r\nComplaints Resolved\r\nComplaints made by customers Complaints made by \r\nIntermediaries\r\nTotal\r\nVersion 1 February 10, 2026",
+          "period": "April-December 2025",
+          "found_at": "2026-12-30T18:37:51.648Z",
+          "problems": [
+            "The year is not in the quote, the title or the address: 2025.",
+            "The page does not name the company and is not its own site."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L4-F4",
+          "company": "Star Health",
+          "kind": "need",
+          "fact": "HappyInsurance, a broker's website, puts Star Health's complaint total at 25,072 for FY2025-26, based on the company's filing.",
+          "source_url": "https://happyinsurance.in/health-insurance/star-health/",
+          "source_title": "Star Health Insurance Review: Plans, Claims and Who It Fits",
+          "cited_text": "FY2023-24 16,804 · FY2024-25 20,527 · **FY2025-26 25,072** · On its filings alone, **complaints rose 23.4% in FY2025-26** (from 20,310 in its FY2024-2...",
+          "period": "FY2025-26",
+          "found_at": "2026-12-30T18:37:51.648Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": 25072,
+            "trend": null
+          }
+        },
+        {
+          "id": "L4-F5",
+          "company": "Star Health",
+          "kind": "need",
+          "fact": "HappyInsurance attributes 20,527 complaints to Star Health for FY2024-25 and labels this an IRDAI count.",
+          "source_url": "https://happyinsurance.in/health-insurance/star-health/",
+          "source_title": "Star Health Insurance Review: Plans, Claims and Who It Fits",
+          "cited_text": "FY2023-24 16,804 · FY2024-25 20,527 · **FY2025-26 25,072** · On its filings alone, **complaints rose 23.4% in FY2025-26** (from 20,310 in its FY2024-2... … Complaints registered in the year\n\n**25,072**FY2025-26\n\n- FY2025-26 *25,072*\n\nThe FY2023-24 and FY2024-25 bars are IRDAI’s audited counts; FY2025-26 i...",
+          "period": "FY2024-25",
+          "found_at": "2026-12-30T18:37:51.648Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": 20527,
+            "trend": null
+          }
+        },
+        {
+          "id": "L4-F6",
+          "company": "Star Health",
+          "kind": "need",
+          "fact": "A broker's table shows 10,357 Insurance Ombudsman complaints received against Star Health in FY2024-25.",
+          "source_url": "https://happyinsurance.in/health-insurance/companies/complaints/",
+          "source_title": "Health Insurance Complaints FY2025-26 | HappyInsurance",
+          "cited_text": "| Insurer                                                                                                                                                               | Claim complaints per 10,000 claims | | | All complaints per 10,000 health claims, health-only insurers | | | Complaints registered<br>FY2025-26 · latest insurer filing | [Number of claims](#claims-handled)<br>FY2025-26 · latest insurer filing | Ombudsman complaints received       | | Disposed<br>FY2024-25 · ombudsman annual report | Awards for the complainant<br>FY2024-25 · ombudsman annual report | Share of disposals<br>FY2024-25 · ombudsman annual report |\n| --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | -------------------------- | --------------------------------- | ------------------------------------------------------------- | -------------------------- | --------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------- | ----------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------- |\n|                                                                                                                                                                       | FY2023-24 · insurer filing         | FY2024-25 · insurer filing | FY2025-26 · latest insurer filing | FY2023-24 · insurer filing                                    | FY2024-25 · insurer filing | FY2025-26 · latest insurer filing |                                                            |                                                                          | FY2023-24 · ombudsman annual report | FY2024-25 · ombudsman annual report |                                                 |                                                                   |                                                           |\n| AckoAcko General InsuranceAll its insurance                                                                                                                           | 27.5                               | 20.1                       | 17.3                              | Not shown                                                     | Not shown                  | Not shown                         | 1,092All lines of business                                 | 494,249All lines of business                                             | 43                                  | 72                                  | 63                                              | 10                                                                | 15.9%                                                     |\n| Aditya Birla Health[Aditya Birla Health Insurance](https://happyinsurance.in/health-insurance/aditya-birla-health/)Health only                                        | 22.4                               | 15.9                       | 16.8                              | 30.2                                                          | 22.2                       | 23.9                              | 7,152                                                      | 2,988,248                                                                | 1,366                               | 2,166                               | 1,803                                           | 384                                                               | 21.3%                                                     |\n| Bajaj General[Bajaj General Insurance](https://happyinsurance.in/health-insurance/bajaj-general/)All its insurance                                                    | 2.9                                | 3.4                        | 5.8                               | Not shown                                                     | Not shown                  | Not shown                         | 5,042All lines of business                                 | 5,389,240All lines of business                                           | 482                                 | 585                                 | 529                                             | 65                                                                | 12.3%                                                     |\n| Bharti AXABharti AXA General InsuranceAll its insurance                                                                                                               | Not published                      | Not published              | Not published                     | Not shown                                                     | Not shown                  | Not shown                         | Not published                                              | Not published                                                            | 10                                  | 1                                   | 4                                               | 0                                                                 | 0.0%                                                      |\n| Care Health[Care Health Insurance](https://happyinsurance.in/health-insurance/care-health/)Health only                                                                | 40.1                               | 47.2                       | 42.2                              | 60.8                                                          | 67.2                       | 64.8                              | 10,648                                                     | 1,643,671                                                                | 3,419                               | 3,836                               | 3,233                                           | 834                                                               | 25.8%                                                     |\n| Chola MS[Cholamandalam MS General Insurance](https://happyinsurance.in/health-insurance/cholamandalam-ms/)All its insurance                                           | Figures do not match               | Figures do not match       | Figures do not match              | Not shown                                                     | Not shown                  | Not shown                         | 9,286All lines of business                                 | 722,706All lines of business                                             | 414                                 | 506                                 | 448                                             | 174                                                               | 38.8%                                                     |\n| Galaxy Health[Galaxy Health Insurance](https://happyinsurance.in/health-insurance/galaxy-health/) New insurer*Health only                                             | New insurer                        | New insurer                | 28.6                              | New insurer                                                   | New insurer                | 62.3                              | 24                                                         | 3,850                                                                    | New insurer                         | 0                                   | 0                                               | 0                                                                 | No cases                                                  |\n| Generali Central[Generali Central Insurance](https://happyinsurance.in/health-insurance/generali-central/)All its insurance                                           | Being added                        | 10.8                       | 13.6                              | Not shown                                                     | Not shown                  | Not shown                         | 1,172All lines of business                                 | 673,233All lines of business                                             | 167                                 | 163                                 | 146                                             | 39                                                                | 26.7%                                                     |\n| Go DigitGo Digit General InsuranceAll its insurance                                                                                                                   | 15.5                               | 19.2                       | 21.8                              | Not shown                                                     | Not shown                  | Not shown                         | 3,321All lines of business                                 | 1,116,419All lines of business                                           | 164                                 | 163                                 | 149                                             | 35                                                                | 23.5%                                                     |\n| HDFC ERGO[HDFC ERGO General Insurance](https://happyinsurance.in/health-insurance/hdfc-ergo/)All its insurance                                                        | 7.0                                | 15.0                       | 5.0                               | Not shown                                                     | Not shown                  | Not shown                         | 6,912All lines of business                                 | 7,700,028All lines of business                                           | 1,079                               | 1,400                               | 1,117                                           | 193                                                               | 17.3%                                                     |\n| HDFC ERGO HealthHDFC ERGO Health Insurance                                                                                                                            | Not published                      | Not published              | Not published                     | Not published                                                 | Not published              | Not published                     | Not published                                              | Not published                                                            | Being added                         | 114                                 | 89                                              | 10                                                                | 11.2%                                                     |\n| ICICI Lombard[ICICI Lombard General Insurance](https://happyinsurance.in/health-insurance/icici-lombard/)All its insurance                                            | 10.7                               | 14.2                       | 21.8                              | Not shown                                                     | Not shown                  | Not shown                         | 11,253All lines of business                                | 3,270,789All lines of business                                           | 821                                 | 841                                 | 723                                             | 168                                                               | 23.2%                                                     |\n| IFFCO Tokio[IFFCO Tokio General Insurance](https://happyinsurance.in/health-insurance/iffco-tokio/)All its insurance                                                  | 12.8                               | 40.9                       | 63.9                              | Not shown                                                     | Not shown                  | Not shown                         | 4,947All lines of business                                 | 688,136All lines of business                                             | 355                                 | 332                                 | 292                                             | 85                                                                | 29.1%                                                     |\n| IndusInd (formerly Reliance)[IndusInd General Insurance (formerly Reliance General Insurance)](https://happyinsurance.in/health-insurance/indusind/)All its insurance | 3.0                                | 5.1                        | 4.6                               | Not shown                                                     | Not shown                  | Not shown                         | 4,561All lines of business                                 | 6,564,753All lines of business                                           | 465                                 | 633                                 | 533                                             | 128                                                               | 24.0%                                                     |\n| KshemaKshema General InsuranceAll its insurance                                                                                                                       | Not published                      | Not published              | Not published                     | Not shown                                                     | Not shown                  | Not shown                         | Not published                                              | Not published                                                            | Being added                         | 2                                   | 2                                               | 0                                                                 | 0.0%                                                      |\n| Liberty[Liberty General Insurance](https://happyinsurance.in/health-insurance/liberty-general/)All its insurance                                                      | 12.8                               | 14.1                       | 16.9                              | Not shown                                                     | Not shown                  | Not shown                         | 935All lines of business                                   | 420,156All lines of business                                             | 27                                  | 30                                  | 28                                              | 6                                                                 | 21.4%                                                     |\n| MagmaMagma General InsuranceAll its insurance                                                                                                                         | 12.5                               | 17.6                       | 24.2                              | Not shown                                                     | Not shown                  | Not shown                         | 877All lines of business                                   | 281,478All lines of business                                             | 42                                  | 88                                  | 68                                              | 17                                                                | 25.0%                                                     |\n| ManipalCigna[ManipalCigna Health Insurance](https://happyinsurance.in/health-insurance/manipalcigna/)Health only                                                      | 25.8                               | 26.2                       | 45.7                              | 39.1                                                          | 41.6                       | 62.6                              | 3,766                                                      | 601,833                                                                  | 609                                 | 596                                 | 548                                             | 101                                                               | 18.4%                                                     |\n| Narayana HealthNarayana Health Insurance New insurer*Health only                                                                                                      | Being added                        | Being added                | New insurer                       | Being added                                                   | Being added                | New insurer                       | 36                                                         | 679                                                                      | Being added                         | 0                                   | 0                                               | 0                                                                 | No cases                                                  |\n| National[National Insurance Company](https://happyinsurance.in/health-insurance/national-insurance/)All its insurance                                                 | Being added                        | Being added                | 45.4                              | Not shown                                                     | Not shown                  | Not shown                         | 13,401All lines of business                                | 2,435,912All lines of business                                           | Being added                         | 1,608                               | 1,533                                           | 541                                                               | 35.3%                                                     |\n| NaviNavi General InsuranceAll its insurance                                                                                                                           | Too small to compare               | Too small to compare       | Too small to compare              | Not shown                                                     | Not shown                  | Not shown                         | 207All lines of business                                   | 37,272All lines of business                                              | 146                                 | 167                                 | 137                                             | 30                                                                | 21.9%                                                     |\n| Niva Bupa[Niva Bupa Health Insurance](https://happyinsurance.in/health-insurance/niva-bupa/)Health only                                                               | 39.5                               | 43.9                       | 29.4                              | 63.6                                                          | 62.1                       | 40.2                              | 6,399                                                      | 1,591,209                                                                | 2,399                               | 3,696                               | 3,197                                           | 543                                                               | 17.0%                                                     |\n| Raheja QBERaheja QBE General InsuranceAll its insurance                                                                                                               | 36.7                               | 76.5                       | 87.1                              | Not shown                                                     | Not shown                  | Not shown                         | 159All lines of business                                   | 17,114All lines of business                                              | 11                                  | 7                                   | 7                                               | 1                                                                 | 14.3%                                                     |\n| Reliance HealthReliance Health Insurance                                                                                                                              | Not published                      | Not published              | Not published                     | Not published                                                 | Not published              | Not published                     | Not published                                              | Not published                                                            | Being added                         | Being added                         | Being added                                     | Being added                                                       | Being added                                               |\n| Royal Sundaram[Royal Sundaram General Insurance](https://happyinsurance.in/health-insurance/royal-sundaram/)All its insurance                                         | 13.5                               | 17.6                       | 32.9                              | Not shown                                                     | Not shown                  | Not shown                         | 1,712All lines of business                                 | 396,090All lines of business                                             | 90                                  | 149                                 | 124                                             | 25                                                                | 20.2%                                                     |\n| SBI General[SBI General Insurance](https://happyinsurance.in/health-insurance/sbi-general/)All its insurance                                                          | 24.1                               | 33.7                       | 27.1                              | Not shown                                                     | Not shown                  | Not shown                         | 6,779All lines of business                                 | 1,359,590All lines of business                                           | 256                                 | 535                                 | 431                                             | 82                                                                | 19.0%                                                     |\n| ShriramShriram General InsuranceAll its insurance                                                                                                                     | 33.6                               | 27.6                       | 30.6                              | Not shown                                                     | Not shown                  | Not shown                         | 1,570All lines of business                                 | 231,407All lines of business                                             | 2                                   | 4                                   | 4                                               | 0                                                                 | 0.0%                                                      |\n| Star Health[Star Health and Allied Insurance](https://happyinsurance.in/health-insurance/star-health/)Health only                                                     | 53.5                               | 52.7                       | 54.1                              | 74.9                                                          | 73.5                       | 74.8                              | 25,072                                                     | 3,350,513                                                                | 12,594                              | 10,357                              | 9,860                                           | 1,528                                                             | 15.5%                                                     |\n| Tata AIG[Tata AIG General Insurance](https://happyinsurance.in/health-insurance/tata-aig/)All its insurance                                                           | 12.4                               | 10.0                       | 12.7                              | Not shown                                                     | Not shown                  | Not shown                         | 6,880All lines of business                                 | 2,970,221All lines of business                                           | 736                                 | 733                                 | 595                                             | 133                                                               | 22.4%                                                     |\n| New India[The New India Assurance Company](https://happyinsurance.in/health-insurance/new-india-assurance/)All its insurance                                          | 4.8                                | 5.1                        | 6.1                               | Not shown                                                     | Not shown                  | Not shown                         | Being added                                                | 12,500,067All lines of business                                          | Being added                         | 1,352                               | 1,184                                           | 364                                                               | 30.7%                                                     |\n| Oriental[The Oriental Insurance Company](https://happyinsurance.in/health-insurance/oriental-insurance/)All its insurance                                             | Being added                        | Being added                | Being added                       | Not shown                                                     | Not shown                  | Not shown                         | Being added                                                | Being added                                                              | Being added                         | 1,179                               | 1,071                                           | 360                                                               | 33.6%                                                     |\n| United India[United India Insurance Company](https://happyinsurance.in/health-insurance/united-india-insurance/)All its insurance                                     | 12.8                               | 19.7                       | 18.4                              | Not shown                                                     | Not shown                  | Not shown                         | 11,900All lines of business                                | 4,991,856All lines of business                                           | Being added                         | 722                                 | 660                                             | 188                                                               | 28.5%                                                     |\n| Universal Sompo[Universal Sompo General Insurance](https://happyinsurance.in/health-insurance/universal-sompo/)All its insurance                                      | 4.5                                | 6.5                        | 4.6                               | Not shown                                                     | Not shown                  | Not shown                         | 1,476All lines of business                                 | 2,713,139All lines of business                                           | 166                                 | 119                                 | 128                                             | 48                                                                | 37.5%                                                     |\n| Zuno[Zuno General Insurance](https://happyinsurance.in/health-insurance/zuno-general/)All its insurance                                                               | 10.8                               | 28.6                       | 25.0                              | Not shown                                                     | Not shown                  | Not shown                         | 500All lines of business                                   | 136,140All lines of business                                             | 12                                  | 33                                  | 27                                              | 4                                                                 | 14.8%                                                     |\n| Zurich Kotak[Zurich Kotak General Insurance](https://happyinsurance.in/health-insurance/kotak-general/)All its insurance                                              | 21.2                               | 24.7                       | 33.8                              | Not shown                                                     | Not shown                  | Not shown                         | 1,398All lines of business                                 | 278,537All lines of business                                             | 66                                  | 147                                 | 117                                             | 16                                                                | 13.7%                                                     |\n\n*New insurer: Galaxy Health Insurance and Narayana Health Insurance both started selling recently.",
+          "period": "FY2024-25",
+          "found_at": "2026-12-30T18:37:51.648Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": 10357,
+            "trend": null
+          }
+        },
+        {
+          "id": "L4-F7",
+          "company": "Star Health",
+          "kind": "need",
+          "fact": "A broker's table shows 12,594 Insurance Ombudsman complaints received against Star Health in FY2023-24.",
+          "source_url": "https://happyinsurance.in/health-insurance/companies/complaints/",
+          "source_title": "Health Insurance Complaints FY2025-26 | HappyInsurance",
+          "cited_text": "| Insurer                                                                                                                                                               | Claim complaints per 10,000 claims | | | All complaints per 10,000 health claims, health-only insurers | | | Complaints registered<br>FY2025-26 · latest insurer filing | [Number of claims](#claims-handled)<br>FY2025-26 · latest insurer filing | Ombudsman complaints received       | | Disposed<br>FY2024-25 · ombudsman annual report | Awards for the complainant<br>FY2024-25 · ombudsman annual report | Share of disposals<br>FY2024-25 · ombudsman annual report |\n| --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | -------------------------- | --------------------------------- | ------------------------------------------------------------- | -------------------------- | --------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------- | ----------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------- |\n|                                                                                                                                                                       | FY2023-24 · insurer filing         | FY2024-25 · insurer filing | FY2025-26 · latest insurer filing | FY2023-24 · insurer filing                                    | FY2024-25 · insurer filing | FY2025-26 · latest insurer filing |                                                            |                                                                          | FY2023-24 · ombudsman annual report | FY2024-25 · ombudsman annual report |                                                 |                                                                   |                                                           |\n| AckoAcko General InsuranceAll its insurance                                                                                                                           | 27.5                               | 20.1                       | 17.3                              | Not shown                                                     | Not shown                  | Not shown                         | 1,092All lines of business                                 | 494,249All lines of business                                             | 43                                  | 72                                  | 63                                              | 10                                                                | 15.9%                                                     |\n| Aditya Birla Health[Aditya Birla Health Insurance](https://happyinsurance.in/health-insurance/aditya-birla-health/)Health only                                        | 22.4                               | 15.9                       | 16.8                              | 30.2                                                          | 22.2                       | 23.9                              | 7,152                                                      | 2,988,248                                                                | 1,366                               | 2,166                               | 1,803                                           | 384                                                               | 21.3%                                                     |\n| Bajaj General[Bajaj General Insurance](https://happyinsurance.in/health-insurance/bajaj-general/)All its insurance                                                    | 2.9                                | 3.4                        | 5.8                               | Not shown                                                     | Not shown                  | Not shown                         | 5,042All lines of business                                 | 5,389,240All lines of business                                           | 482                                 | 585                                 | 529                                             | 65                                                                | 12.3%                                                     |\n| Bharti AXABharti AXA General InsuranceAll its insurance                                                                                                               | Not published                      | Not published              | Not published                     | Not shown                                                     | Not shown                  | Not shown                         | Not published                                              | Not published                                                            | 10                                  | 1                                   | 4                                               | 0                                                                 | 0.0%                                                      |\n| Care Health[Care Health Insurance](https://happyinsurance.in/health-insurance/care-health/)Health only                                                                | 40.1                               | 47.2                       | 42.2                              | 60.8                                                          | 67.2                       | 64.8                              | 10,648                                                     | 1,643,671                                                                | 3,419                               | 3,836                               | 3,233                                           | 834                                                               | 25.8%                                                     |\n| Chola MS[Cholamandalam MS General Insurance](https://happyinsurance.in/health-insurance/cholamandalam-ms/)All its insurance                                           | Figures do not match               | Figures do not match       | Figures do not match              | Not shown                                                     | Not shown                  | Not shown                         | 9,286All lines of business                                 | 722,706All lines of business                                             | 414                                 | 506                                 | 448                                             | 174                                                               | 38.8%                                                     |\n| Galaxy Health[Galaxy Health Insurance](https://happyinsurance.in/health-insurance/galaxy-health/) New insurer*Health only                                             | New insurer                        | New insurer                | 28.6                              | New insurer                                                   | New insurer                | 62.3                              | 24                                                         | 3,850                                                                    | New insurer                         | 0                                   | 0                                               | 0                                                                 | No cases                                                  |\n| Generali Central[Generali Central Insurance](https://happyinsurance.in/health-insurance/generali-central/)All its insurance                                           | Being added                        | 10.8                       | 13.6                              | Not shown                                                     | Not shown                  | Not shown                         | 1,172All lines of business                                 | 673,233All lines of business                                             | 167                                 | 163                                 | 146                                             | 39                                                                | 26.7%                                                     |\n| Go DigitGo Digit General InsuranceAll its insurance                                                                                                                   | 15.5                               | 19.2                       | 21.8                              | Not shown                                                     | Not shown                  | Not shown                         | 3,321All lines of business                                 | 1,116,419All lines of business                                           | 164                                 | 163                                 | 149                                             | 35                                                                | 23.5%                                                     |\n| HDFC ERGO[HDFC ERGO General Insurance](https://happyinsurance.in/health-insurance/hdfc-ergo/)All its insurance                                                        | 7.0                                | 15.0                       | 5.0                               | Not shown                                                     | Not shown                  | Not shown                         | 6,912All lines of business                                 | 7,700,028All lines of business                                           | 1,079                               | 1,400                               | 1,117                                           | 193                                                               | 17.3%                                                     |\n| HDFC ERGO HealthHDFC ERGO Health Insurance                                                                                                                            | Not published                      | Not published              | Not published                     | Not published                                                 | Not published              | Not published                     | Not published                                              | Not published                                                            | Being added                         | 114                                 | 89                                              | 10                                                                | 11.2%                                                     |\n| ICICI Lombard[ICICI Lombard General Insurance](https://happyinsurance.in/health-insurance/icici-lombard/)All its insurance                                            | 10.7                               | 14.2                       | 21.8                              | Not shown                                                     | Not shown                  | Not shown                         | 11,253All lines of business                                | 3,270,789All lines of business                                           | 821                                 | 841                                 | 723                                             | 168                                                               | 23.2%                                                     |\n| IFFCO Tokio[IFFCO Tokio General Insurance](https://happyinsurance.in/health-insurance/iffco-tokio/)All its insurance                                                  | 12.8                               | 40.9                       | 63.9                              | Not shown                                                     | Not shown                  | Not shown                         | 4,947All lines of business                                 | 688,136All lines of business                                             | 355                                 | 332                                 | 292                                             | 85                                                                | 29.1%                                                     |\n| IndusInd (formerly Reliance)[IndusInd General Insurance (formerly Reliance General Insurance)](https://happyinsurance.in/health-insurance/indusind/)All its insurance | 3.0                                | 5.1                        | 4.6                               | Not shown                                                     | Not shown                  | Not shown                         | 4,561All lines of business                                 | 6,564,753All lines of business                                           | 465                                 | 633                                 | 533                                             | 128                                                               | 24.0%                                                     |\n| KshemaKshema General InsuranceAll its insurance                                                                                                                       | Not published                      | Not published              | Not published                     | Not shown                                                     | Not shown                  | Not shown                         | Not published                                              | Not published                                                            | Being added                         | 2                                   | 2                                               | 0                                                                 | 0.0%                                                      |\n| Liberty[Liberty General Insurance](https://happyinsurance.in/health-insurance/liberty-general/)All its insurance                                                      | 12.8                               | 14.1                       | 16.9                              | Not shown                                                     | Not shown                  | Not shown                         | 935All lines of business                                   | 420,156All lines of business                                             | 27                                  | 30                                  | 28                                              | 6                                                                 | 21.4%                                                     |\n| MagmaMagma General InsuranceAll its insurance                                                                                                                         | 12.5                               | 17.6                       | 24.2                              | Not shown                                                     | Not shown                  | Not shown                         | 877All lines of business                                   | 281,478All lines of business                                             | 42                                  | 88                                  | 68                                              | 17                                                                | 25.0%                                                     |\n| ManipalCigna[ManipalCigna Health Insurance](https://happyinsurance.in/health-insurance/manipalcigna/)Health only                                                      | 25.8                               | 26.2                       | 45.7                              | 39.1                                                          | 41.6                       | 62.6                              | 3,766                                                      | 601,833                                                                  | 609                                 | 596                                 | 548                                             | 101                                                               | 18.4%                                                     |\n| Narayana HealthNarayana Health Insurance New insurer*Health only                                                                                                      | Being added                        | Being added                | New insurer                       | Being added                                                   | Being added                | New insurer                       | 36                                                         | 679                                                                      | Being added                         | 0                                   | 0                                               | 0                                                                 | No cases                                                  |\n| National[National Insurance Company](https://happyinsurance.in/health-insurance/national-insurance/)All its insurance                                                 | Being added                        | Being added                | 45.4                              | Not shown                                                     | Not shown                  | Not shown                         | 13,401All lines of business                                | 2,435,912All lines of business                                           | Being added                         | 1,608                               | 1,533                                           | 541                                                               | 35.3%                                                     |\n| NaviNavi General InsuranceAll its insurance                                                                                                                           | Too small to compare               | Too small to compare       | Too small to compare              | Not shown                                                     | Not shown                  | Not shown                         | 207All lines of business                                   | 37,272All lines of business                                              | 146                                 | 167                                 | 137                                             | 30                                                                | 21.9%                                                     |\n| Niva Bupa[Niva Bupa Health Insurance](https://happyinsurance.in/health-insurance/niva-bupa/)Health only                                                               | 39.5                               | 43.9                       | 29.4                              | 63.6                                                          | 62.1                       | 40.2                              | 6,399                                                      | 1,591,209                                                                | 2,399                               | 3,696                               | 3,197                                           | 543                                                               | 17.0%                                                     |\n| Raheja QBERaheja QBE General InsuranceAll its insurance                                                                                                               | 36.7                               | 76.5                       | 87.1                              | Not shown                                                     | Not shown                  | Not shown                         | 159All lines of business                                   | 17,114All lines of business                                              | 11                                  | 7                                   | 7                                               | 1                                                                 | 14.3%                                                     |\n| Reliance HealthReliance Health Insurance                                                                                                                              | Not published                      | Not published              | Not published                     | Not published                                                 | Not published              | Not published                     | Not published                                              | Not published                                                            | Being added                         | Being added                         | Being added                                     | Being added                                                       | Being added                                               |\n| Royal Sundaram[Royal Sundaram General Insurance](https://happyinsurance.in/health-insurance/royal-sundaram/)All its insurance                                         | 13.5                               | 17.6                       | 32.9                              | Not shown                                                     | Not shown                  | Not shown                         | 1,712All lines of business                                 | 396,090All lines of business                                             | 90                                  | 149                                 | 124                                             | 25                                                                | 20.2%                                                     |\n| SBI General[SBI General Insurance](https://happyinsurance.in/health-insurance/sbi-general/)All its insurance                                                          | 24.1                               | 33.7                       | 27.1                              | Not shown                                                     | Not shown                  | Not shown                         | 6,779All lines of business                                 | 1,359,590All lines of business                                           | 256                                 | 535                                 | 431                                             | 82                                                                | 19.0%                                                     |\n| ShriramShriram General InsuranceAll its insurance                                                                                                                     | 33.6                               | 27.6                       | 30.6                              | Not shown                                                     | Not shown                  | Not shown                         | 1,570All lines of business                                 | 231,407All lines of business                                             | 2                                   | 4                                   | 4                                               | 0                                                                 | 0.0%                                                      |\n| Star Health[Star Health and Allied Insurance](https://happyinsurance.in/health-insurance/star-health/)Health only                                                     | 53.5                               | 52.7                       | 54.1                              | 74.9                                                          | 73.5                       | 74.8                              | 25,072                                                     | 3,350,513                                                                | 12,594                              | 10,357                              | 9,860                                           | 1,528                                                             | 15.5%                                                     |\n| Tata AIG[Tata AIG General Insurance](https://happyinsurance.in/health-insurance/tata-aig/)All its insurance                                                           | 12.4                               | 10.0                       | 12.7                              | Not shown                                                     | Not shown                  | Not shown                         | 6,880All lines of business                                 | 2,970,221All lines of business                                           | 736                                 | 733                                 | 595                                             | 133                                                               | 22.4%                                                     |\n| New India[The New India Assurance Company](https://happyinsurance.in/health-insurance/new-india-assurance/)All its insurance                                          | 4.8                                | 5.1                        | 6.1                               | Not shown                                                     | Not shown                  | Not shown                         | Being added                                                | 12,500,067All lines of business                                          | Being added                         | 1,352                               | 1,184                                           | 364                                                               | 30.7%                                                     |\n| Oriental[The Oriental Insurance Company](https://happyinsurance.in/health-insurance/oriental-insurance/)All its insurance                                             | Being added                        | Being added                | Being added                       | Not shown                                                     | Not shown                  | Not shown                         | Being added                                                | Being added                                                              | Being added                         | 1,179                               | 1,071                                           | 360                                                               | 33.6%                                                     |\n| United India[United India Insurance Company](https://happyinsurance.in/health-insurance/united-india-insurance/)All its insurance                                     | 12.8                               | 19.7                       | 18.4                              | Not shown                                                     | Not shown                  | Not shown                         | 11,900All lines of business                                | 4,991,856All lines of business                                           | Being added                         | 722                                 | 660                                             | 188                                                               | 28.5%                                                     |\n| Universal Sompo[Universal Sompo General Insurance](https://happyinsurance.in/health-insurance/universal-sompo/)All its insurance                                      | 4.5                                | 6.5                        | 4.6                               | Not shown                                                     | Not shown                  | Not shown                         | 1,476All lines of business                                 | 2,713,139All lines of business                                           | 166                                 | 119                                 | 128                                             | 48                                                                | 37.5%                                                     |\n| Zuno[Zuno General Insurance](https://happyinsurance.in/health-insurance/zuno-general/)All its insurance                                                               | 10.8                               | 28.6                       | 25.0                              | Not shown                                                     | Not shown                  | Not shown                         | 500All lines of business                                   | 136,140All lines of business                                             | 12                                  | 33                                  | 27                                              | 4                                                                 | 14.8%                                                     |\n| Zurich Kotak[Zurich Kotak General Insurance](https://happyinsurance.in/health-insurance/kotak-general/)All its insurance                                              | 21.2                               | 24.7                       | 33.8                              | Not shown                                                     | Not shown                  | Not shown                         | 1,398All lines of business                                 | 278,537All lines of business                                             | 66                                  | 147                                 | 117                                             | 16                                                                | 13.7%                                                     |\n\n*New insurer: Galaxy Health Insurance and Narayana Health Insurance both started selling recently.",
+          "period": "FY2023-24",
+          "found_at": "2026-12-30T18:37:51.648Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": 12594,
+            "trend": null
+          }
+        },
+        {
+          "id": "L4-F8",
+          "company": "Star Health",
+          "kind": "need",
+          "fact": "Press coverage of the Ombudsman council's FY2024-25 report gives Star Health 12,186 complaints, including carried-forward cases.",
+          "source_url": "https://www.insurancebusinessmag.com/asia/news/life-insurance/latest-india-data-finds-complaints-clustered-in-insurance-segment-565197.aspx",
+          "source_title": "Latest India data finds complaints clustered in insurance segment",
+          "cited_text": "The CIO Annual Report 2024–25, cited by The Economic Times, shows that Star Health & Allied Insurance Co. Ltd accounted for 12,186 complaints during t...",
+          "period": "FY2024-25",
+          "found_at": "2026-12-30T18:37:51.648Z",
+          "problems": [
+            "The quote does not support it. The passage gives 12,186 for Star Health but is cut off before any mention of carried-forward cases."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": 12186,
+            "trend": null
+          }
+        },
+        {
+          "id": "L4-F9",
+          "company": "Star Health",
+          "kind": "room",
+          "fact": "Star Health's Medi Assist platform, announced in 2025, was expected to give claims teams AI co-pilot support.",
+          "source_url": "https://www.digitalhealthnews.com/star-health-medi-assist-launches-ai-led-claims-platform",
+          "source_title": "Star Health & Medi Assist Launches AI-Led Claims Platform",
+          "cited_text": "MAtrix will also enable co-working and AI co-pilot support, allowing Star Health Insurance's claims teams to make faster and more informed decisions.\n...",
+          "period": "2025",
+          "found_at": "2026-12-30T18:37:51.648Z",
+          "problems": [
+            "The year is not in the quote, the title or the address: 2025.",
+            "The quote does not support it. The passage describes AI co-pilot support for claims teams but does not show that it was announced in 2025."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": "some_office_ai",
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L4-F10",
+          "company": "Star Health",
+          "kind": "room",
+          "fact": "Star Health signed up Amplify Health for AI-led claims intelligence, as announced in 2026.",
+          "source_url": "https://www.amplifyhealth.com/en/resources/star-health-scale-ai-led-claims-intelligence-india",
+          "source_title": "Star Health and Amplify Health Partner to Scale AI-Led Claims Intelligence Across India’s Largest Private Health Insurance Operations",
+          "cited_text": "## Star Health and Amplify Health Partner to Scale AI-Led Claims Intelligence Across India’s Largest Private Health Insurance Operations\n- Three-year ...",
+          "period": "2026",
+          "found_at": "2026-12-30T18:37:51.648Z",
+          "problems": [
+            "The year is not in the quote, the title or the address: 2026.",
+            "The quote does not support it. The passage confirms a Star Health and Amplify Health partnership but is cut off and does not show a 2026 announcement."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L4-F11",
+          "company": "Star Health",
+          "kind": "room",
+          "fact": "Star Health's AI advisor within its ATOM PRO platform is used by sales agents.",
+          "source_url": "https://www.digitalhealthnews.com/star-health-rolls-out-ai-advisor-to-simplify-insurance-sales-accelerate-claims-processing",
+          "source_title": "Star Health Rolls Out AI Advisor to Simplify Insurance Sales & Accelerate Claims Processing",
+          "cited_text": "Star Health has launched an AI advisor within its ATOM PRO platform to support agents in policy sales and claims management.",
+          "period": "2026",
+          "found_at": "2026-12-30T18:37:51.648Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": "some_office_ai",
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L4-F12",
+          "company": "Star Health",
+          "kind": "room",
+          "fact": "Star Health's 2025 Medi Assist announcement included AI-powered chatbots for policyholders.",
+          "source_url": "https://theprint.in/ani-press-releases/star-health-insurance-partners-with-medi-assist-to-transform-claims-through-ai-and-digital-innovation/2671443/",
+          "source_title": "Star Health Insurance Partners with Medi Assist to Transform Claims through AI and Digital Innovation",
+          "cited_text": "The partnership also strengthens customer engagement, with AI-powered chatbots, virtual assistants, and omnichannel support available across mobile ap...",
+          "period": "2025",
+          "found_at": "2026-12-30T18:37:51.648Z",
+          "problems": [
+            "The year is not in the quote, the title or the address: 2025.",
+            "The quote does not support it. The passage mentions AI-powered chatbots for customers but does not show a 2025 announcement."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": "customer_only",
+            "count": null,
+            "trend": null
+          }
+        }
+      ],
+      "roles": [
+        {
+          "title": "Grievance Redressal Officer",
+          "why": "Owns complaints; named in an undated policy summary."
+        },
+        {
+          "title": "Chief Claims Officer",
+          "why": "Owns claims; from an undated, apparently outdated list, so verify first."
+        },
+        {
+          "title": "Chief of Internal Audit",
+          "why": "Owns audit; from an undated, apparently outdated list, so verify first."
+        }
+      ],
+      "not_found": [
+        "Any work between Star Health and Sarvam",
+        "General internal AI assistant or document tool confirmed in use by office staff",
+        "Confirmation that staff use the Medi Assist AI co-pilot",
+        "Chief Claims Officer or Chief of Internal Audit titles in the December 2025 filing"
+      ],
+      "deadline": {
+        "id": "R1",
+        "fact": "Insurers must resolve a complaint within 14 days. A rejection needs reasons that refer to the relevant policy terms.",
+        "source": "https://www.caalley.com/irdai_mc/MC_Protection_of_Policyholders_interests_2024.pdf"
+      },
+      "score": {
+        "tests": {
+          "link": {
+            "value": 0,
+            "reason": "None found in public sources."
+          },
+          "deadline": {
+            "value": 2,
+            "reason": "Insurers must resolve a complaint within 14 days. A rejection needs reasons that refer to the relevant policy terms."
+          },
+          "need": {
+            "value": 2,
+            "reason": "Star Health registered a total of 17,828 complaints in April to December 2025, on the researcher's reading of the company's grievance form."
+          },
+          "room": {
+            "value": 1,
+            "reason": "Star Health's AI advisor within its ATOM PRO platform is used by sales agents."
+          }
+        },
+        "total": 5,
+        "lead": true,
+        "verdict": "Lead"
+      },
+      "searches": 5,
+      "fetches": 2,
+      "costUsd": 0.62253998
+    },
+    {
+      "id": "L1",
+      "company": "IndusInd Bank",
+      "type": "bank",
+      "status": "done",
+      "error": null,
+      "picked_because": "Its own FY26 filing reports 242,027 complaints received, with 26,717 still open, the heaviest complaint load listed.",
+      "facts": [
+        {
+          "id": "L1-F1",
+          "company": "IndusInd Bank",
+          "kind": "need",
+          "fact": "IndusInd Bank's count of customer complaints received in FY 2025-26 was 242027.",
+          "source_url": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/complaint-analysis-FY-25-26.pdf",
+          "source_title": "",
+          "cited_text": "Particulars March 31, 2026\r\nComplaints received by the bank from its customer\r\n1 Number of complaints received during the year 242027\r\n2 Number of complaints disposed during the year 230214\r\n3 Number of complaints pending at the end of the year 26717\r\nMaintainable complaints received by the Bank from Offices of Banking Ombudsman (OBOs)\r\nNo.",
+          "period": "FY 2025-26",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": 242027,
+            "trend": null
+          }
+        },
+        {
+          "id": "L1-F2",
+          "company": "IndusInd Bank",
+          "kind": "need",
+          "fact": "IndusInd Bank reports a complaint disposal figure of 230214 for FY 2025-26.",
+          "source_url": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/complaint-analysis-FY-25-26.pdf",
+          "source_title": "",
+          "cited_text": "Particulars March 31, 2026\r\nComplaints received by the bank from its customer\r\n1 Number of complaints received during the year 242027\r\n2 Number of complaints disposed during the year 230214\r\n3 Number of complaints pending at the end of the year 26717\r\nMaintainable complaints received by the Bank from Offices of Banking Ombudsman (OBOs)\r\nNo.",
+          "period": "FY 2025-26",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": 230214,
+            "trend": null
+          }
+        },
+        {
+          "id": "L1-F3",
+          "company": "IndusInd Bank",
+          "kind": "need",
+          "fact": "IndusInd Bank closed FY 2025-26 with a backlog of 26717 complaints.",
+          "source_url": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/complaint-analysis-FY-25-26.pdf",
+          "source_title": "",
+          "cited_text": "Particulars March 31, 2026\r\nComplaints received by the bank from its customer\r\n1 Number of complaints received during the year 242027\r\n2 Number of complaints disposed during the year 230214\r\n3 Number of complaints pending at the end of the year 26717\r\nMaintainable complaints received by the Bank from Offices of Banking Ombudsman (OBOs)\r\nNo.",
+          "period": "FY 2025-26",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": 26717,
+            "trend": null
+          }
+        },
+        {
+          "id": "L1-F4",
+          "company": "IndusInd Bank",
+          "kind": "need",
+          "fact": "IndusInd Bank's FY 2025-26 complaint backlog included 8,081 complaints over 30 days.",
+          "source_url": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/complaint-analysis-FY-25-26.pdf",
+          "source_title": "",
+          "cited_text": "of complaints\r\nreceived over the\r\nprevious year\r\nNumber of\r\ncomplaints\r\npending at the\r\nend of the year\r\nOf 5, number of\r\ncomplaints\r\npending beyond\r\n30 days\r\n1 2 3 4 5 6\r\nG1 - Internet/Mobile/Electronic Banking 2,953 50,511 262.32 5,784 1,049\r\nG2 - Account opening/difficulty in \r\noperation of accounts 4,389 42,449 122.37 6,240 2,069\r\nG3 - Loans and advances 2,514 38,037 144.23 3,477 862\r\nG4 - Credit Cards 2,601 37,570 280.42 2,437 429\r\nG5 - Recovery Agents/Direct Sales Agents 577 10,250 192.61 1,509 522\r\nG6 – Others 1,870 63,210 775.36 7,270 3,150\r\nTotal 14,904 2,42,027 249.73 26,717 8,081",
+          "period": "FY 2025-26",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": 8081,
+            "trend": null
+          }
+        },
+        {
+          "id": "L1-F5",
+          "company": "IndusInd Bank",
+          "kind": "need",
+          "fact": "IndusInd Bank's maintainable cases from Banking Ombudsman offices totalled 8374 in FY 2025-26.",
+          "source_url": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/complaint-analysis-FY-25-26.pdf",
+          "source_title": "",
+          "cited_text": "Particulars March 31, 2026\r\n4 Number of maintainable complaints received by the Bank from OBOs 8374\r\n4.1 Of 5, number of complaints resolved in favour of the Bank from OBOs* 3634\r\n4.2 Of 5, number of complaints resolved through\r\nconciliation/mediation/advisories issued by BOs.",
+          "period": "FY 2025-26",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": 8374,
+            "trend": null
+          }
+        },
+        {
+          "id": "L1-F6",
+          "company": "IndusInd Bank",
+          "kind": "need",
+          "fact": "IndusInd Bank counts 3634 Ombudsman cases as decided in its favour in FY 2025-26.",
+          "source_url": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/complaint-analysis-FY-25-26.pdf",
+          "source_title": "",
+          "cited_text": "Particulars March 31, 2026\r\n4 Number of maintainable complaints received by the Bank from OBOs 8374\r\n4.1 Of 5, number of complaints resolved in favour of the Bank from OBOs* 3634\r\n4.2 Of 5, number of complaints resolved through\r\nconciliation/mediation/advisories issued by BOs.",
+          "period": "FY 2025-26",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": 3634,
+            "trend": null
+          }
+        },
+        {
+          "id": "L1-F7",
+          "company": "IndusInd Bank",
+          "kind": "need",
+          "fact": "Conciliation, mediation or advisories settled 4738 of IndusInd Bank's Ombudsman cases in FY 2025-26.",
+          "source_url": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/complaint-analysis-FY-25-26.pdf",
+          "source_title": "",
+          "cited_text": "4738\r\n4.3 Of 5, number of complaints resolved after passing of Awards by BOs\r\nagainst the Bank 2\r\n5\r\nNumber of awards unimplemented within the stipulated time (other\r\nthan those appealed) 1",
+          "period": "FY 2025-26",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": 4738,
+            "trend": null
+          }
+        },
+        {
+          "id": "L1-F8",
+          "company": "IndusInd Bank",
+          "kind": "need",
+          "fact": "IndusInd Bank had 2 cases closed through an Ombudsman Award against it in FY 2025-26.",
+          "source_url": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/complaint-analysis-FY-25-26.pdf",
+          "source_title": "",
+          "cited_text": "4738\r\n4.3 Of 5, number of complaints resolved after passing of Awards by BOs\r\nagainst the Bank 2\r\n5\r\nNumber of awards unimplemented within the stipulated time (other\r\nthan those appealed) 1",
+          "period": "FY 2025-26",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [],
+          "status": "internal_only",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": 2,
+            "trend": null
+          }
+        },
+        {
+          "id": "L1-F9",
+          "company": "IndusInd Bank",
+          "kind": "need",
+          "fact": "IndusInd Bank reported 1 Award as not implemented on time in FY 2025-26, excluding appeals.",
+          "source_url": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/complaint-analysis-FY-25-26.pdf",
+          "source_title": "",
+          "cited_text": "4738\r\n4.3 Of 5, number of complaints resolved after passing of Awards by BOs\r\nagainst the Bank 2\r\n5\r\nNumber of awards unimplemented within the stipulated time (other\r\nthan those appealed) 1",
+          "period": "FY 2025-26",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [],
+          "status": "internal_only",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": 1,
+            "trend": null
+          }
+        },
+        {
+          "id": "L1-F10",
+          "company": "IndusInd Bank",
+          "kind": "need",
+          "fact": "IndusInd Bank's table puts FY 2025-26 complaint growth over the previous year at 249.73 percent.",
+          "source_url": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/grievanceRedressal/complaint-analysis-FY-25-26.pdf",
+          "source_title": "",
+          "cited_text": "of complaints\r\nreceived over the\r\nprevious year\r\nNumber of\r\ncomplaints\r\npending at the\r\nend of the year\r\nOf 5, number of\r\ncomplaints\r\npending beyond\r\n30 days\r\n1 2 3 4 5 6\r\nG1 - Internet/Mobile/Electronic Banking 2,953 50,511 262.32 5,784 1,049\r\nG2 - Account opening/difficulty in \r\noperation of accounts 4,389 42,449 122.37 6,240 2,069\r\nG3 - Loans and advances 2,514 38,037 144.23 3,477 862\r\nG4 - Credit Cards 2,601 37,570 280.42 2,437 429\r\nG5 - Recovery Agents/Direct Sales Agents 577 10,250 192.61 1,509 522\r\nG6 – Others 1,870 63,210 775.36 7,270 3,150\r\nTotal 14,904 2,42,027 249.73 26,717 8,081",
+          "period": "FY 2025-26",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L1-F11",
+          "company": "IndusInd Bank",
+          "kind": "need",
+          "fact": "IndusInd Bank's FY 2025-26 sustainability filing shows a much lower figure of 1,22,331 in what appears to be the customer complaints row.",
+          "source_url": "https://www.indusind.bank.in/content/dam/indusind-corporate/corporate-announcement/Others/SE-Intimation-BRSR.pdf",
+          "source_title": "Bank",
+          "cited_text": "| 1,22,331 |  | 25,616 |  | - | 80,062 |  | 15,811 |  | - |\n\n|  |  | FY 2025-2026  |  |  |  | FY 2024-2025  |  |  |\n| --- | --- | --- | --- | --- | --...",
+          "period": "FY 2025-26",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [
+            "The quote does not support it. The table fragment has no row label, so it cannot be confirmed as the customer complaints row."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L1-F12",
+          "company": "IndusInd Bank",
+          "kind": "need",
+          "fact": "IndusInd Bank's sustainability filing appears to give 80,062 complaints for FY 2024-25, though its basis may differ from the complaint disclosure.",
+          "source_url": "https://www.indusind.bank.in/content/dam/indusind-corporate/corporate-announcement/Others/SE-Intimation-BRSR.pdf",
+          "source_title": "Bank",
+          "cited_text": "| 1,22,331 |  | 25,616 |  | - | 80,062 |  | 15,811 |  | - |\n\n|  |  | FY 2025-2026  |  |  |  | FY 2024-2025  |  |  |\n| --- | --- | --- | --- | --- | --...",
+          "period": "FY 2024-25",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [
+            "The quote does not support it. The unlabelled table fragment does not show that 80,062 is a complaints figure for FY 2024-25."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L1-F13",
+          "company": "IndusInd Bank",
+          "kind": "room",
+          "fact": "IndusInd Bank's July 2026 earnings call named Indus Compass as its AI-powered knowledge management platform for staff.",
+          "source_url": "https://www.indusind.bank.in/content/dam/indusind-corporate/investors/QuarterFinancialResults/FY2026-2027/Quarter1/IndusInd-Bank_Analyst-Call_Q1FY27_20260722.pdf",
+          "source_title": "Page 1 of 16 Q1 FY27 Earnings Conference Call MANAGEMENT:",
+          "cited_text": "Our AI-powered knowledge management\n\nplatform, Indus Compass, serves 15,000+ monthly active users and delivers\n\n55,000+ responses every month, while o...",
+          "period": "Q1 FY27",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [
+            "The year is not in the quote, the title or the address: 2026."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": "staff_assistant",
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L1-F14",
+          "company": "IndusInd Bank",
+          "kind": "room",
+          "fact": "IndusInd Bank put its staff tool Indus Compass at 15,000+ monthly active users.",
+          "source_url": "https://www.indusind.bank.in/content/dam/indusind-corporate/investors/QuarterFinancialResults/FY2026-2027/Quarter1/IndusInd-Bank_Analyst-Call_Q1FY27_20260722.pdf",
+          "source_title": "Page 1 of 16 Q1 FY27 Earnings Conference Call MANAGEMENT:",
+          "cited_text": "Our AI-powered knowledge management\n\nplatform, Indus Compass, serves 15,000+ monthly active users and delivers\n\n55,000+ responses every month, while o...",
+          "period": "2026",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": "staff_assistant",
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L1-F15",
+          "company": "IndusInd Bank",
+          "kind": "room",
+          "fact": "IndusInd Bank reported an enterprise AI chat platform as an internal-use candidate.",
+          "source_url": "https://www.indusind.bank.in/content/dam/indusind-corporate/investors/QuarterFinancialResults/FY2026-2027/Quarter1/IndusInd-Bank_Analyst-Call_Q1FY27_20260722.pdf",
+          "source_title": "Page 1 of 16 Q1 FY27 Earnings Conference Call MANAGEMENT:",
+          "cited_text": "Our AI-powered knowledge management\n\nplatform, Indus Compass, serves 15,000+ monthly active users and delivers\n\n55,000+ responses every month, while o...",
+          "period": "2026",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [
+            "The quote does not support it. The passage does not mention an enterprise AI chat platform as an internal-use candidate."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L1-F16",
+          "company": "IndusInd Bank",
+          "kind": "room",
+          "fact": "IndusInd Bank's 2026 commentary shows that more than 50% of employees use AI chatbots.",
+          "source_url": "https://www.google.com/finance/quote/INDUSINDBK:NSE?hl=en-IN&sei=hREya5nrM-DUmsMP0ZW-mAk&sgst=1798443398_AeR99zmSPMpGHrnOHTB-yV9dHdIZwB3L8SIqS0w0zOE0trfrNQ",
+          "source_title": "Indusind Bank Ltd (INDUSINDBK: NSE) Stock price and news",
+          "cited_text": "More than 50% of our employees now use AI chatbots and over half of the active users use them daily with satisfactory outcomes.",
+          "period": "2026",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [
+            "The year is not in the quote, the title or the address: 2026."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": "staff_assistant",
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L1-F17",
+          "company": "IndusInd Bank",
+          "kind": "room",
+          "fact": "IndusInd Bank had launched six customer-facing voice-bot programmes by late 2026.",
+          "source_url": "https://www.tradingview.com/news/moodys:2f1131432352b:0-indusind-bank-adds-4-300-employees-plans-100-branches/",
+          "source_title": "IndusInd Bank Adds 4,300 Employees, Plans 100 Branches — TradingView News",
+          "cited_text": "IndusInd Bank has additionally introduced six voice-bot programmes and identified 12 more customer and employee processes where conversational AI coul...",
+          "period": "2026",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [
+            "The year is not in the quote, the title or the address: 2026.",
+            "The quote does not support it. The passage mentions six voice-bot programmes but does not say they are customer-facing or give a late 2026 date."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        }
+      ],
+      "roles": [
+        {
+          "title": "Principal Nodal Officer",
+          "why": "Bank-wide charge of complaint handling"
+        },
+        {
+          "title": "Chief Administrative Officer",
+          "why": "Functional head for Operations, Forex & Customer Service complaints"
+        },
+        {
+          "title": "Head – Internal Audit",
+          "why": "Owns internal audit"
+        }
+      ],
+      "not_found": [
+        "FY 2024-25 complaint total in the complaint disclosure",
+        "Existing work with Sarvam"
+      ],
+      "deadline": {
+        "id": "R4",
+        "fact": "Under RBI directions in force since 14 January 2026, a complaint that a bank rejects or only partly resolves must go to its Internal Ombudsman, and the customer must get a final decision within 30 days of complaining.",
+        "source": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13271"
+      },
+      "score": {
+        "tests": {
+          "link": {
+            "value": 0,
+            "reason": "None found in public sources."
+          },
+          "deadline": {
+            "value": 2,
+            "reason": "Under RBI directions in force since 14 January 2026, a complaint that a bank rejects or only partly resolves must go to its Internal Ombudsman, and the customer must get a final decision within 30 days of complaining."
+          },
+          "need": {
+            "value": 2,
+            "reason": "IndusInd Bank's count of customer complaints received in FY 2025-26 was 242027."
+          },
+          "room": {
+            "value": 0,
+            "reason": "IndusInd Bank put its staff tool Indus Compass at 15,000+ monthly active users."
+          }
+        },
+        "total": 4,
+        "lead": false,
+        "verdict": "Not now: it scores 4 of 8 and needs 5."
+      },
+      "searches": 5,
+      "fetches": 2,
+      "costUsd": 0.33163117999999997
+    },
+    {
+      "id": "L5",
+      "company": "RBL Bank",
+      "type": "bank",
+      "status": "done",
+      "error": null,
+      "picked_because": "Its credit-data complaint figure in CIBIL's FY26 disclosure is 21,662, a substantial load.",
+      "facts": [
+        {
+          "id": "L5-F1",
+          "company": "RBL Bank",
+          "kind": "need",
+          "fact": "RBL Bank's FY2024-25 report shows 79,280 and 82,789 customer complaints received, which are inferred (the extract has no column headings) to be the FY2024-25 and FY2023-24 figures respectively.",
+          "source_url": "https://webassets.rbl.bank.in/ir_admin/corporate_governanace/RBL%20Bank%20Integrated%20Annual%20Report%20FY%202024-25%20.pdf",
+          "source_title": "01-RBL-AR-Theme & Spotlight.cdr",
+          "cited_text": "Received during the year\n\nReceived during the year\n\nDisclosure of Customer Complaints and Unimplemented awards of Banking Ombudsman\n\nA) Complaints rec...",
+          "period": "FY2024-25",
+          "found_at": "2026-12-30T18:37:58.201Z",
+          "problems": [
+            "Not in the quote: 79280, 82789.",
+            "The year is not in the quote, the title or the address: FY2024.",
+            "The quote does not support it. The passage is cut off at 'A) Complaints rec...' before any complaint figures appear."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L5-F2",
+          "company": "RBL Bank",
+          "kind": "need",
+          "fact": "RBL Bank's FY2024-25 report lists 25,848 and 14,854 complaints rejected by the bank, which are inferred (the extract has no column headings) to be the FY2024-25 and FY2023-24 figures respectively.",
+          "source_url": "https://webassets.rbl.bank.in/ir_admin/corporate_governanace/RBL%20Bank%20Integrated%20Annual%20Report%20FY%202024-25%20.pdf",
+          "source_title": "01-RBL-AR-Theme & Spotlight.cdr",
+          "cited_text": "Received during the year\n\nReceived during the year\n\nDisclosure of Customer Complaints and Unimplemented awards of Banking Ombudsman\n\nA) Complaints rec...",
+          "period": "FY2024-25",
+          "found_at": "2026-12-30T18:37:58.201Z",
+          "problems": [
+            "Not in the quote: 25848, 14854.",
+            "The year is not in the quote, the title or the address: FY2024.",
+            "The quote does not support it. The passage is cut off before the rejected-complaint figures appear."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L5-F3",
+          "company": "RBL Bank",
+          "kind": "need",
+          "fact": "RBL Bank's FY2024-25 report shows 3,201 and 2,833 maintainable complaints from Banking Ombudsman offices, which are inferred (the extract has no column headings) to be the FY2024-25 and FY2023-24 figures respectively.",
+          "source_url": "https://webassets.rbl.bank.in/ir_admin/corporate_governanace/RBL%20Bank%20Integrated%20Annual%20Report%20FY%202024-25%20.pdf",
+          "source_title": "01-RBL-AR-Theme & Spotlight.cdr",
+          "cited_text": "Received during the year\n\nReceived during the year\n\nDisclosure of Customer Complaints and Unimplemented awards of Banking Ombudsman\n\nA) Complaints rec...",
+          "period": "FY2024-25",
+          "found_at": "2026-12-30T18:37:58.201Z",
+          "problems": [
+            "Not in the quote: 3201, 2833.",
+            "The year is not in the quote, the title or the address: FY2024.",
+            "The quote does not support it. The passage is cut off before the maintainable Ombudsman complaint figures appear."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L5-F4",
+          "company": "RBL Bank",
+          "kind": "need",
+          "fact": "RBL Bank's FY2023-24 report puts complaints received in FY2023-24 at 77,961, with the year matched to an unlabelled column using pending balances.",
+          "source_url": "https://webassets.rbl.bank.in/ir_admin/financial_highlights/rbl-bank-ar-23-24.pdf",
+          "source_title": "1_RBL-Annual Report_2023-24_Theme & Spotlight.cdr",
+          "cited_text": "received & pertinent to POSH related matters) during the financial year: 6\n\nof Complaints disposed - off during the financial year: 6\n\nof Complaints p...",
+          "period": "FY2023-24",
+          "found_at": "2026-12-30T18:37:58.201Z",
+          "problems": [
+            "Not in the quote: 77961.",
+            "The quote does not support it. The passage covers POSH-related matters and does not show the 77,961 complaints figure."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L5-F5",
+          "company": "RBL Bank",
+          "kind": "need",
+          "fact": "RBL Bank's FY2023-24 report puts complaints received in FY2022-23 at 126,131, with the year matched to an unlabelled column using pending balances.",
+          "source_url": "https://webassets.rbl.bank.in/ir_admin/financial_highlights/rbl-bank-ar-23-24.pdf",
+          "source_title": "1_RBL-Annual Report_2023-24_Theme & Spotlight.cdr",
+          "cited_text": "received & pertinent to POSH related matters) during the financial year: 6\n\nof Complaints disposed - off during the financial year: 6\n\nof Complaints p...",
+          "period": "FY2022-23",
+          "found_at": "2026-12-30T18:37:58.201Z",
+          "problems": [
+            "Not in the quote: 126131.",
+            "The year is not in the quote, the title or the address: FY2023.",
+            "The quote does not support it. The passage does not show the 126,131 complaints figure."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L5-F6",
+          "company": "RBL Bank",
+          "kind": "room",
+          "fact": "A 2026 article names RBL Bank among the clients of GreyLabs, without the extract saying which tool the bank uses or who uses it.",
+          "source_url": "https://www.ciol.com/startups/sarvam-ai-drives-87-of-indias-indic-ai-funding-in-2026-tracxn-12765217",
+          "source_title": "Sarvam AI Drives 87% of India's Indic AI Funding in 2026: Tracxn",
+          "cited_text": "**GreyLabs, for instance, serves more than 50 financial institutions, including RBL Bank**, AU Small Finance Bank and IDFC FIRST Bank.",
+          "period": "2026",
+          "found_at": "2026-12-30T18:37:58.201Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L5-F7",
+          "company": "RBL Bank",
+          "kind": "room",
+          "fact": "An undated IndiaAI case study describes RBL Bank using a customer-facing AI avatar built with Fluid AI.",
+          "source_url": "https://indiaai.gov.in/case-study/rbl-bank-uses-ai",
+          "source_title": "Get featured on IndiaAI",
+          "cited_text": "Solution / Approach:\n\nRBL bank, with the help of Fluid AI startup, came up with an idea to use AI in banking with the assistance of an AI avatar.",
+          "period": null,
+          "found_at": "2026-12-30T18:37:58.201Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": "customer_only",
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L5-F8",
+          "company": "RBL Bank",
+          "kind": "need",
+          "fact": "RBL Bank's grievance process makes the Principal Nodal Officer the last internal step before the RBI Ombudsman.",
+          "source_url": "https://webassets.rbl.bank.in/document/bank-policies/customer-grievance-redressal-process-banking-credit-cards-and-microfinance.pdf",
+          "source_title": "Customer Grievance Redressal Process We at, RBL Bank Limited (“Bank”)",
+          "cited_text": "Reserve Bank Integrated Ombudsman\n\nIf the reply from Principal Nodal Officer fails to address your grievance OR if you have not received any response ...",
+          "period": null,
+          "found_at": "2026-12-30T18:37:58.201Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L5-F9",
+          "company": "RBL Bank",
+          "kind": "need",
+          "fact": "RBL Bank's grievance policy confirms that the role of Internal Ombudsman is filled.",
+          "source_url": "https://webassets.rbl.bank.in/document/Bank%20Policies/GrievanceRedressalPolicy.pdf",
+          "source_title": "Page 1 of 15 Customer Grievances Redressal Policy Page 2 of 15 Index of Content",
+          "cited_text": "d) Internal Ombudsman of the Bank\n\nThe Bank has appointed Internal Ombudsman (IO) in accordance with the guidelines prescribed by the Reserve Bank of ...",
+          "period": null,
+          "found_at": "2026-12-30T18:37:58.201Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L5-F10",
+          "company": "RBL Bank",
+          "kind": "need",
+          "fact": "RBL Bank's grievance policy gives the Nodal Officer charge of implementation of complaints handling.",
+          "source_url": "https://webassets.rbl.bank.in/document/Bank%20Policies/GrievanceRedressalPolicy.pdf",
+          "source_title": "Page 1 of 15 Customer Grievances Redressal Policy Page 2 of 15 Index of Content",
+          "cited_text": "Nodal Officer and other designated officials to handle Grievances\n\nThe Bank shall appoint a senior official as its Nodal Officer responsible for imple...",
+          "period": null,
+          "found_at": "2026-12-30T18:37:58.201Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        }
+      ],
+      "roles": [
+        {
+          "title": "Principal Nodal Officer",
+          "why": "Last internal step for grievances before the RBI Ombudsman."
+        },
+        {
+          "title": "Internal Ombudsman",
+          "why": "Filled role within the bank's grievance redressal policy."
+        },
+        {
+          "title": "Nodal Officer",
+          "why": "Senior role in charge of implementing complaints handling."
+        }
+      ],
+      "not_found": [
+        "FY2025-26 complaint and Ombudsman figures",
+        "Existing work between RBL Bank and Sarvam",
+        "Named internal assistant or document tool used by staff",
+        "Title owning audit or claims work"
+      ],
+      "deadline": {
+        "id": "R4",
+        "fact": "Under RBI directions in force since 14 January 2026, a complaint that a bank rejects or only partly resolves must go to its Internal Ombudsman, and the customer must get a final decision within 30 days of complaining.",
+        "source": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13271"
+      },
+      "score": {
+        "tests": {
+          "link": {
+            "value": 0,
+            "reason": "None found in public sources."
+          },
+          "deadline": {
+            "value": 2,
+            "reason": "Under RBI directions in force since 14 January 2026, a complaint that a bank rejects or only partly resolves must go to its Internal Ombudsman, and the customer must get a final decision within 30 days of complaining."
+          },
+          "need": {
+            "value": 0,
+            "reason": "No verified evidence of heavy complaint, claim or audit work."
+          },
+          "room": {
+            "value": 2,
+            "reason": "No AI tool for office staff found in public sources."
+          }
+        },
+        "total": 4,
+        "lead": false,
+        "verdict": "Not now: it scores 4 of 8 and needs 5, and there is no verified need."
+      },
+      "searches": 5,
+      "fetches": 0,
+      "costUsd": 0.27899048
+    },
+    {
+      "id": "L3",
+      "company": "ICICI Bank",
+      "type": "bank",
+      "status": "done",
+      "error": null,
+      "picked_because": "It drew 92,294 credit-data complaints in CIBIL's FY26 disclosure, a large load.",
+      "facts": [
+        {
+          "id": "L3-F1",
+          "company": "ICICI Bank",
+          "kind": "need",
+          "fact": "ICICI Bank's dashboard shows 8 complaints received for its corporate depository participant service in 2025-26.",
+          "source_url": "https://www.icici.bank.in/business-banking/capital-market-and-securities-market-services/complaint-dashboard-dp",
+          "source_title": "Complaints Against Icici Bank as a Corporate Depository Partcipant Service",
+          "cited_text": "| Year | Carried forward from previous year | Received during the year | Resolved during the year | Pending at the end of the year |\n| --- | --- | ---...",
+          "period": "2025-26",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [
+            "Not in the quote: 8.",
+            "The year is not in the quote, the title or the address: FY2026.",
+            "The quote does not support it. The passage is a cut-off table header and does not show the 8 complaints figure."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L3-F2",
+          "company": "ICICI Bank",
+          "kind": "need",
+          "fact": "ICICI Bank's 2026-27 table for its corporate depository participant service shows a running total of 3 complaints received, with December 2026 still blank.",
+          "source_url": "https://www.icici.bank.in/business-banking/capital-market-and-securities-market-services/complaint-dashboard-dp",
+          "source_title": "Complaints Against Icici Bank as a Corporate Depository Partcipant Service",
+          "cited_text": "| Month | Carried forward from previous month | Received | Resolved\\* | Pending\\*\\* |\n| --- | --- | --- | --- | --- | --- |\n| 1 | 04/26 | NIL | NIL | ...",
+          "period": "2026-27",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [
+            "Not in the quote: 3.",
+            "The year is not in the quote, the title or the address: FY2027, 2026.",
+            "The quote does not support it. The passage shows only the header and a NIL first row, not the running total of 3 or the blank December entry."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L3-F3",
+          "company": "ICICI Bank",
+          "kind": "room",
+          "fact": "ICICI Bank reported in 2026 that AI-based search and contextual retrieval now put enterprise banking knowledge within immediate reach.",
+          "source_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_17102026164525_BSENSE17102026.pdf",
+          "source_title": "October 17, 2026 BSE Limited Listing Department Phiroze Jeejeebhoy Towers Dalal",
+          "cited_text": "Customer service and engagement · **In-house GenAI tool** to deliver faster and personalised experiences\n\nTechnology: Leveraging AI\n\nAI adoption for l...",
+          "period": "2026",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [
+            "The page does not name the company and is not its own site.",
+            "The quote does not support it. The passage is cut off after 'AI adoption for l' and does not state the AI search and retrieval claim."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": "some_office_ai",
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L3-F4",
+          "company": "ICICI Bank",
+          "kind": "room",
+          "fact": "ICICI Bank's credit team works from AI-generated summaries of material such as GST reports and transaction statements, according to the bank's 2026 filing.",
+          "source_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_17102026164525_BSENSE17102026.pdf",
+          "source_title": "October 17, 2026 BSE Limited Listing Department Phiroze Jeejeebhoy Towers Dalal",
+          "cited_text": "Customer service and engagement · **In-house GenAI tool** to deliver faster and personalised experiences\n\nTechnology: Leveraging AI\n\nAI adoption for l...",
+          "period": "2026",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [
+            "The page does not name the company and is not its own site.",
+            "The quote does not support it. The passage is cut off and does not mention AI summaries of GST reports or transaction statements."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": "some_office_ai",
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L3-F5",
+          "company": "ICICI Bank",
+          "kind": "room",
+          "fact": "ICICI Bank has trained software to pull relevant data from several kinds of documents, according to its 2026 presentation.",
+          "source_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_17102026164525_BSENSE17102026.pdf",
+          "source_title": "October 17, 2026 BSE Limited Listing Department Phiroze Jeejeebhoy Towers Dalal",
+          "cited_text": "Customer service and engagement · **In-house GenAI tool** to deliver faster and personalised experiences\n\nTechnology: Leveraging AI\n\nAI adoption for l...",
+          "period": "2026",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [
+            "The page does not name the company and is not its own site.",
+            "The quote does not support it. The passage is cut off and does not describe software pulling data from documents."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": "some_office_ai",
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L3-F6",
+          "company": "ICICI Bank",
+          "kind": "room",
+          "fact": "ICICI Bank disclosed in 2026 an AI scanner that catches security weaknesses while code is being written.",
+          "source_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_17102026164525_BSENSE17102026.pdf",
+          "source_title": "October 17, 2026 BSE Limited Listing Department Phiroze Jeejeebhoy Towers Dalal",
+          "cited_text": "Customer service and engagement · **In-house GenAI tool** to deliver faster and personalised experiences\n\nTechnology: Leveraging AI\n\nAI adoption for l...",
+          "period": "2026",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [
+            "The page does not name the company and is not its own site.",
+            "The quote does not support it. The passage is cut off and does not mention an AI scanner for code security."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L3-F7",
+          "company": "ICICI Bank",
+          "kind": "room",
+          "fact": "ICICI Bank's customer chatbot iPal has been on its website and iMobile app since February 2017.",
+          "source_url": "https://www.bankingnewsai.com/ai-customer-service-in-banking",
+          "source_title": "AI in Banking Customer Service: What Banks Deploy (2026)",
+          "cited_text": "AI chatbot on the website and iMobile since February 2017, later linked to Amazon Alexa and Google Assistant; ICICI says AI-powered chatbots handle a ...",
+          "period": "2017",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [
+            "The page does not name the company and is not its own site."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": "customer_only",
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L3-F8",
+          "company": "ICICI Bank",
+          "kind": "need",
+          "fact": "ICICI Bank's 2026 complaints page makes the Head-Customer Service Quality the next stop for customers still unhappy after level 1.",
+          "source_url": "https://nli.icicibank.com/NewRetailWeb/complaint.htm",
+          "source_title": "",
+          "cited_text": "If you are unsatisfied with the previous response after following the first level of the complaint resolution mechanism, write to Head-Customer Service Quality.",
+          "period": "2026",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [
+            "Not in the quote: 1.",
+            "The year is not in the quote, the title or the address: 2026.",
+            "The page does not name the company and is not its own site."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        }
+      ],
+      "roles": [
+        {
+          "title": "Head-Customer Service Quality",
+          "why": "Level 2 complaint escalation."
+        },
+        {
+          "title": "Principal Nodal Officer",
+          "why": "Level 3 complaint escalation."
+        },
+        {
+          "title": "Head of Internal Audit",
+          "why": "Usual title: owns audit work at a bank."
+        }
+      ],
+      "not_found": [
+        "Bank-wide complaint numbers for FY2026 or FY2025",
+        "Ombudsman complaint numbers for FY2026 or FY2025",
+        "Contents of the FY2026 complaints analysis (could not be opened)",
+        "Existing work with Sarvam (only one search run)",
+        "Title that owns audit work",
+        "Title that owns claims work"
+      ],
+      "deadline": {
+        "id": "R4",
+        "fact": "Under RBI directions in force since 14 January 2026, a complaint that a bank rejects or only partly resolves must go to its Internal Ombudsman, and the customer must get a final decision within 30 days of complaining.",
+        "source": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13271"
+      },
+      "score": {
+        "tests": {
+          "link": {
+            "value": 0,
+            "reason": "None found in public sources."
+          },
+          "deadline": {
+            "value": 2,
+            "reason": "Under RBI directions in force since 14 January 2026, a complaint that a bank rejects or only partly resolves must go to its Internal Ombudsman, and the customer must get a final decision within 30 days of complaining."
+          },
+          "need": {
+            "value": 0,
+            "reason": "No verified evidence of heavy complaint, claim or audit work."
+          },
+          "room": {
+            "value": 1,
+            "reason": "Staff may already use an AI tool, but that fact did not pass every check."
+          }
+        },
+        "total": 3,
+        "lead": false,
+        "verdict": "Not now: it scores 3 of 8 and needs 5, and there is no verified need."
+      },
+      "searches": 5,
+      "fetches": 2,
+      "costUsd": 0.31143288
+    },
+    {
+      "id": "L2",
+      "company": "HDFC Bank",
+      "type": "bank",
+      "status": "done",
+      "error": null,
+      "picked_because": "CIBIL's FY26 disclosure counts 200,757 credit-data complaints against it, a very heavy load.",
+      "facts": [
+        {
+          "id": "L2-F2",
+          "company": "HDFC Bank",
+          "kind": "room",
+          "fact": "HDFC Bank's i-cube, an employee-facing HR chatbot, gained generative AI for answering staff questions.",
+          "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/annual-reports/2025-26/reports/HDFC_Bank_IR26.pdf",
+          "source_title": "HDFC Bank Integrated Annual Report 2025-26",
+          "cited_text": "The introduction of Generative AI within the i-cube HR chatbot enabled real-time, policy-compliant and personalised responses to employee queries, sig...",
+          "period": "FY2025-26",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": "staff_assistant",
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L2-F3",
+          "company": "HDFC Bank",
+          "kind": "room",
+          "fact": "HDFC Bank uses HDFC AskNow as its enterprise search tool for employees.",
+          "source_url": "https://cloud.google.com/customers/hdfcbank",
+          "source_title": "HDFC Bank case study",
+          "cited_text": "Building on this highly secure foundation, the bank is now pioneering the agentic AI era by leveraging Gemini models to automate complex document extr...",
+          "period": null,
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [
+            "The quote does not support it. The passage is cut off and describes Gemini-based document extraction without naming HDFC AskNow."
+          ],
+          "status": "unverified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L2-F5",
+          "company": "HDFC Bank",
+          "kind": "room",
+          "fact": "HDFC Bank has its own enterprise GenAI platform called Neev.",
+          "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/annual-reports/2025-26/reports/HDFC_Bank_IR26.pdf",
+          "source_title": "HDFC Bank Integrated Annual Report 2025-26",
+          "cited_text": "This thinking culminated in the creation of Neev, HDFC Bank’s in house enterprise GenAI platform, architected across the full stack: from model access...",
+          "period": "FY2025-26",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L2-F6",
+          "company": "HDFC Bank",
+          "kind": "room",
+          "fact": "HDFC Bank's training on Microsoft Copilot reached over 2,100 employees.",
+          "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/annual-reports/2025-26/reports/HDFC_Bank_IR26.pdf",
+          "source_title": "HDFC Bank Integrated Annual Report 2025-26",
+          "cited_text": "Over 2,100 employees were additionally trained on Microsoft Copilot.",
+          "period": "FY2025-26",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": "staff_assistant",
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L2-F7",
+          "company": "HDFC Bank",
+          "kind": "need",
+          "fact": "HDFC Bank places the Grievance Redressal Officer at Level 2 of complaint escalation.",
+          "source_url": "https://www.hdfc.bank.in/need-help/grievance-redressal",
+          "source_title": "",
+          "cited_text": "Submit your Complaint, Query or Request through Online form\n\nLevel 2:\nGrievance Redressal Cell (GRC) \n\nIf Level 1 doesn't meet your expectations, you may contact our Grievance Redressal Officer.",
+          "period": "2026",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L2-F8",
+          "company": "HDFC Bank",
+          "kind": "need",
+          "fact": "HDFC Bank's escalation route sends customers to the Principal Nodal Officer when Level 2 falls short.",
+          "source_url": "https://www.hdfc.bank.in/need-help/grievance-redressal",
+          "source_title": "",
+          "cited_text": "Write a Letter\n \n\n> Please keep your previous complaint number readily available while contacting\n\nLevel 3:\nPrincipal Nodal Office (PNO) \n\nIf Level 2 doesn't meet your expectations, you may contact our Principal Nodal Officer\n \n\nYou May:\n \n\n1.",
+          "period": "2026",
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        },
+        {
+          "id": "L2-F9",
+          "company": "HDFC Bank",
+          "kind": "need",
+          "fact": "HDFC Bank's grievance policy requires the Internal Ombudsman's office to review complaints that the bank partially resolved or wholly rejected.",
+          "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/our-corporate-commitment/grievance-redressal-policy.pdf",
+          "source_title": "Complaint Monitoring process @ HDFC Bank",
+          "cited_text": "All complaints that are partially resolved or wholly rejected by the bank’s internal grievance redress mechanism shall be referred to the Internal Omb...",
+          "period": null,
+          "found_at": "2026-12-30T18:37:17.729Z",
+          "problems": [],
+          "status": "verified",
+          "tags": {
+            "link": null,
+            "room": null,
+            "count": null,
+            "trend": null
+          }
+        }
+      ],
+      "roles": [
+        {
+          "title": "Grievance Redressal Officer",
+          "why": "Handles Level 2 complaint escalations."
+        },
+        {
+          "title": "Principal Nodal Officer",
+          "why": "Takes complaints when Level 2 falls short."
+        },
+        {
+          "title": "Internal Ombudsman",
+          "why": "Reviews partially resolved or rejected complaints."
+        }
+      ],
+      "not_found": [
+        "Complaint or Ombudsman counts for FY2025-26 or FY2024-25",
+        "Existing work between HDFC Bank and Sarvam",
+        "Audit or claims job title"
+      ],
+      "deadline": {
+        "id": "R4",
+        "fact": "Under RBI directions in force since 14 January 2026, a complaint that a bank rejects or only partly resolves must go to its Internal Ombudsman, and the customer must get a final decision within 30 days of complaining.",
+        "source": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13271"
+      },
+      "score": {
+        "tests": {
+          "link": {
+            "value": 0,
+            "reason": "None found in public sources."
+          },
+          "deadline": {
+            "value": 2,
+            "reason": "Under RBI directions in force since 14 January 2026, a complaint that a bank rejects or only partly resolves must go to its Internal Ombudsman, and the customer must get a final decision within 30 days of complaining."
+          },
+          "need": {
+            "value": 0,
+            "reason": "No verified evidence of heavy complaint, claim or audit work."
+          },
+          "room": {
+            "value": 0,
+            "reason": "HDFC Bank's i-cube, an employee-facing HR chatbot, gained generative AI for answering staff questions."
+          }
+        },
+        "total": 2,
+        "lead": false,
+        "verdict": "Not now: it scores 2 of 8 and needs 5, and there is no verified need."
+      },
+      "searches": 5,
+      "fetches": 1,
+      "costUsd": 0.2703765
+    }
+  ],
+  "costUsd": 2.4424889999999997
+}
