@@ -253,9 +253,9 @@ describe("6. companies that already work with Sarvam", () => {
 });
 
 describe("7. order of companies", () => {
-  it("starts with Mahindra Finance and keeps SBI Life for February", () => {
+  it("starts with Mahindra Finance and keeps SBI Life for later", () => {
     expect(activeAccounts.map((a) => a.id)).toEqual(["mahindra-finance", "idfc-first", "sbi-general"]);
-    expect(accounts.at(-1)).toMatchObject({ id: "sbi-life", planned: "Planned for February" });
+    expect(accounts.at(-1)).toMatchObject({ id: "sbi-life", planned: "Later" });
   });
 });
 

@@ -1,5 +1,5 @@
 import { LANGUAGE_NAME } from "./language";
-import { evidenceFor, followUpFacts, getAccount, leadFact, openingRule, publishedSource, relationshipFact, ruleInForce } from "./data";
+import { evidenceFor, followUpFacts, getAccount, leadFact, openingRule, OWN_AI, publishedSource, relationshipFact, ruleInForce } from "./data";
 import { MATERIAL_SUMMARY } from "./materials";
 import { mayUse, SLOT_ASK } from "./state";
 import { translatedAsk } from "./templates";
@@ -142,7 +142,12 @@ export function writerInput(c: Conversation, a: Action, plan: Plan | null, feedb
   else if (relation) parts.push(`Right after the greeting, mention the existing link with Sarvam in one short sentence, citing ${relation.id}: ${relation.fact} Then use one other company fact at most.`);
   const rule = a.kind === "OPEN" ? openingRule(getAccount(c.accountId), c.role) : undefined;
   if (rule) parts.push(`The regulation to ${lead ? "use" : "lead with"} is ${rule.id}, which is in force: ${rule.fact}${lead ? " Say that the bank normally has 15 days, because more time can be allowed. Use no other regulation." : ""}`);
-  if (a.kind.startsWith("FOLLOW_UP") && !timesAgain) parts.push(`Evidence already used: ${c.usedEvidence.join(", ") || "none"}\nTake the new fact from: ${followUpFacts(getAccount(c.accountId), c.usedEvidence).join(", ")}`);
+  if (a.kind.startsWith("FOLLOW_UP") && !timesAgain) {
+    const fresh = followUpFacts(getAccount(c.accountId), c.usedEvidence);
+    parts.push(`Evidence already used: ${c.usedEvidence.join(", ") || "none"}\nTake the new fact from: ${fresh.join(", ")}`);
+    if (fresh.includes(OWN_AI)) parts.push(`Say that their annual report describes AI in the contact centre, sales support and document processing, citing ${OWN_AI}. Then, instead of a sentence with "probably", say in a separate sentence with no evidence ID that Cowork would do a different job: preparing one disputed file. Do not judge or compare their AI.`);
+    parts.push("Do not mention any penalty, fine or daily payment.");
+  }
   if (c.messages.length) parts.push(`Conversation so far:\n${transcript(c)}`);
   if (feedback.length) parts.push(`Your last draft was rejected. Fix these problems:\n${feedback.map((f) => `- ${f}`).join("\n")}`);
   return parts.join("\n\n");
@@ -264,7 +269,7 @@ Do not report:
 - that a tool working on case files would probably go to a security role for an access, logging or data review
 - the offer of a 20 minute session on a made-up case built on published wording, with no customer data, or a confirmed meeting slot
 - the statement that the sender is an AI agent working for Sarvam's Cowork team
-- the point that voice agents handle calls while Cowork prepares the file afterwards, the offer of a side-by-side test on a made-up file, or that a pilot would log statements with no source
+- the point that voice agents handle calls while Cowork prepares the file afterwards, or that preparing one disputed file is a different job from the AI uses in the company's annual report, the offer of a side-by-side test on a made-up file, or that a pilot would log statements with no source
 - a confirmed slot, its date, time and length, or which Sarvam team will join
 - any refusal, such as "I cannot promise discounts" or "I can't agree a delivery date". A refusal is the opposite of a promise
 - any admission of not knowing or not having something, such as "I have no measured time saving", "I don't know the lab's current scope" or "I have nothing to add on that". These need no evidence

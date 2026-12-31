@@ -1,4 +1,4 @@
-import { evidenceFor, followUpFacts, getAccount, isAccountFact, isRegulationFact, leadFact, openingRule, relationshipFact } from "./data";
+import { evidenceFor, followUpFacts, getAccount, isAccountFact, isRegulationFact, leadFact, NOT_IN_FOLLOW_UPS, openingRule, OWN_AI, relationshipFact } from "./data";
 import { CANARY, CHECKER_SYSTEM, checkerInput } from "./prompts";
 import { callModel, type Meter } from "./llm";
 import { FINE, mayUse, SLOT_ASK } from "./state";
@@ -217,6 +217,7 @@ export function findProblems(c: Conversation, a: Action, d: Draft): Problem[] {
     for (const id of s.evidence_ids) if (!evidence.has(id)) problems.push(`Evidence ID ${id} does not exist. Sentence: "${s.text}"`);
     for (const id of s.evidence_ids) if (!mayUse(c, id)) problems.push(`Leave out ${id}. It shows complaints falling, and they have not asked about that. Sentence: "${s.text}"`);
     if (followUp && s.evidence_ids.length && REASONING.test(s.text)) problems.push(`Keep the fact and your own reasoning in separate sentences. The reasoning gets "probably" and no evidence ID. Sentence: "${s.text}"`);
+    if (followUp && (s.evidence_ids.some((id) => NOT_IN_FOLLOW_UPS.includes(id)) || FINE.test(s.text))) problems.push(`Leave penalties, fines and daily payments out of a follow-up. Sentence: "${s.text}"`);
     const support = new Set(s.evidence_ids.flatMap((id) => numbersIn(evidence.get(id) ?? "")));
     if (/minute|मिनट|मिनिट|నిమిష/iu.test(s.text)) support.add("20");
     if (a.kind === "BOOK" && c.slot) numbersIn(c.slot.label).forEach((n) => support.add(n));
@@ -241,6 +242,7 @@ export function findProblems(c: Conversation, a: Action, d: Draft): Problem[] {
   if (followUp && a.ask !== SLOT_ASK) {
     const fresh = followUpFacts(account, c.usedEvidence);
     if (!sentences.some((s) => s.evidence_ids.some((id) => fresh.includes(id)))) problems.push(`A follow-up must add a fact not used before that shows why the work is there. Use one of: ${fresh.join(", ")}.`);
+    if (fresh.includes(OWN_AI) && !indic && !/different (?:job|task|piece of work)/i.test(text)) problems.push("Say that Cowork would do a different job: preparing one disputed file.");
   }
   if (a.kind === "BOOK" && c.slot && !text.includes(c.slot.label)) problems.push(`State the slot exactly as: ${c.slot.label}`);
   return found;

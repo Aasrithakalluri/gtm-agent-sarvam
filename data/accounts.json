@@ -29,7 +29,7 @@
     "roles":["Head of Grievance Redressal","Head of Health Claims","Chief Information Security Officer"]
   },
   {
-    "id":"sbi-life","name":"SBI Life","type":"insurer","warm":true,"planned":"Planned for February",
+    "id":"sbi-life","name":"SBI Life","type":"insurer","warm":true,"planned":"Later",
     "facts":[
       {"id":"SL1","fact":"SBI Life partnered with Sarvam in February 2026 on voice servicing and distributor support.","source":"https://bfsi.eletsonline.com/sarvam-ai-partners-with-sbi-life-to-deploy-multilingual-ai-at-national-scale/"},
       {"id":"SL2","fact":"SBI Life issued 2.2 million new policies in 2025-26 and reports 8 customer grievances per 10,000 policies.","source":"https://www.sbilife.co.in/en-IN/web/annual-reports-fy-2025-26"}

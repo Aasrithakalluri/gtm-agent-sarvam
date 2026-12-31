@@ -4,21 +4,23 @@ Times are India time. "Real models" means live calls to Claude and Sarvam. Costs
 
 ## Checks with fake models
 
-`npm test`, free. Last run 31 December 2026: **118 of 118 passed**. The code has to pass these before each deploy.
+`npm test`, free. Last run 31 December 2026: **154 of 154 passed**. The deploy does not run them, so they are run by hand before each push.
 
 | File in `tests/` | Covers |
 |---|---|
 | `agent.test.ts` | Stages, limits, opt-outs, booking, claim and wording checks |
 | `fixes.test.ts` | One test or more for each fix made after review |
+| `outreach.test.ts` | The simulated inbox: three emails, who can open them, skipping days, limits, subjects and status |
+| `followups.test.ts` | Follow-ups after a yes and after silence, no penalties in them, meeting times and holidays, IDFC FIRST Bank's 15-day rule |
 | `language.test.ts` | Four languages, switching part-way, translation checks |
 | `citations.test.ts` | The sources listed under each message |
 | `leads.test.ts` | Fact checks, scoring, personal names, hostile pages, failed companies, and that researched leads never reach outreach |
-| `thesis.test.ts` | The comparison on `/leads`, and the saved copy used if the database fails |
+| `thesis.test.ts` | The hand scores and comparison on `/leads`, that the RBI order and fine stay out of prompts and messages, and the saved copy used if the database fails |
 | `store.test.ts` | Saving, locking and daily limits, in memory and in Postgres |
 
 ## Checks with real models
 
-All last run on 30 December 2026, before the lead research was added. **They have not been repeated since.**
+All last run on 30 December 2026, before the lead research was added. **They have not been repeated since**, so they do not cover the Outreach page, the current follow-up rules and meeting times, or the 15-day rule.
 
 | Check | Last result | Cost | Finished |
 |---|---|---|---|
@@ -44,7 +46,9 @@ After this run, the rule for what counts as evidence of need was tightened and t
 
 ## Not tested
 
-- A full conversation on the live site since the last language changes. The test address had used its conversations for the day, which were limited to ten at the time.
+- The current follow-up wording, including SBI General's, with real models. It has only been checked with fake models and fixed wording.
+- The Outreach page by an automated check with real models. The site's owner tried it by hand on a Vercel preview and reported that it worked. No results were recorded.
+- A full conversation on the live site, with a recorded result, since the last language changes.
 - Hindi, Marathi and Telugu wording, by a fluent reader.
-- The site on a real phone. The leads page was checked in a phone-sized browser window.
+- The site on a real phone. Pages were checked in phone-sized browser windows only.
 - A second research run, so nobody knows yet how much the list of companies changes from run to run.

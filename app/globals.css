@@ -224,8 +224,34 @@ body { margin: 0; background: var(--sf); }
   .prose li::marker, .plain li::marker { color: var(--sr-indigo-600); }
   .prose table { border: 1px solid var(--st-secondary); background: var(--sf-white); }
   .prose th, .prose td { padding: 12px 16px; border-bottom: 1px solid var(--st-secondary); text-align: left; vertical-align: top; }
-  .diagram { padding: 24px; overflow-x: auto; border: 1px solid var(--st-secondary); border-radius: var(--radius-xl); background: var(--sf-white); }
-  .diagram svg { display: block; width: 100%; min-width: 560px; height: auto; font-family: var(--font-sans); }
+  .diagram { padding: 24px; border: 1px solid var(--st-secondary); border-radius: var(--radius-xl); background: var(--sf-white); }
+  .diagram ul, .diagram ol { padding: 0; list-style: none; }
+  /* One column, top to bottom. From 640px, three columns that run left to right, then back. */
+  .diagram .flow { gap: 34px; counter-reset: step; }
+  .flow li { position: relative; display: grid; align-content: center; gap: 2px; padding: 12px 14px; border: 1.5px solid; border-radius: 12px; text-align: center; counter-increment: step; }
+  .diagram .by-model { border-color: #556adc; background: #e8effc; }
+  .diagram .by-code { border-color: #999; background: #fff; }
+  .diagram .by-input { border-color: #ee7944; background: #feede6; }
+  .flow b { font-size: 15px; font-weight: 600; line-height: 1.35; }
+  .flow b::before { content: counter(step) ". "; }
+  .flow span { color: var(--tx-secondary); font-size: 13px; line-height: 1.4; }
+  .flow em { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #999; color: var(--tx); font-size: 13px; font-style: normal; line-height: 1.4; }
+  .flow li::after { content: "↓" / ""; position: absolute; top: 100%; left: 0; width: 100%; color: #666; font: 20px/34px system-ui, sans-serif; }
+  .flow li:last-child::after { content: none; }
+  /* The way back from "Check facts" to "Write". */
+  .flow li:nth-child(5)::before { content: "↑ once" / ""; position: absolute; bottom: 100%; left: calc(50% + 24px); color: var(--sr-red-600); font: 14px/34px system-ui, sans-serif; }
+  .diagram .key { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 24px; }
+  .key li { padding: 2px 12px; border: 1.5px solid; border-radius: 8px; font-size: 13px; }
+  @media (min-width: 640px) {
+    .diagram .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .flow li:nth-child(4), .flow li:nth-child(10) { grid-column: 3; }
+    .flow li:nth-child(5), .flow li:nth-child(11) { grid-column: 2; }
+    .flow li:nth-child(6), .flow li:nth-child(12) { grid-column: 1; }
+    .flow li:nth-child(n+4) { grid-row: 2; } .flow li:nth-child(n+7) { grid-row: 3; } .flow li:nth-child(n+10) { grid-row: 4; }
+    .flow li:nth-child(1)::after, .flow li:nth-child(2)::after, .flow li:nth-child(7)::after, .flow li:nth-child(8)::after { content: "→" / ""; top: calc(50% - 17px); left: 100%; width: 34px; }
+    .flow li:nth-child(4)::after, .flow li:nth-child(5)::after, .flow li:nth-child(10)::after, .flow li:nth-child(11)::after { content: "←" / ""; top: calc(50% - 17px); right: 100%; left: auto; width: 34px; }
+    .flow li:nth-child(5)::before { content: "→" / ""; top: calc(50% + 6px); bottom: auto; left: 100%; width: 34px; font-size: 20px; }
+  }
   .prose .clauses { gap: 8px; padding: 0; list-style: none; }
   .clauses li { padding: 16px 20px; border: 1px solid var(--st-secondary); border-radius: var(--radius-xl); background: var(--sf-white); }
 
@@ -270,7 +296,8 @@ body { margin: 0; background: var(--sf); }
     main { padding: 40px 0 72px; }
     main:has(.desk) { padding-top: 16px; }
     .top nav { padding: 0 8px; gap: 0; }
-    .top a { padding: 10px 9px; font-size: 14px; }
+    /* The two long labels wrap onto two lines when all five tabs would not fit on one. */
+    .top a { display: grid; place-items: center; min-height: 44px; padding: 4px 9px; font-size: 14px; line-height: 17px; text-align: center; white-space: normal; }
     .sv-hero { padding-top: calc(var(--header) + 32px); }
     .sv-hero h1 { font-size: 44px; }
     .sv-hero .lede { font-size: 17px; }
@@ -306,6 +333,10 @@ body { margin: 0; background: var(--sf); }
     .compare td { grid-template-columns: 1fr auto; }
     .compare td:first-child { display: block; grid-column: 1 / -1; font-size: 18px; }
     .compare td:first-child::before { content: none; }
+  }
+  @media (max-width: 374px) {
+    .top nav { padding: 0 4px; }
+    .top a { padding: 4px 5px; font-size: 13px; }
   }
 }
 
